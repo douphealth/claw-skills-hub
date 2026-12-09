@@ -1,0 +1,49 @@
+import { it, expect } from "vitest";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import homepage from "@/data/homepage.json";
+
+const renderHome = () => {
+  const fixture = mkdtempSync(join(tmpdir(), "openclaw-home-prerender-"));
+  try {
+    for (const d of ["scripts", "dist", "src/data"]) mkdirSync(join(fixture, d), { recursive: true });
+    copyFileSync("scripts/prerender.mjs", join(fixture, "scripts/prerender.mjs"));
+    copyFileSync(".prerender-data.json", join(fixture, ".prerender-data.json"));
+    copyFileSync("src/data/proBundleStats.json", join(fixture, "src/data/proBundleStats.json"));
+    copyFileSync("src/data/homepage.json", join(fixture, "src/data/homepage.json"));
+    copyFileSync("index.html", join(fixture, "dist/index.html"));
+    execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 15000 });
+    return readFileSync(join(fixture, "dist", "index.html"), "utf8");
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
+};
+
+it("prerenders an honest homepage with one set of site schema and links only to indexable skill pages", () => {
+  const html = renderHome();
+  expect(html).toContain(`<title>${homepage.title}</title>`);
+  expect(html).toContain('<link rel="canonical" href="https://openclaw-skillshub.com/"');
+
+  const blocks = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => [JSON.parse(m[1])].flat());
+  const types = blocks.map((b) => b["@type"]);
+  expect(types.filter((t) => t === "WebSite")).toHaveLength(1);
+  expect(types.filter((t) => t === "Organization")).toHaveLength(1);
+  expect(types).toContain("FAQPage");
+  const faq = blocks.find((b) => b["@type"] === "FAQPage");
+  expect(faq.mainEntity).toHaveLength(homepage.faqs.length);
+
+  for (const claim of ["Trust Score", "5,705", "aggregateRating", "ratingValue", "Top verified", "foundingDate", "npx clawhub@latest install"]) {
+    expect(html).not.toContain(claim);
+  }
+  // Every skill detail page linked from the homepage is one rebuilt from registry data (indexable).
+  const skillLinks = [...html.matchAll(/href="\/skills\/[a-z-]+\/([a-z-]+)\/"/g)].map((m) => m[1]);
+  expect(skillLinks.length).toBeGreaterThan(0);
+  for (const slug of skillLinks) {
+    expect(["pdf-generator", "github-manager", "deep-research", "knowledge-graph", "llm-router", "social-media-manager", "data-pipeline", "logseq-bridge", "vision-analyzer", "vercel-deploy"]).toContain(slug);
+  }
+  expect(html).toContain('href="/pro-bundle/"');
+  expect(html).toContain("not affiliated with ClawHub");
+}, 30000);

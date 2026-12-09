@@ -1,0 +1,30 @@
+{
+  "title": "OpenClaw Skills Hub — Install & Check ClawHub Skills Safely",
+  "description": "Independent guides to OpenClaw skills: owner-specific install commands, how to read ClawHub's security scans, and tutorials. Not affiliated with ClawHub.",
+  "faqs": [
+    {
+      "question": "What are OpenClaw skills?",
+      "answer": "An OpenClaw skill is a folder with a SKILL.md file: YAML frontmatter (at least a name and a description) followed by plain instructions the agent reads when the skill is relevant. Skills can also ship scripts. Most are published on ClawHub (clawhub.ai), the public skill registry for OpenClaw."
+    },
+    {
+      "question": "Is ClawSkills the same as ClawHub?",
+      "answer": "No. ClawHub (clawhub.ai) is the registry where skills are published and installed from. ClawSkills (openclaw-skillshub.com) is an independent guide: we explain how to install and check skills and link to their ClawHub listings. We don't host skills and aren't affiliated with ClawHub or the OpenClaw project."
+    },
+    {
+      "question": "How do I install an OpenClaw skill?",
+      "answer": "Install the ClawHub CLI with \"npm i -g clawhub\", then run \"clawhub install @owner/slug\". Name the owner: many slugs are published by more than one account, and a bare slug can fetch a different publisher's code than the one you read about. \"clawhub inspect @owner/slug\" shows a skill's files without installing it."
+    },
+    {
+      "question": "Are OpenClaw skills safe?",
+      "answer": "Not by default: a skill can run code and reach the network. In a 25 November 2026 snapshot of the 1,000 most-downloaded ClawHub skills, 389 had at least one ClawHub scanner rate the latest version critical or \"do not install\", and 310 shared their name with another publisher. Check the publisher, read the SKILL.md and any scripts, and look at the scan results on the listing before installing."
+    },
+    {
+      "question": "Is OpenClaw free?",
+      "answer": "Yes. OpenClaw is open source under the MIT licence (github.com/openclaw/openclaw). You pay for the model provider you connect it to, if that provider charges."
+    },
+    {
+      "question": "How do I create my own OpenClaw skill?",
+      "answer": "Create a folder with a SKILL.md: frontmatter with a name and a description that says when the skill should be used, then step-by-step instructions. Add scripts only if the skill needs them. Test it locally before publishing to ClawHub; our tutorial walks through a complete example."
+    }
+  ]
+}
