@@ -3,6 +3,7 @@ import { skills, categories } from "./src/data/skills";
 import { articles } from "./src/data/articles";
 import { tutorials } from "./src/data/tutorials";
 import { glossaryEntries } from "./src/data/glossary";
+import { intentHubs } from "./src/data/intentHubs";
 
 const BASE_URL = "https://openclaw-skillshub.com";
 
@@ -39,6 +40,14 @@ function buildEntries(): SitemapEntry[] {
     entries.push({
       loc: `/skills/${skill.categorySlug}/${skill.slug}/`,
       lastmod: skill.lastUpdated,
+      changefreq: "weekly",
+      priority: 0.8,
+    });
+  });
+
+  intentHubs.forEach((hub) => {
+    entries.push({
+      loc: `/use-cases/${hub.slug}/`,
       changefreq: "weekly",
       priority: 0.8,
     });
