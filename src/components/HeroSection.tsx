@@ -50,7 +50,7 @@ const HeroSection = () => {
         <p
           className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-2"
         >
-          Install guides and safety checks for OpenClaw skills published on ClawHub.<br className="hidden sm:block" />
+          Install guides and safety checks for OpenClaw skills published on ClawHub.{" "}<br className="hidden sm:block" />
           Know who publishes a skill, what ClawHub's scanners found, and the exact command to install the right one.
         </p>
 
