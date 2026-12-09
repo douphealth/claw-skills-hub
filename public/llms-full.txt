@@ -1,5 +1,5 @@
 # OpenClaw Complete Skill Catalog & Knowledge Base
-> Last updated: 2026-11-25
+> Last updated: 2026-12-09
 > Skill profiles checked against the ClawHub registry: 10 | Categories: 10 | Articles: 46 | Tutorials: 5 | Glossary terms: 20
 
 ## Site Information

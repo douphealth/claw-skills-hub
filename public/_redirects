@@ -44,5 +44,11 @@
 /skills/devops-cloud/docker-captain/ /skills/devops-cloud/docker-compose/ 301
 /compare/ /skills/compare/ 301
 
+# Dead internal links found in the 2026-12-09 URL audit.
+/skills/productivity/calendar-sync /skills/productivity/calendar-manager/ 301
+/skills/productivity/calendar-sync/ /skills/productivity/calendar-manager/ 301
+/tutorials/openclaw-skills-security-checklist /tutorials/openclaw-skill-security-checklist/ 301
+/tutorials/openclaw-skills-security-checklist/ /tutorials/openclaw-skill-security-checklist/ 301
+
 # Canonicalize dynamic skill detail URLs before the SPA renders.
 /skills/:category/:skill /skills/:category/:skill/ 301

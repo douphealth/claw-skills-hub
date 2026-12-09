@@ -239,7 +239,7 @@ const Methodology = () => {
       </section>
 
       <div className="container mx-auto px-6 max-w-3xl pb-16">
-        <Link to="/skills" className="inline-flex items-center gap-2 text-primary hover:underline text-sm font-medium">
+        <Link to="/skills/" className="inline-flex items-center gap-2 text-primary hover:underline text-sm font-medium">
           Browse skills with Trust Scores <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

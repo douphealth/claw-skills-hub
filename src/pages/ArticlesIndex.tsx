@@ -81,7 +81,7 @@ const ArticlesIndex = () => {
                 transition={{ delay: i * 0.05 }}
               >
                 <Link
-                  to={`/articles/${article.slug}`}
+                  to={`/articles/${article.slug}/`}
                   className="group glass rounded-2xl p-4 sm:p-8 card-hover flex flex-col sm:flex-row gap-4 sm:gap-6 items-start overflow-hidden"
                 >
                   {articleHeroImages[article.slug] && (

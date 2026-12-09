@@ -30,7 +30,7 @@ const TutorialPage = () => {
         <Navbar />
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Tutorial Not Found</h1>
-          <Link to="/tutorials"><Button>Browse All Tutorials</Button></Link>
+          <Link to="/tutorials/"><Button>Browse All Tutorials</Button></Link>
         </div>
         <Footer />
       </div>
@@ -66,7 +66,7 @@ const TutorialPage = () => {
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
-                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/tutorials">Tutorials</Link></BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/tutorials/">Tutorials</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem><BreadcrumbPage className="truncate max-w-[200px]">{tutorial.title}</BreadcrumbPage></BreadcrumbItem>
               </BreadcrumbList>
@@ -183,7 +183,7 @@ const TutorialPage = () => {
           <h2 className="text-2xl font-bold text-foreground mb-6">More Tutorials</h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {otherTutorials.map((t) => (
-              <Link key={t.slug} to={`/tutorials/${t.slug}`} className="group glass rounded-xl p-5 card-hover">
+              <Link key={t.slug} to={`/tutorials/${t.slug}/`} className="group glass rounded-xl p-5 card-hover">
                 <Badge className={`text-[10px] mb-3 ${difficultyColor[t.difficulty]}`}>{t.difficulty}</Badge>
                 <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-2">{t.title}</h4>
                 <span className="flex items-center gap-1 text-[10px] text-muted-foreground"><Clock className="w-2.5 h-2.5" />{t.readTime}</span>

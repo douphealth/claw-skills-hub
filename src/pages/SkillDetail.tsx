@@ -39,7 +39,7 @@ const SkillDetail = () => {
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Skill Not Found</h1>
           <p className="text-muted-foreground mb-8">The skill you're looking for doesn't exist or has been removed.</p>
-          <Link to="/skills"><Button>Browse All Skills</Button></Link>
+          <Link to="/skills/"><Button>Browse All Skills</Button></Link>
         </div>
         <Footer />
       </div>
@@ -92,7 +92,7 @@ const SkillDetail = () => {
   const relatedLinks = [
     { title: `Browse all ${skill.category} skills`, url: categoryPath(skill.categorySlug), description: `See all skills in the ${skill.category} category` },
     { title: "Install Center", url: "/install", description: "Platform-specific setup guides for OpenClaw" },
-    { title: "Security Methodology", url: "/trust-methodology", description: "How we calculate Trust Scores" },
+    { title: "Security Methodology", url: "/methodology/", description: "How we calculate Trust Scores" },
     ...related.slice(0, 3).map((r) => ({
       title: `${r.name} (Alternative)`,
       url: skillPath(r.categorySlug, r.slug),
@@ -122,7 +122,7 @@ const SkillDetail = () => {
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
-                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/skills">Skills</Link></BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/skills/">Skills</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
                 {category && (
                   <>
@@ -304,7 +304,7 @@ const SkillDetail = () => {
                      skill.securityStatus === "community" ? `"Community" is a directory label, not a review. Read ${skill.name}'s SKILL.md and scripts, and test it in a sandbox, before installing.` :
                      `${skill.name} has not been formally reviewed. Review the SKILL.md permissions and test in a sandbox before production use.`}
                   </p>
-                  <Link to="/trust-methodology" className="text-xs text-primary hover:underline">Read our security methodology →</Link>
+                  <Link to="/methodology/" className="text-xs text-primary hover:underline">Read our security methodology →</Link>
                 </div>
               </motion.div>
 

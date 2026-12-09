@@ -95,7 +95,7 @@ const IntentHubPage = () => {
         <Navbar />
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Page Not Found</h1>
-          <Link to="/skills"><Button>Browse All Skills</Button></Link>
+          <Link to="/skills/"><Button>Browse All Skills</Button></Link>
         </div>
         <Footer />
       </div>
@@ -136,7 +136,7 @@ const IntentHubPage = () => {
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
-                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/skills">Skills</Link></BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/skills/">Skills</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem><BreadcrumbPage>{hub.title}</BreadcrumbPage></BreadcrumbItem>
               </BreadcrumbList>

@@ -10,6 +10,14 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+// Internal links must point at the canonical trailing-slash URL; slashless paths are served as duplicates.
+const withTrailingSlash = (path) => {
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
+  const [, base, rest] = path.match(/^([^?#]*)(.*)$/);
+  if (base.endsWith('/') || /\.[a-z0-9]+$/i.test(base.split('/').pop())) return path;
+  return `${base}/${rest}`;
+};
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
 const BASE_URL = 'https://openclaw-skillshub.com';
@@ -472,7 +480,7 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
     ];
 
     const sectionContent = article.sections.map(s =>
-      `<h2>${s.heading}</h2><p>${s.content.replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, '<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`
+      `<h2>${s.heading}</h2><p>${s.content.replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, (_, text, href) => `<a href="${withTrailingSlash(href)}">${text}</a>`).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`
     ).join('');
 
     // Mirror ArticlePage.tsx: the "TL;DR" line, the video titles and the skill picks. The picks are the body of a
@@ -510,7 +518,7 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
     title: 'OpenClaw Tutorials — Step-by-Step Guides | ClawSkills',
     description: 'Step-by-step tutorials for OpenClaw skills. From beginner setup to advanced multi-agent workflows.',
     canonical: `${BASE_URL}/tutorials/`,
-    bodyContent: `<h1>OpenClaw Tutorials</h1><ul>${tutorials.map(t => `<li><a href="/tutorials/${t.slug}">${t.title}</a> — ${t.metaDescription}</li>`).join('')}</ul>`
+    bodyContent: `<h1>OpenClaw Tutorials</h1><ul>${tutorials.map(t => `<li><a href="/tutorials/${t.slug}/">${t.title}</a> — ${t.metaDescription}</li>`).join('')}</ul>`
   }));
   count++;
 
@@ -558,7 +566,7 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
     title: 'OpenClaw Glossary — AI Agent Terms Explained | ClawSkills',
     description: 'Comprehensive glossary of OpenClaw and AI agent terms. Learn about skills, RAG pipelines, prompt chaining, LLM routing, and more.',
     canonical: `${BASE_URL}/glossary/`,
-    bodyContent: `<h1>OpenClaw Glossary</h1><ul>${glossaryEntries.map(g => `<li><a href="/glossary/${g.slug}">${g.term}</a> — ${g.shortDefinition}</li>`).join('')}</ul>`
+    bodyContent: `<h1>OpenClaw Glossary</h1><ul>${glossaryEntries.map(g => `<li><a href="/glossary/${g.slug}/">${g.term}</a> — ${g.shortDefinition}</li>`).join('')}</ul>`
   }));
   count++;
 

@@ -50,7 +50,7 @@ const TutorialsSection = () => {
                 transition={{ delay: i * 0.08 }}
               >
                 <Link
-                  to={`/tutorials/${tutorial.slug}`}
+                  to={`/tutorials/${tutorial.slug}/`}
                   className="group glass rounded-xl p-5 sm:p-6 card-hover block h-full"
                 >
                   <div className="flex items-center justify-between mb-3 sm:mb-4">
@@ -71,7 +71,7 @@ const TutorialsSection = () => {
         </div>
 
         <div className="text-center mt-8 sm:mt-10">
-          <Link to="/tutorials" className="text-sm text-primary hover:underline inline-flex items-center gap-1">
+          <Link to="/tutorials/" className="text-sm text-primary hover:underline inline-flex items-center gap-1">
             View all tutorials <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

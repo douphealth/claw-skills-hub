@@ -62,17 +62,17 @@ const HeroSection = () => {
           transition={{ delay: 0.65 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-12 px-4"
         >
-          <Link to="/skills" className="w-full sm:w-auto">
+          <Link to="/skills/" className="w-full sm:w-auto">
             <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-base px-8 h-12 gap-2 w-full sm:w-auto">
               Browse Documented Skills <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
-          <Link to="/pro-bundle" onClick={() => window.gtag?.('event', 'pro_bundle_cta_click', { currency: 'USD', value: 7.99, item_name: 'OpenClaw Skill Safety Kit', placement: 'homepage_hero' })} className="w-full sm:w-auto">
+          <Link to="/pro-bundle/" onClick={() => window.gtag?.('event', 'pro_bundle_cta_click', { currency: 'USD', value: 7.99, item_name: 'OpenClaw Skill Safety Kit', placement: 'homepage_hero' })} className="w-full sm:w-auto">
             <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-base px-8 h-12 gap-2 w-full sm:w-auto">
               Skill Safety Kit — $7.99 <Sparkles className="w-4 h-4" />
             </Button>
           </Link>
-          <Link to="/install" className="w-full sm:w-auto">
+          <Link to="/install/" className="w-full sm:w-auto">
             <Button size="lg" variant="outline" className="border-border text-foreground hover:bg-secondary font-medium text-base px-8 h-12 gap-2 w-full sm:w-auto">
               <Download className="w-4 h-4" /> Install Free
             </Button>

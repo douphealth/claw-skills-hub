@@ -19,6 +19,14 @@ import RelatedContent from "@/components/RelatedContent";
 import ArticleInfographic from "@/components/ArticleInfographic";
 import { skillPath } from "@/lib/routeUrls";
 
+// Internal links must point at the canonical trailing-slash URL; slashless paths are served as duplicates.
+const withTrailingSlash = (path: string): string => {
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
+  const [, base, rest] = path.match(/^([^?#]*)(.*)$/) as RegExpMatchArray;
+  if (base.endsWith('/') || /\.[a-z0-9]+$/i.test(base.split('/').pop())) return path;
+  return `${base}/${rest}`;
+};
+
 /** Extract Q&A pairs from FAQ sections using the **Question?**\nAnswer format */
 function extractFaqsFromArticle(sections: { heading: string; content: string }[]) {
   const faqs: { question: string; answer: string }[] = [];
@@ -68,7 +76,7 @@ const ArticlePage = () => {
         <Navbar />
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Article Not Found</h1>
-          <Link to="/articles"><Button>Browse All Articles</Button></Link>
+          <Link to="/articles/"><Button>Browse All Articles</Button></Link>
         </div>
         <Footer />
       </div>
@@ -137,7 +145,7 @@ const ArticlePage = () => {
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
-                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/articles">Articles</Link></BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/articles/">Articles</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem><BreadcrumbPage className="truncate max-w-[180px] sm:max-w-[200px]">{article.title}</BreadcrumbPage></BreadcrumbItem>
               </BreadcrumbList>
@@ -193,7 +201,7 @@ const ArticlePage = () => {
                         .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
                         .replace(
                           /\[\[(.*?)\|(.*?)\]\]/g,
-                          (_, text, path) => `<a href="${path}" data-internal="true" class="text-primary hover:underline font-medium transition-colors">${text}</a>`
+                          (_, text, path) => `<a href="${withTrailingSlash(path)}" data-internal="true" class="text-primary hover:underline font-medium transition-colors">${text}</a>`
                         );
                       return <p key={j} dangerouslySetInnerHTML={{ __html: processed }} />;
                     })}
@@ -303,7 +311,7 @@ const ArticlePage = () => {
           <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-4 sm:mb-6">More Articles</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             {otherArticles.map((a) => (
-              <Link key={a.slug} to={`/articles/${a.slug}`} className="group glass rounded-xl p-4 sm:p-5 card-hover">
+              <Link key={a.slug} to={`/articles/${a.slug}/`} className="group glass rounded-xl p-4 sm:p-5 card-hover">
                 <Badge variant="outline" className="text-[10px] mb-2 sm:mb-3 border-border text-muted-foreground">{a.tag}</Badge>
                 <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors mb-1.5 sm:mb-2 line-clamp-2">{a.title}</h4>
                 <span className="flex items-center gap-1 text-[10px] text-muted-foreground"><Clock className="w-2.5 h-2.5" />{a.readTime}</span>

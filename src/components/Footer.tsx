@@ -26,8 +26,8 @@ const Footer = () => {
           <div>
             <h4 className="text-sm font-semibold text-foreground mb-3">Directory</h4>
             <ul className="space-y-2">
-              <li><Link to="/skills" className="text-xs text-muted-foreground hover:text-primary transition-colors">All Skills</Link></li>
-              <li><Link to="/install" className="text-xs text-muted-foreground hover:text-primary transition-colors">Install Center</Link></li>
+              <li><Link to="/skills/" className="text-xs text-muted-foreground hover:text-primary transition-colors">All Skills</Link></li>
+              <li><Link to="/install/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Install Center</Link></li>
               {topCategories.map((cat) => (
                 <li key={cat.slug}>
                   <Link to={categoryPath(cat.slug)} className="text-xs text-muted-foreground hover:text-primary transition-colors">
@@ -41,11 +41,11 @@ const Footer = () => {
           <div>
             <h4 className="text-sm font-semibold text-foreground mb-3">Resources</h4>
             <ul className="space-y-2">
-              <li><Link to="/articles" className="text-xs text-muted-foreground hover:text-primary transition-colors">Best Skills Lists</Link></li>
-              <li><Link to="/tutorials" className="text-xs text-muted-foreground hover:text-primary transition-colors">Tutorials</Link></li>
-              <li><Link to="/glossary" className="text-xs text-muted-foreground hover:text-primary transition-colors">Glossary</Link></li>
-              <li><Link to="/tutorials/openclaw-skill-security-checklist" className="text-xs text-muted-foreground hover:text-primary transition-colors">Security Guide</Link></li>
-              <li><Link to="/methodology" className="text-xs text-muted-foreground hover:text-primary transition-colors">Trust Score Methodology</Link></li>
+              <li><Link to="/articles/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Best Skills Lists</Link></li>
+              <li><Link to="/tutorials/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Tutorials</Link></li>
+              <li><Link to="/glossary/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Glossary</Link></li>
+              <li><Link to="/tutorials/openclaw-skill-security-checklist/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Security Guide</Link></li>
+              <li><Link to="/methodology/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Trust Score Methodology</Link></li>
               <li><a href="/#newsletter" className="text-xs text-muted-foreground hover:text-primary transition-colors">Newsletter</a></li>
               <li><a href="/llms.txt" className="text-xs text-muted-foreground hover:text-primary transition-colors">llms.txt</a></li>
             </ul>
@@ -105,8 +105,8 @@ const Footer = () => {
               </span>
             </p>
             <div className="flex gap-4">
-              <Link to="/privacy" className="text-xs text-muted-foreground hover:text-primary transition-colors">Privacy</Link>
-              <Link to="/terms" className="text-xs text-muted-foreground hover:text-primary transition-colors">Terms</Link>
+              <Link to="/privacy/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Privacy</Link>
+              <Link to="/terms/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Terms</Link>
             </div>
           </div>
         </div>

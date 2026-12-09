@@ -289,7 +289,7 @@ const ProBundle = () => {
             <p className="text-muted-foreground mb-8">Checker, catalogue, playbooks and templates. ${PRICE}, once.</p>
             <BuyButton available={available} link={link} placement="footer" />
             <p className="text-sm text-muted-foreground mt-6">
-              Prefer free? <Link className="text-primary underline" to="/install">Install skills free</Link> or browse <Link className="text-primary underline" to="/skills">documented skills</Link> <ArrowRight className="inline h-3 w-3" />
+              Prefer free? <Link className="text-primary underline" to="/install/">Install skills free</Link> or browse <Link className="text-primary underline" to="/skills/">documented skills</Link> <ArrowRight className="inline h-3 w-3" />
             </p>
           </div>
         </section>

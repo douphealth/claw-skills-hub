@@ -42,7 +42,7 @@ const CategoryLanding = () => {
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Category Not Found</h1>
           <p className="text-muted-foreground mb-8">This category doesn't exist.</p>
-          <Link to="/skills"><Button>Browse All Skills</Button></Link>
+          <Link to="/skills/"><Button>Browse All Skills</Button></Link>
         </div>
         <Footer />
       </div>
@@ -90,7 +90,7 @@ const CategoryLanding = () => {
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
-                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/skills">Skills</Link></BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/skills/">Skills</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem><BreadcrumbPage>{category.name}</BreadcrumbPage></BreadcrumbItem>
               </BreadcrumbList>
