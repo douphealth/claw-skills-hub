@@ -657,12 +657,12 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
   writeRoute('/methodology', injectMeta(template, {
     title: 'Trust Score Methodology — How Every OpenClaw Skill Score Is Calculated',
     description: 'The six dimensions behind every ClawSkills Trust Score, the exact formula for each, and which three are derived from audit status rather than independently measured.',
-    canonical: `${BASE_URL}/methodology`,
+    canonical: `${BASE_URL}/methodology/`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: "Trust Score Methodology",
-      url: `${BASE_URL}/methodology`,
+      url: `${BASE_URL}/methodology/`,
       description: "How the ClawSkills Trust Score is calculated from six dimensions, including which are measured and which are derived."
     },
     bodyContent: `<h1>Trust Score Methodology</h1><p>Every skill on ClawSkills shows a Trust Score from 0 to 100, calculated from six dimensions scored 0-10 each and normalised against a 60-point maximum.</p><h2>The six dimensions</h2><ul><li><strong>Security Audit</strong> (measured) — verified 10, community 6, unreviewed 2.</li><li><strong>Update Recency</strong> (measured) — under 2 months 10, under 6 months 7, otherwise 4.</li><li><strong>Community Trust</strong> (measured) — the skill rating multiplied by 2.</li><li><strong>Documentation Quality</strong> (derived) — verified 9, otherwise 6. Not independently assessed.</li><li><strong>Permission Scope</strong> (derived) — verified 9, community 7, unreviewed 4. No permission manifest is inspected.</li><li><strong>Open Source</strong> (derived) — always 10, so it never distinguishes one skill from another.</li></ul><p>The score is primarily a restatement of audit status and how recently a skill was updated. It is not an assessment of what a skill does or whether its code is safe.</p>`

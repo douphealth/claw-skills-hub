@@ -117,7 +117,7 @@ const Methodology = () => {
       <SEOHead
         title="Trust Score Methodology — How Every OpenClaw Skill Score Is Calculated"
         description="The six dimensions behind every ClawSkills Trust Score, the exact formula for each, and which three are derived from audit status rather than independently measured."
-        canonical="https://openclaw-skillshub.com/methodology"
+        canonical="https://openclaw-skillshub.com/methodology/"
         jsonLd={jsonLd}
       />
       <Navbar />

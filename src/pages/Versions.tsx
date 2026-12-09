@@ -44,7 +44,7 @@ const Versions = () => {
       <SEOHead
         title="OpenClaw Version Comparison — All Releases & Migration Guides"
         description="Compare OpenClaw versions from 2026.2.21 to 2026.3.24. Feature comparison tables, risk levels, breaking changes, migration guides, and direct GitHub links for every release."
-        canonical="https://openclaw-skillshub.com/versions"
+        canonical="https://openclaw-skillshub.com/versions/"
         jsonLd={faq ? [faq] : []}
       />
       <Navbar />

@@ -170,7 +170,7 @@ const ProBundle = () => {
       <SEOHead
         title={`${PRODUCT_NAME}: check ClawHub skills before you install ($${PRICE})`}
         description={`clawkit checks any ClawHub skill's publisher, scanners and copycats in seconds. Plus a catalogue of the ${stats.skills} most-downloaded skills with scan results, playbooks and SKILL.md templates. $${PRICE} one-time download.`}
-        canonical={`${SITE_URL}/pro-bundle`}
+        canonical={`${SITE_URL}/pro-bundle/`}
         ogImage={`${SITE_URL}/og-image.png`}
         jsonLd={[
           productJsonLd(available === true),
