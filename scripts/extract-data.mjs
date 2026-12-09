@@ -21,6 +21,7 @@ async function extract() {
     articles: 'src/data/articles.ts',
     tutorials: 'src/data/tutorials.ts',
     glossary: 'src/data/glossary.ts',
+    intentHubs: 'src/data/intentHubs.ts',
   };
 
   const result = {};
@@ -61,6 +62,12 @@ async function extract() {
       result.tutorials = mod.tutorials;
     } else if (key === 'glossary') {
       result.glossaryEntries = mod.glossaryEntries;
+    } else if (key === 'intentHubs') {
+      // Resolve each hub's skills here so prerender mirrors getHubSkills() in IntentHubPage.tsx.
+      result.intentHubs = mod.intentHubs.map((hub) => ({
+        ...hub,
+        hubSkills: mod.getHubSkills(hub).map((s) => ({ name: s.name, slug: s.slug, categorySlug: s.categorySlug, description: s.description })),
+      }));
     }
 
     fs.unlinkSync(outfile);
@@ -71,7 +78,7 @@ async function extract() {
     JSON.stringify(result)
   );
 
-  console.log(`✅ Extracted data: ${result.skills?.length} skills, ${result.articles?.length} articles, ${result.tutorials?.length} tutorials, ${result.glossaryEntries?.length} glossary entries`);
+  console.log(`✅ Extracted data: ${result.skills?.length} skills, ${result.articles?.length} articles, ${result.tutorials?.length} tutorials, ${result.glossaryEntries?.length} glossary entries, ${result.intentHubs?.length} intent hubs`);
 }
 
 extract().catch(console.error);

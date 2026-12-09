@@ -121,7 +121,7 @@ const IntentHubPage = () => {
       <SEOHead
         title={hub.seoTitle}
         description={hub.metaDescription}
-        canonical={`https://openclaw-skillshub.com/use-cases/${hub.slug}`}
+        canonical={`https://openclaw-skillshub.com/use-cases/${hub.slug}/`}
         type="article"
         jsonLd={jsonLd}
       />

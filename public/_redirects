@@ -6,5 +6,43 @@
 /bundle /pro-bundle/ 301
 /bundle/ /pro-bundle/ 301
 
+# Legacy URLs Google reports as 404 (GSC, 2026-12-09) -> closest live page.
+# Must stay above the generic /skills/:category/:skill rule.
+/compare /skills/compare/ 301
+/compare/* /skills/compare/ 301
+/trust-methodology /methodology 301
+/trust-methodology/ /methodology 301
+/trust-score-methodology /methodology 301
+/trust-score-methodology/ /methodology 301
+/editorial-policy /methodology 301
+/editorial-policy/ /methodology 301
+/best-claude-skills /articles/best-openclaw-skills-2026/ 301
+/best-claude-skills/ /articles/best-openclaw-skills-2026/ 301
+/use-cases/best-free-openclaw-skills /articles/best-openclaw-skills-2026/ 301
+/use-cases/best-free-openclaw-skills/ /articles/best-openclaw-skills-2026/ 301
+/use-cases/best-openclaw-skills-for-data-scientists /use-cases/best-openclaw-skills-for-research/ 301
+/use-cases/best-openclaw-skills-for-data-scientists/ /use-cases/best-openclaw-skills-for-research/ 301
+/use-cases/best-openclaw-skills-for-devops-engineers /articles/best-openclaw-skills-coding-devops/ 301
+/use-cases/best-openclaw-skills-for-devops-engineers/ /articles/best-openclaw-skills-coding-devops/ 301
+/use-cases/best-openclaw-skills-for-content-creators /articles/best-skills-content-creators/ 301
+/use-cases/best-openclaw-skills-for-content-creators/ /articles/best-skills-content-creators/ 301
+/use-cases/best-openclaw-skills-for-startups /articles/best-openclaw-skills-for-founders/ 301
+/use-cases/best-openclaw-skills-for-startups/ /articles/best-openclaw-skills-for-founders/ 301
+/tutorials/how-to-install-claude-skills /articles/how-to-install-openclaw-skills/ 301
+/tutorials/how-to-install-claude-skills/ /articles/how-to-install-openclaw-skills/ 301
+/tutorials/how-to-add-skills-to-claude-code /articles/how-to-install-openclaw-skills/ 301
+/tutorials/how-to-add-skills-to-claude-code/ /articles/how-to-install-openclaw-skills/ 301
+/tutorials/how-to-use-claude-skills /articles/how-to-install-openclaw-skills/ 301
+/tutorials/how-to-use-claude-skills/ /articles/how-to-install-openclaw-skills/ 301
+/tutorials/how-to-build-a-claude-skill /articles/how-to-create-openclaw-skills/ 301
+/tutorials/how-to-build-a-claude-skill/ /articles/how-to-create-openclaw-skills/ 301
+/security/openclaw-skills-risk-report-2026 /articles/openclaw-skills-security/ 301
+/security/openclaw-skills-risk-report-2026/ /articles/openclaw-skills-security/ 301
+/skills/marketing-sales/content-calendar /skills/productivity/calendar-manager/ 301
+/skills/marketing-sales/content-calendar/ /skills/productivity/calendar-manager/ 301
+/skills/devops-cloud/docker-captain /skills/devops-cloud/docker-compose/ 301
+/skills/devops-cloud/docker-captain/ /skills/devops-cloud/docker-compose/ 301
+/compare/ /skills/compare/ 301
+
 # Canonicalize dynamic skill detail URLs before the SPA renders.
 /skills/:category/:skill /skills/:category/:skill/ 301
