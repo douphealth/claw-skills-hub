@@ -42,14 +42,26 @@ if (!fs.existsSync(dist) || !fs.existsSync(dataPath)) {
     if (canonical !== `https://openclaw-skillshub.com${route}`) {
       fail(`Skill canonical mismatch for ${route}: ${canonical || "missing"}`);
     }
-    if (h1 !== skill.name) {
+    // Registry-rebuilt skills are indexable and titled "<name> OpenClaw skill";
+    // the rest stay noindex and out of the sitemap (see vite-plugin-sitemap.ts).
+    const indexable = Boolean(skill.registry);
+    const expectedH1 = indexable ? `${skill.name} OpenClaw skill` : skill.name;
+    if (h1 !== expectedH1) {
       fail(`Skill H1 mismatch for ${route}: ${h1 || "missing"}`);
     }
     if (html.includes("Install: undefined")) {
       fail(`Skill prerender contains an undefined install command: ${route}`);
     }
-    if (!sitemap.includes(`<loc>https://openclaw-skillshub.com${route}</loc>`)) {
-      fail(`Skill route missing from sitemap: ${route}`);
+    const noindex = /<meta name="robots" content="noindex/i.test(html);
+    if (indexable === noindex) {
+      fail(`Skill robots mismatch for ${route}: expected ${indexable ? "index" : "noindex"}`);
+    }
+    const inSitemap = sitemap.includes(`<loc>https://openclaw-skillshub.com${route}</loc>`);
+    if (indexable && !inSitemap) {
+      fail(`Indexable skill route missing from sitemap: ${route}`);
+    }
+    if (!indexable && inSitemap) {
+      fail(`Noindex skill route listed in sitemap: ${route}`);
     }
     if (sitemap.includes(`<loc>https://openclaw-skillshub.com${route.slice(0, -1)}</loc>`)) {
       fail(`Noncanonical skill URL remains in sitemap: ${route.slice(0, -1)}`);

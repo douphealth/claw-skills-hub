@@ -10,6 +10,8 @@ export interface IntentHub {
   keyFacts: string[];
   categoryFilters?: string[];
   skillSlugs?: string[];
+  /** Guides to read next. Rendered on the page and in the prerendered HTML. */
+  relatedLinks?: { label: string; path: string }[];
   bestFor: string;
   icon: string;
   faqs: { question: string; answer: string }[];
@@ -44,18 +46,17 @@ export const intentHubs: IntentHub[] = [
     seoTitle: "Best OpenClaw Skills for Productivity: Automate Tasks & Save Hours",
     metaDescription: "Top OpenClaw productivity skills for task management, calendar sync, note-taking, and workflow automation. Free, verified, one-click install.",
     h1: "Best OpenClaw Skills for Productivity",
-    directAnswer: "The best OpenClaw productivity skills are Notion Sync, Calendar Manager, and Task Orchestrator. They automate daily workflows, sync your tools, and manage tasks with AI — saving 5+ hours per week for most users.",
+    directAnswer: "The best OpenClaw productivity skills are Notion Sync, Calendar Manager, and Todoist Sync. They sync your notes, calendar and task list with OpenClaw so the agent can create, schedule and organize work for you.",
     keyFacts: [
-      "15+ productivity skills across task management and automation",
-      "Integrates with Notion, Google Calendar, Todoist, and more",
+      "14 productivity and note-taking skills listed below",
+      "Integrates with Notion, Google Calendar, Outlook, Todoist, Slack, and more",
       "Most skills are verified and free to use",
-      "Average user saves 5+ hours per week",
     ],
     categoryFilters: ["productivity", "notes-pkm"],
     bestFor: "Knowledge workers, managers, and freelancers who want to automate repetitive tasks and streamline daily workflows.",
     icon: "ListChecks",
     faqs: [
-      { question: "What OpenClaw skills help with productivity?", answer: "Top picks include Notion Sync (bi-directional sync), Calendar Manager (smart scheduling), Task Orchestrator (AI task prioritization), and Email Drafter (context-aware email composition)." },
+      { question: "What OpenClaw skills help with productivity?", answer: "Top picks include Notion Sync (bi-directional Notion sync), Calendar Manager (Google Calendar and Outlook scheduling), Todoist Sync (AI task prioritization), and Slack Connector (messages and channels)." },
       { question: "Do productivity skills work with my existing tools?", answer: "Yes — most integrate with popular tools like Notion, Google Workspace, Todoist, Slack, and Microsoft 365 via official APIs." },
     ],
   },
@@ -71,6 +72,12 @@ export const intentHubs: IntentHub[] = [
       "Average setup time: under 2 minutes per skill",
       "No coding required for basic usage",
       "Works on macOS, Linux, and Windows WSL",
+    ],
+    skillSlugs: ["gpt-prompt-chainer", "deep-research", "browser-pilot", "notion-sync", "llm-router"],
+    relatedLinks: [
+      { label: "Getting started with OpenClaw skills", path: "/articles/getting-started-openclaw-skills-beginner/" },
+      { label: "What are OpenClaw skills?", path: "/articles/what-are-openclaw-skills/" },
+      { label: "What to check before installing a skill", path: "/tutorials/openclaw-skill-security-checklist/" },
     ],
     bestFor: "First-time OpenClaw users who want a safe, guided introduction to AI agent skills.",
     icon: "GraduationCap",
@@ -93,6 +100,12 @@ export const intentHubs: IntentHub[] = [
       "Be most careful with skills that run shell commands, read files or call the network",
       "Try new skills in a sandbox or throwaway environment first",
     ],
+    relatedLinks: [
+      { label: "What to check before installing a skill", path: "/tutorials/openclaw-skill-security-checklist/" },
+      { label: "Are OpenClaw skills safe?", path: "/articles/openclaw-skills-security/" },
+      { label: "OpenClaw security audit checklist", path: "/articles/security-audit-checklist-openclaw-skills/" },
+      { label: "How the Trust Score is calculated", path: "/methodology/" },
+    ],
     bestFor: "Developers and teams who want a repeatable check before installing third-party skills.",
     icon: "ShieldCheck",
     faqs: [
@@ -107,19 +120,17 @@ export const intentHubs: IntentHub[] = [
     seoTitle: "Best OpenClaw Skills for Research & Knowledge Synthesis (2026)",
     metaDescription: "Top OpenClaw research skills for deep web search, academic analysis, and knowledge synthesis. Verified, free, instant install.",
     h1: "Best OpenClaw Skills for Research & Knowledge Synthesis",
-    directAnswer: "The best research skills are Deep Research (multi-source synthesis), Scholar Search (academic papers), and Web Scraper Pro (structured data extraction). They turn hours of manual research into minutes of AI-powered analysis.",
+    directAnswer: "The best research skills are Deep Research (multi-source synthesis), Academic Search (Google Scholar, arXiv, PubMed and Semantic Scholar), and Web Scraper Pro (structured data extraction). Together they cover web, academic and data-extraction research.",
     keyFacts: [
-      "8+ research-focused skills available",
-      "Deep Research can synthesize 20+ sources per query",
+      "8 research-focused skills listed below",
       "Academic, web, and data extraction workflows covered",
-      "All top picks are verified safe",
     ],
     categoryFilters: ["search-research"],
     bestFor: "Researchers, analysts, journalists, and students who need to gather and synthesize information from multiple sources quickly.",
     icon: "Search",
     faqs: [
-      { question: "Can OpenClaw skills replace manual research?", answer: "For many use cases, yes. Deep Research can synthesize findings from 20+ sources in minutes. However, critical research still benefits from human verification of AI-gathered results." },
-      { question: "Do research skills work with academic databases?", answer: "Scholar Search integrates with Google Scholar, Semantic Scholar, and arXiv. Other skills can scrape any publicly accessible research database." },
+      { question: "Can OpenClaw skills replace manual research?", answer: "They can speed up gathering and summarizing sources, but they do not replace checking them. Verify important findings against the original sources before relying on them." },
+      { question: "Do research skills work with academic databases?", answer: "Academic Search covers Google Scholar, arXiv, PubMed, and Semantic Scholar. ArXiv Explorer focuses on arXiv papers, and Web Scraper Pro can extract data from publicly accessible pages." },
     ],
   },
   {
@@ -128,19 +139,19 @@ export const intentHubs: IntentHub[] = [
     seoTitle: "Best OpenClaw Skills for Marketing & Sales in 2026",
     metaDescription: "Top OpenClaw marketing skills for SEO, email campaigns, social media, and sales pipelines. AI-powered automation for growth teams.",
     h1: "Best OpenClaw Skills for Marketing & Sales",
-    directAnswer: "The best marketing skills are SEO Analyzer (technical SEO audits), Email Drafter (AI-powered campaigns), Social Publisher (multi-platform posting), and Lead Scorer (AI lead qualification).",
+    directAnswer: "The best marketing skills are SEO Optimizer (on-page and technical SEO audits), Email Campaign (AI-written campaigns with A/B testing), Social Media Manager (multi-platform posting via Postiz), and Lead Scorer (AI lead qualification).",
     keyFacts: [
-      "12+ marketing and sales skills available",
+      "6 marketing and sales skills listed below",
       "Covers SEO, email, social media, and lead management",
-      "Integrates with HubSpot, Mailchimp, and Google Analytics",
+      "Integrates with HubSpot, Salesforce, Pipedrive, Google Analytics 4, and Postiz",
       "Most skills are verified or community-reviewed",
     ],
     categoryFilters: ["marketing-sales"],
     bestFor: "Marketing teams, growth hackers, solopreneurs, and sales teams who want to automate campaigns and scale outreach.",
     icon: "Megaphone",
     faqs: [
-      { question: "Can OpenClaw skills help with SEO?", answer: "Yes. SEO Analyzer performs technical audits, keyword analysis, and content optimization. Combined with Deep Research, you can automate competitive analysis and content gap identification." },
-      { question: "Do marketing skills integrate with my CRM?", answer: "Lead Scorer and CRM Sync skills integrate with HubSpot, Salesforce, and Pipedrive. Email skills work with Mailchimp, SendGrid, and Gmail." },
+      { question: "Can OpenClaw skills help with SEO?", answer: "Yes. SEO Optimizer handles keyword research, content scoring, and technical SEO audits, and GA4 Analytics lets you query Google Analytics 4 in plain language. Combined with Deep Research, you can speed up competitor and content-gap research." },
+      { question: "Do marketing skills integrate with my CRM?", answer: "CRM Connector works with HubSpot, Salesforce, and Pipedrive, and Lead Scorer prioritizes the leads you pull in. Email Campaign designs, sends, and analyzes campaigns." },
     ],
   },
 ];

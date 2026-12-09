@@ -112,7 +112,7 @@ const IntentHubPage = () => {
   const itemList = itemListJsonLd(
     hubSkills.map((s, i) => ({ name: s.name, url: skillPath(s.categorySlug, s.slug), position: i + 1 }))
   );
-  const jsonLd = [breadcrumbs, itemList, ...(faq ? [faq] : [])];
+  const jsonLd = [breadcrumbs, ...(hubSkills.length ? [itemList] : []), ...(faq ? [faq] : [])];
 
   const IconComp = (LucideIcons as unknown as Record<string, typeof Zap>)[hub.icon] || Zap;
 
@@ -183,16 +183,36 @@ const IntentHubPage = () => {
       </section>
 
       {/* Skills List */}
-      <section className="pb-16">
-        <div className="container mx-auto px-6">
-          <h2 className="text-2xl font-bold text-foreground mb-8">Top {hubSkills.length} Skills — Ranked & Reviewed</h2>
-          <div className="space-y-4 max-w-4xl">
-            {hubSkills.map((skill, i) => (
-              <SkillRow key={skill.slug} skill={skill} index={i} />
-            ))}
+      {hubSkills.length > 0 && (
+        <section className="pb-16">
+          <div className="container mx-auto px-6">
+            <h2 className="text-2xl font-bold text-foreground mb-8">Top {hubSkills.length} Skills — Ranked & Reviewed</h2>
+            <div className="space-y-4 max-w-4xl">
+              {hubSkills.map((skill, i) => (
+                <SkillRow key={skill.slug} skill={skill} index={i} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* Related guides */}
+      {hub.relatedLinks && hub.relatedLinks.length > 0 && (
+        <section className="pb-16">
+          <div className="container mx-auto px-6 max-w-3xl">
+            <h2 className="text-2xl font-bold text-foreground mb-6">Related guides</h2>
+            <ul className="space-y-3">
+              {hub.relatedLinks.map((l) => (
+                <li key={l.path}>
+                  <Link to={l.path} className="inline-flex items-center gap-2 text-primary hover:underline">
+                    {l.label} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* FAQ */}
       {hub.faqs.length > 0 && (

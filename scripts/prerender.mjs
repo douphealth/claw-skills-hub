@@ -621,6 +621,7 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
     const url = `${BASE_URL}/use-cases/${hub.slug}/`;
     const skillsList = hub.hubSkills.map(s => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${esc(s.name)}</a> — ${esc(s.description || '')}</li>`).join('');
     const facts = hub.keyFacts.map(f => `<li>${esc(f)}</li>`).join('');
+    const relatedList = (hub.relatedLinks || []).map(l => `<li><a href="${l.path}">${esc(l.label)}</a></li>`).join('');
     const faqHtml = hub.faqs.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
     writeRoute(`/use-cases/${hub.slug}`, injectMeta(template, {
       title: hub.seoTitle,
@@ -637,18 +638,18 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
             { "@type": "ListItem", position: 3, name: hub.title, item: url }
           ]
         },
-        {
+        ...(hub.hubSkills.length ? [{
           "@context": "https://schema.org",
           "@type": "ItemList",
           itemListElement: hub.hubSkills.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${BASE_URL}/skills/${s.categorySlug}/${s.slug}/` }))
-        },
+        }] : []),
         ...(hub.faqs.length ? [{
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: hub.faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } }))
         }] : [])
       ],
-      bodyContent: `<h1>${esc(hub.h1)}</h1><p>${esc(hub.directAnswer)}</p><h2>Key facts</h2><ul>${facts}</ul><h2>Skills in this guide</h2><ul>${skillsList}</ul><p><strong>Best for:</strong> ${esc(hub.bestFor)}</p>${faqHtml ? `<h2>Frequently asked questions</h2>${faqHtml}` : ''}`
+      bodyContent: `<h1>${esc(hub.h1)}</h1><p>${esc(hub.directAnswer)}</p><h2>Key facts</h2><ul>${facts}</ul>${skillsList ? `<h2>Skills in this guide</h2><ul>${skillsList}</ul>` : ''}${relatedList ? `<h2>Related guides</h2><ul>${relatedList}</ul>` : ''}<p><strong>Best for:</strong> ${esc(hub.bestFor)}</p>${faqHtml ? `<h2>Frequently asked questions</h2>${faqHtml}` : ''}`
     }));
     count++;
   }
