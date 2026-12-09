@@ -21,12 +21,12 @@ const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
       <div className="absolute inset-0">
-        <img src={heroBg} alt="OpenClaw AI agent skills directory — abstract technology background" className="w-full h-full object-cover opacity-40" loading="eager" decoding="async" />
+        <img src={heroBg} alt="OpenClaw AI agent skills directory — abstract technology background" className="w-full h-full object-cover opacity-40" loading="eager" fetchPriority="high" decoding="async" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
       </div>
       <div className="absolute inset-0 grid-pattern opacity-30" />
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-glow opacity-[0.04] blur-[120px]" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-glow opacity-[0.06] blur-[100px]" />
+      <div className="hidden md:block absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-glow opacity-[0.04] blur-[120px]" />
+      <div className="hidden md:block absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-glow opacity-[0.06] blur-[100px]" />
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 text-center">
         <motion.div
