@@ -89,7 +89,7 @@ const TrustScore = ({ status, rating, lastUpdated, compact = false }: TrustScore
           );
         })}
       </div>
-      <a href="/methodology" className="text-xs text-primary hover:underline mt-4 block">How we calculate Trust Scores →</a>
+      <a href="/methodology/" className="text-xs text-primary hover:underline mt-4 block">How we calculate Trust Scores →</a>
     </div>
   );
 };

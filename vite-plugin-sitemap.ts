@@ -24,6 +24,10 @@ function buildEntries(): SitemapEntry[] {
     { loc: "/glossary/", changefreq: "weekly", priority: 0.8 },
     { loc: "/privacy/", changefreq: "monthly", priority: 0.3 },
     { loc: "/terms/", changefreq: "monthly", priority: 0.3 },
+    { loc: "/install/", changefreq: "weekly", priority: 0.7 },
+    { loc: "/versions/", changefreq: "weekly", priority: 0.6 },
+    { loc: "/methodology/", changefreq: "monthly", priority: 0.5 },
+    { loc: "/pro-bundle/", changefreq: "monthly", priority: 0.5 },
   ];
 
   categories.forEach((cat) => {

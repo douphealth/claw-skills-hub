@@ -31,7 +31,7 @@ const ArticlesSection = () => {
             viewport={{ once: true }}
           >
             <Link
-              to={`/articles/${featured.slug}`}
+              to={`/articles/${featured.slug}/`}
               className="group glass rounded-2xl card-hover flex flex-col justify-between min-h-[280px] sm:min-h-[340px] relative overflow-hidden block"
             >
               {heroImg && (
@@ -69,7 +69,7 @@ const ArticlesSection = () => {
                   transition={{ delay: i * 0.08 }}
                 >
                   <Link
-                    to={`/articles/${article.slug}`}
+                    to={`/articles/${article.slug}/`}
                     className="group glass rounded-xl card-hover flex flex-col justify-between h-full relative overflow-hidden block"
                   >
                     {img && (
@@ -96,7 +96,7 @@ const ArticlesSection = () => {
         </div>
 
         <div className="text-center mt-8 sm:mt-10">
-          <Link to="/articles" className="text-sm text-primary hover:underline inline-flex items-center gap-1">
+          <Link to="/articles/" className="text-sm text-primary hover:underline inline-flex items-center gap-1">
             View all articles <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

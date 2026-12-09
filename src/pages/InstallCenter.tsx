@@ -91,7 +91,7 @@ const InstallCenter = () => {
       <SEOHead
         title="Installation Center — OpenClaw Setup & Skill Install Commands"
         description="Install commands for OpenClaw and 5,705+ indexed skills. Step-by-step guides for macOS, Linux, and Windows WSL with one-click copy."
-        canonical="https://openclaw-skillshub.com/install"
+        canonical="https://openclaw-skillshub.com/install/"
         jsonLd={[bJsonLd, pJsonLd, ...(fJson ? [fJson] : [])]}
       />
       <Navbar />

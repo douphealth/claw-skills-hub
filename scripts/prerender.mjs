@@ -10,6 +10,14 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+// Internal links must point at the canonical trailing-slash URL; slashless paths are served as duplicates.
+const withTrailingSlash = (path) => {
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
+  const [, base, rest] = path.match(/^([^?#]*)(.*)$/);
+  if (base.endsWith('/') || /\.[a-z0-9]+$/i.test(base.split('/').pop())) return path;
+  return `${base}/${rest}`;
+};
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
 const BASE_URL = 'https://openclaw-skillshub.com';
@@ -472,7 +480,7 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
     ];
 
     const sectionContent = article.sections.map(s =>
-      `<h2>${s.heading}</h2><p>${s.content.replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, '<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`
+      `<h2>${s.heading}</h2><p>${s.content.replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, (_, text, href) => `<a href="${withTrailingSlash(href)}">${text}</a>`).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`
     ).join('');
 
     // Mirror ArticlePage.tsx: the "TL;DR" line, the video titles and the skill picks. The picks are the body of a
@@ -510,7 +518,7 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
     title: 'OpenClaw Tutorials — Step-by-Step Guides | ClawSkills',
     description: 'Step-by-step tutorials for OpenClaw skills. From beginner setup to advanced multi-agent workflows.',
     canonical: `${BASE_URL}/tutorials/`,
-    bodyContent: `<h1>OpenClaw Tutorials</h1><ul>${tutorials.map(t => `<li><a href="/tutorials/${t.slug}">${t.title}</a> — ${t.metaDescription}</li>`).join('')}</ul>`
+    bodyContent: `<h1>OpenClaw Tutorials</h1><ul>${tutorials.map(t => `<li><a href="/tutorials/${t.slug}/">${t.title}</a> — ${t.metaDescription}</li>`).join('')}</ul>`
   }));
   count++;
 
@@ -558,7 +566,7 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
     title: 'OpenClaw Glossary — AI Agent Terms Explained | ClawSkills',
     description: 'Comprehensive glossary of OpenClaw and AI agent terms. Learn about skills, RAG pipelines, prompt chaining, LLM routing, and more.',
     canonical: `${BASE_URL}/glossary/`,
-    bodyContent: `<h1>OpenClaw Glossary</h1><ul>${glossaryEntries.map(g => `<li><a href="/glossary/${g.slug}">${g.term}</a> — ${g.shortDefinition}</li>`).join('')}</ul>`
+    bodyContent: `<h1>OpenClaw Glossary</h1><ul>${glossaryEntries.map(g => `<li><a href="/glossary/${g.slug}/">${g.term}</a> — ${g.shortDefinition}</li>`).join('')}</ul>`
   }));
   count++;
 
@@ -649,12 +657,12 @@ ${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`)
   writeRoute('/methodology', injectMeta(template, {
     title: 'Trust Score Methodology — How Every OpenClaw Skill Score Is Calculated',
     description: 'The six dimensions behind every ClawSkills Trust Score, the exact formula for each, and which three are derived from audit status rather than independently measured.',
-    canonical: `${BASE_URL}/methodology`,
+    canonical: `${BASE_URL}/methodology/`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: "Trust Score Methodology",
-      url: `${BASE_URL}/methodology`,
+      url: `${BASE_URL}/methodology/`,
       description: "How the ClawSkills Trust Score is calculated from six dimensions, including which are measured and which are derived."
     },
     bodyContent: `<h1>Trust Score Methodology</h1><p>Every skill on ClawSkills shows a Trust Score from 0 to 100, calculated from six dimensions scored 0-10 each and normalised against a 60-point maximum.</p><h2>The six dimensions</h2><ul><li><strong>Security Audit</strong> (measured) — verified 10, community 6, unreviewed 2.</li><li><strong>Update Recency</strong> (measured) — under 2 months 10, under 6 months 7, otherwise 4.</li><li><strong>Community Trust</strong> (measured) — the skill rating multiplied by 2.</li><li><strong>Documentation Quality</strong> (derived) — verified 9, otherwise 6. Not independently assessed.</li><li><strong>Permission Scope</strong> (derived) — verified 9, community 7, unreviewed 4. No permission manifest is inspected.</li><li><strong>Open Source</strong> (derived) — always 10, so it never distinguishes one skill from another.</li></ul><p>The score is primarily a restatement of audit status and how recently a skill was updated. It is not an assessment of what a skill does or whether its code is safe.</p>`

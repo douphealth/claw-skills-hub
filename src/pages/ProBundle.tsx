@@ -170,7 +170,7 @@ const ProBundle = () => {
       <SEOHead
         title={`${PRODUCT_NAME}: check ClawHub skills before you install ($${PRICE})`}
         description={`clawkit checks any ClawHub skill's publisher, scanners and copycats in seconds. Plus a catalogue of the ${stats.skills} most-downloaded skills with scan results, playbooks and SKILL.md templates. $${PRICE} one-time download.`}
-        canonical={`${SITE_URL}/pro-bundle`}
+        canonical={`${SITE_URL}/pro-bundle/`}
         ogImage={`${SITE_URL}/og-image.png`}
         jsonLd={[
           productJsonLd(available === true),
@@ -289,7 +289,7 @@ const ProBundle = () => {
             <p className="text-muted-foreground mb-8">Checker, catalogue, playbooks and templates. ${PRICE}, once.</p>
             <BuyButton available={available} link={link} placement="footer" />
             <p className="text-sm text-muted-foreground mt-6">
-              Prefer free? <Link className="text-primary underline" to="/install">Install skills free</Link> or browse <Link className="text-primary underline" to="/skills">documented skills</Link> <ArrowRight className="inline h-3 w-3" />
+              Prefer free? <Link className="text-primary underline" to="/install/">Install skills free</Link> or browse <Link className="text-primary underline" to="/skills/">documented skills</Link> <ArrowRight className="inline h-3 w-3" />
             </p>
           </div>
         </section>

@@ -118,7 +118,7 @@ const ProBundleAccess = ({ mode }: { mode: "success" | "restore" }) => {
           )}
           {state.kind !== "ready" && (state.kind === "error" || mode === "restore") && <RestoreForm onFound={setSid} />}
           <p className="text-center text-sm text-muted-foreground">
-            Not bought it yet? <Link className="text-primary underline" to="/pro-bundle">The {PRODUCT_NAME} is ${PRICE}</Link>.
+            Not bought it yet? <Link className="text-primary underline" to="/pro-bundle/">The {PRODUCT_NAME} is ${PRICE}</Link>.
           </p>
         </div>
       </main>

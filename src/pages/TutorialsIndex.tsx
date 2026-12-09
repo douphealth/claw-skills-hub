@@ -80,7 +80,7 @@ const TutorialsIndex = () => {
                 transition={{ delay: i * 0.05 }}
               >
                 <Link
-                  to={`/tutorials/${tutorial.slug}`}
+                  to={`/tutorials/${tutorial.slug}/`}
                   className="group glass rounded-2xl p-8 card-hover flex flex-col sm:flex-row gap-6 items-start"
                 >
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">

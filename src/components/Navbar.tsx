@@ -53,7 +53,7 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-3">
           <CommandPalette />
-          <Link to="/skills">
+          <Link to="/skills/">
             <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium">
               Explore Skills
             </Button>
@@ -90,7 +90,7 @@ const Navbar = () => {
                 {item.highlight && <span className="ml-1 text-xs">🔥</span>}
               </Link>
             ))}
-            <Link to="/skills" onClick={() => setIsOpen(false)}>
+            <Link to="/skills/" onClick={() => setIsOpen(false)}>
               <Button size="sm" className="bg-primary text-primary-foreground mt-2 w-full">
                 Explore Skills
               </Button>

@@ -80,7 +80,7 @@ const Index = () => {
               const Icon = useCaseIcons[hub.slug] || Zap;
               return (
                 <motion.div key={hub.slug} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-                  <Link to={`/use-cases/${hub.slug}`} className="group glass rounded-xl p-5 flex items-start gap-4 card-hover block">
+                  <Link to={`/use-cases/${hub.slug}/`} className="group glass rounded-xl p-5 flex items-start gap-4 card-hover block">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 text-primary" />
                     </div>

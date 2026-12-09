@@ -26,7 +26,7 @@ const faqs = [
 const TrustMethodology = () => {
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Trust Score Methodology", url: "/trust-methodology" },
+    { name: "Trust Score Methodology", url: "/methodology/" },
   ]);
   const faq = faqJsonLd(faqs);
   const jsonLd = [breadcrumbs, ...(faq ? [faq] : [])];
@@ -36,7 +36,7 @@ const TrustMethodology = () => {
       <SEOHead
         title="Skill Trust Score Methodology — How We Rate OpenClaw Skills"
         description="Learn how ClawSkills calculates Trust Scores for OpenClaw skills. Six dimensions covering security, recency, community trust, documentation, permissions, and open-source status."
-        canonical="https://openclaw-skillshub.com/trust-methodology"
+        canonical="https://openclaw-skillshub.com/methodology/"
         jsonLd={jsonLd}
       />
       <Navbar />
@@ -116,7 +116,7 @@ const TrustMethodology = () => {
       </section>
 
       <div className="container mx-auto px-6 max-w-3xl pb-16">
-        <Link to="/skills" className="inline-flex items-center gap-2 text-primary hover:underline text-sm font-medium">
+        <Link to="/skills/" className="inline-flex items-center gap-2 text-primary hover:underline text-sm font-medium">
           Browse skills with Trust Scores <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

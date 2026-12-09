@@ -70,7 +70,7 @@ const GlossaryIndex = () => {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
               >
-                <Link to={`/glossary/${entry.slug}`} className="group glass rounded-xl p-6 card-hover block">
+                <Link to={`/glossary/${entry.slug}/`} className="group glass rounded-xl p-6 card-hover block">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <h2 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors mb-2">

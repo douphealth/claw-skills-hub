@@ -22,7 +22,7 @@ const GlossaryPage = () => {
         <Navbar />
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Term Not Found</h1>
-          <Link to="/glossary"><Button>Browse Glossary</Button></Link>
+          <Link to="/glossary/"><Button>Browse Glossary</Button></Link>
         </div>
         <Footer />
       </div>
@@ -60,7 +60,7 @@ const GlossaryPage = () => {
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
-                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/glossary">Glossary</Link></BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/glossary/">Glossary</Link></BreadcrumbLink></BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem><BreadcrumbPage>{entry.term}</BreadcrumbPage></BreadcrumbItem>
               </BreadcrumbList>
@@ -122,7 +122,7 @@ const GlossaryPage = () => {
               <h2 className="text-2xl font-bold text-foreground mb-6">Related Terms</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {relatedEntries.map((re) => (
-                  <Link key={re.slug} to={`/glossary/${re.slug}`} className="group glass rounded-xl p-5 card-hover">
+                  <Link key={re.slug} to={`/glossary/${re.slug}/`} className="group glass rounded-xl p-5 card-hover">
                     <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors mb-2">{re.term}</h4>
                     <p className="text-sm text-muted-foreground line-clamp-2">{re.shortDefinition}</p>
                     <span className="inline-flex items-center gap-1 text-xs text-primary mt-3">Read more <ArrowRight className="w-3 h-3" /></span>

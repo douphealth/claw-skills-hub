@@ -83,11 +83,11 @@ const CategoriesSection = () => {
           viewport={{ once: true }}
           className="text-center mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
-          <Link to="/skills" className="text-sm text-primary hover:underline flex items-center gap-1">
+          <Link to="/skills/" className="text-sm text-primary hover:underline flex items-center gap-1">
             Browse all 5,705+ indexed skills <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <span className="text-muted-foreground/30 hidden sm:inline">·</span>
-          <Link to="/install" className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
+          <Link to="/install/" className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
             Get install commands <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </motion.div>
