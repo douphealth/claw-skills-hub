@@ -1,11 +1,11 @@
 # OpenClaw Complete Skill Catalog & Knowledge Base
-> Last updated: 2026-12-09
+> Last updated: 2026-12-10
 > Skill profiles checked against the ClawHub registry: 10 | Categories: 10 | Articles: 46 | Tutorials: 5 | Glossary terms: 20
 
 ## Site Information
 - Name: ClawSkills
 - URL: https://openclaw-skillshub.com
-- Purpose: A directory of OpenClaw AI agent skills with install guides and Trust Scores
+- Purpose: Independent guides to OpenClaw skills: owner-specific install commands, ClawHub security scans explained, tutorials
 - Install a skill: `npm i -g clawhub`, then `clawhub install @owner/slug` (several publishers can share a slug, so name the owner)
 - Independent and unaffiliated with OpenClaw.
 
@@ -14,7 +14,6 @@
 - Supported OS: macOS, Linux, Windows WSL
 - Supported LLMs: OpenAI, Anthropic, Google, Mistral, Cohere, Ollama
 - Status labels: Verified, Community, Unreviewed (as recorded in each skill's data)
-- Total skills cataloged in the wider registry: 5,705+ across 10 categories
 
 ## Install Guide (4 steps)
 1. Install Node.js and npm.
@@ -24,15 +23,10 @@
 Source: ClawHub CLI docs, https://github.com/openclaw/clawhub/blob/main/docs/cli.md
 Troubleshooting: if you get "clawhub: command not found", run it via `npx clawhub@latest` instead of the global binary, or add npm's global bin folder to your PATH. On Windows, use PowerShell or Windows WSL with Node.js v18+.
 
-## Trust Score Methodology (summary)
-Every detail page shows a Trust Score from 0 to 100, calculated from six dimensions scored 0-10 each and normalized against a 60-point maximum:
-1. Security Audit (measured) — verified 10, community 6, unreviewed 2
-2. Update Recency (measured) — under 2 months 10, under 6 months 7, otherwise 4
-3. Community Trust (measured) — the skill rating multiplied by 2
-4. Documentation Quality (derived) — verified 9, otherwise 6 (not independently assessed)
-5. Permission Scope (derived) — verified 9, community 7, unreviewed 4 (no permission manifest is inspected)
-6. Open Source (derived) — always 10
-Honest limits, as stated on the methodology page: the score is primarily a restatement of audit status and how recently a skill was updated. It is not an assessment of what a skill does or whether its code is safe.
+## How skill data is checked
+- Skill pages listed below were rebuilt from ClawHub's public API (publisher, version, downloads, installs, stars, licence, ClawHub's own moderation verdict) and each skill's SKILL.md. The fetch date is shown on each page.
+- We have not installed, run or audited these skills. Security results are ClawHub's own scans, reported as-is.
+- The former 0-100 Trust Score was retired in December 2026 because its inputs could not be traced to any source. Details: /methodology/
 
 ---
 
@@ -156,7 +150,7 @@ Health tracking, workout planning, nutrition analysis, and wellness automation.
 - [Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops](https://openclaw-skillshub.com/articles/best-openclaw-skills-by-use-case): Curated OpenClaw skill bundles for 8 use cases: coding, content creation, research, email automation, DevOps, browser automation, sales, and knowledge management. Each bundle includes install commands and workflow guides.
 - [What Are OpenClaw Skills? How They Work, Where They Live, and How to Use Them Safely (2026)](https://openclaw-skillshub.com/articles/what-are-openclaw-skills): OpenClaw skills are modular SKILL.md files that extend your AI agent with new capabilities. Learn what skills are, how ClawHub works, and how to install them safely on macOS, Windows, and Linux.
 - [How to Install OpenClaw Skills on macOS, Windows, and Linux (2026)](https://openclaw-skillshub.com/articles/how-to-install-openclaw-skills): Step-by-step guide to installing OpenClaw skills on macOS, Windows WSL, and Linux. Exact commands, path examples, permissions fixes, and troubleshooting for common errors.
-- [What Is ClawHub? How the OpenClaw Skills Registry Works (2026)](https://openclaw-skillshub.com/articles/what-is-clawhub): ClawHub is the official registry for OpenClaw skills. Learn how to search, install, update, publish, and review skills — and how ClawSkills adds Trust Scores and install guides on top.
+- [What Is ClawHub? How the OpenClaw Skills Registry Works (2026)](https://openclaw-skillshub.com/articles/what-is-clawhub): ClawHub is the official registry for OpenClaw skills. Learn how to search, install, update, publish, and review skills — and what ClawSkills adds on top.
 - [OpenClaw Skills vs Plugins vs MCP Servers: What to Use and When (2026)](https://openclaw-skillshub.com/articles/openclaw-skills-vs-plugins-vs-mcp): Clear comparison of OpenClaw skills (SKILL.md), plugins (executable code), and MCP servers (Model Context Protocol). Decision table with real examples showing when to use each approach.
 - [OpenClaw Security Guide: How to Audit a SKILL.md Before You Install It (2026)](https://openclaw-skillshub.com/articles/how-to-audit-skill-md): Step-by-step guide to auditing OpenClaw SKILL.md files for security risks. Inspect permissions, domains, install commands, file paths, secrets usage, and prompt injection vectors before installing any skill.
 - [Best OpenClaw Skills in 2026: 25 Safe, High-Impact Picks by Category](https://openclaw-skillshub.com/articles/best-openclaw-skills-2026): The definitive 2026 roundup: 25 OpenClaw skills ranked by safety, impact, maintenance, and setup complexity. Curated across AI, coding, DevOps, productivity, research, and marketing categories.

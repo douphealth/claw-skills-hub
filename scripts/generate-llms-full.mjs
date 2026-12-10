@@ -64,7 +64,7 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('## Site Information');
   lines.push('- Name: ClawSkills');
   lines.push(`- URL: ${BASE_URL}`);
-  lines.push('- Purpose: A directory of OpenClaw AI agent skills with install guides and Trust Scores');
+  lines.push('- Purpose: Independent guides to OpenClaw skills: owner-specific install commands, ClawHub security scans explained, tutorials');
   lines.push('- Install a skill: `npm i -g clawhub`, then `clawhub install @owner/slug` (several publishers can share a slug, so name the owner)');
   lines.push('- Independent and unaffiliated with OpenClaw.');
   lines.push('');
@@ -73,7 +73,6 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('- Supported OS: macOS, Linux, Windows WSL');
   lines.push('- Supported LLMs: OpenAI, Anthropic, Google, Mistral, Cohere, Ollama');
   lines.push('- Status labels: Verified, Community, Unreviewed (as recorded in each skill\'s data)');
-  lines.push('- Total skills cataloged in the wider registry: 5,705+ across 10 categories');
   lines.push('');
   lines.push('## Install Guide (4 steps)');
   lines.push('1. Install Node.js and npm.');
@@ -83,15 +82,10 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('Source: ClawHub CLI docs, https://github.com/openclaw/clawhub/blob/main/docs/cli.md');
   lines.push('Troubleshooting: if you get "clawhub: command not found", run it via `npx clawhub@latest` instead of the global binary, or add npm\'s global bin folder to your PATH. On Windows, use PowerShell or Windows WSL with Node.js v18+.');
   lines.push('');
-  lines.push('## Trust Score Methodology (summary)');
-  lines.push('Every detail page shows a Trust Score from 0 to 100, calculated from six dimensions scored 0-10 each and normalized against a 60-point maximum:');
-  lines.push('1. Security Audit (measured) — verified 10, community 6, unreviewed 2');
-  lines.push('2. Update Recency (measured) — under 2 months 10, under 6 months 7, otherwise 4');
-  lines.push('3. Community Trust (measured) — the skill rating multiplied by 2');
-  lines.push('4. Documentation Quality (derived) — verified 9, otherwise 6 (not independently assessed)');
-  lines.push('5. Permission Scope (derived) — verified 9, community 7, unreviewed 4 (no permission manifest is inspected)');
-  lines.push('6. Open Source (derived) — always 10');
-  lines.push('Honest limits, as stated on the methodology page: the score is primarily a restatement of audit status and how recently a skill was updated. It is not an assessment of what a skill does or whether its code is safe.');
+  lines.push('## How skill data is checked');
+  lines.push('- Skill pages listed below were rebuilt from ClawHub\'s public API (publisher, version, downloads, installs, stars, licence, ClawHub\'s own moderation verdict) and each skill\'s SKILL.md. The fetch date is shown on each page.');
+  lines.push('- We have not installed, run or audited these skills. Security results are ClawHub\'s own scans, reported as-is.');
+  lines.push('- The former 0-100 Trust Score was retired in December 2026 because its inputs could not be traced to any source. Details: /methodology/');
   lines.push('');
   lines.push('---');
   lines.push('');

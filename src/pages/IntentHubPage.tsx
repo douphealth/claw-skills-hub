@@ -12,7 +12,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import NewsletterSection from "@/components/NewsletterSection";
-import { computeTrustTotal } from "@/components/TrustScore";
 import { getHubBySlug, getHubSkills } from "@/data/intentHubs";
 import { faqJsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/utils/jsonLd";
 import type { Skill } from "@/data/skills";
@@ -30,8 +29,6 @@ const SkillRow = ({ skill, index }: { skill: Skill; index: number }) => {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
-
-  const trust = computeTrustTotal(skill.securityStatus, skill.rating, skill.lastUpdated);
 
   return (
     <motion.div
@@ -57,7 +54,6 @@ const SkillRow = ({ skill, index }: { skill: Skill; index: number }) => {
             <div className="flex items-center gap-1 text-yellow-400 text-xs">
               <Star className="w-3 h-3 fill-current" />{skill.rating}
             </div>
-            <Badge variant="secondary" className="text-[10px]">Trust {trust}/100</Badge>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed mb-3">{skill.description}</p>
           <div className="flex flex-wrap gap-2 mb-3">

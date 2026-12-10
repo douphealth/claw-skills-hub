@@ -668,21 +668,40 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
     count++;
   }
 
-  // --- Trust Score methodology ---
-  writeRoute('/methodology', injectMeta(template, {
-    title: 'Trust Score Methodology — How Every OpenClaw Skill Score Is Calculated',
-    description: 'The six dimensions behind every ClawSkills Trust Score, the exact formula for each, and which three are derived from audit status rather than independently measured.',
-    canonical: `${BASE_URL}/methodology/`,
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: "Trust Score Methodology",
-      url: `${BASE_URL}/methodology/`,
-      description: "How the ClawSkills Trust Score is calculated from six dimensions, including which are measured and which are derived."
-    },
-    bodyContent: `<h1>Trust Score Methodology</h1><p>Every skill on ClawSkills shows a Trust Score from 0 to 100, calculated from six dimensions scored 0-10 each and normalised against a 60-point maximum.</p><h2>The six dimensions</h2><ul><li><strong>Security Audit</strong> (measured) — verified 10, community 6, unreviewed 2.</li><li><strong>Update Recency</strong> (measured) — under 2 months 10, under 6 months 7, otherwise 4.</li><li><strong>Community Trust</strong> (measured) — the skill rating multiplied by 2.</li><li><strong>Documentation Quality</strong> (derived) — verified 9, otherwise 6. Not independently assessed.</li><li><strong>Permission Scope</strong> (derived) — verified 9, community 7, unreviewed 4. No permission manifest is inspected.</li><li><strong>Open Source</strong> (derived) — always 10, so it never distinguishes one skill from another.</li></ul><p>The score is primarily a restatement of audit status and how recently a skill was updated. It is not an assessment of what a skill does or whether its code is safe.</p>`
-  }));
-  count++;
+  // --- How we check skills (/methodology). Mirrors src/pages/Methodology.tsx; the Trust Score was retired Dec 2026. ---
+  {
+    const st = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'proBundleStats.json'), 'utf8'));
+    const mFaq = [
+      ['What happened to the Trust Score?', 'It was retired in December 2026. Half of its six dimensions were derived from a directory label rather than measured, and the labels, ratings and update dates it used could not be traced to ClawHub or any other source. A number built on untraceable inputs looked more precise than it was, so we stopped showing it.'],
+      ['Does ClawSkills audit or test skills?', "No. We report ClawHub's own registry data and scan results, and we read each skill's SKILL.md to describe what it does and what it needs. We don't run the skills or review their code line by line."],
+      ['How do I check a skill myself before installing it?', 'Install with the publisher named (clawhub install @owner/slug), read its ClawHub page for the scan results and requirements, and check what keys, binaries or network access its SKILL.md asks for. The install guide walks through it step by step.'],
+    ];
+    writeRoute('/methodology', injectMeta(template, {
+      title: 'How ClawSkills Checks OpenClaw Skills — Sources and Limits',
+      description: "Where every number on ClawSkills comes from: ClawHub's public registry, each skill's own SKILL.md and ClawHub's own security scans. What we don't do, and why the old Trust Score was retired.",
+      canonical: `${BASE_URL}/methodology/`,
+      jsonLd: [{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "How ClawSkills checks OpenClaw skills",
+        url: `${BASE_URL}/methodology/`,
+        description: "Sources and limits of the skill data on ClawSkills."
+      }, {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: mFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }))
+      }],
+      bodyContent: `<h1>How we check OpenClaw skills</h1><p>ClawSkills is an independent guide, not affiliated with ClawHub or OpenClaw. Skill pages rebuilt from ClawHub show only ClawHub's public registry data and what the skill's own SKILL.md says.</p>`
+        + `<h2>Registry data comes from ClawHub, not from us</h2><p>Each skill page we keep indexed is rebuilt from ClawHub's public API: publisher, version, downloads, installs, stars, licence, first-listed date and ClawHub's own moderation verdict, with the date the data was fetched. We don't add ratings, reviews or scores of our own.</p>`
+        + `<h2>Install commands name the publisher</h2><p>${st.sharedSlugSkills} of the ${st.skills.toLocaleString('en-US')} most-downloaded ClawHub skills shared a name with another publisher's skill on ${esc(st.snapshot)}, so we show the owner-qualified form: <code>clawhub install @owner/slug</code>.</p>`
+        + `<h2>Security results are ClawHub's scans, reported as-is</h2><p>A flag is a reason to read the skill's code and requirements before installing; a clean result isn't a guarantee.</p>`
+        + `<h2>What we don't do</h2><p>We haven't installed, run or audited these skills, and we don't certify any of them as safe. Skill pages whose details we couldn't trace to ClawHub are kept out of search results until they're rebuilt the same way.</p>`
+        + `<h2>The Trust Score has been retired</h2><p>Earlier versions of this site gave every skill a 0–100 Trust Score. Its inputs couldn't be traced to ClawHub or any other source, so we no longer show it. Some older directory listings still show star ratings from the same data; treat them as legacy labels, not reviews.</p>`
+        + `<h2>Frequently asked questions</h2>${mFaq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`
+        + `<p><a href="/install/">How to install a skill safely</a> · <a href="/skills/">Browse the skill directory</a> · <a href="/pro-bundle/">Skill Safety Kit</a></p>`
+    }));
+    count++;
+  }
 
   // Pro Bundle (OpenClaw Skill Safety Kit). Numbers come from src/data/proBundleStats.json (ClawHub snapshot).
   // PRO_BUNDLE_LIVE=1 in the Pages build env marks the offer InStock once Stripe + delivery are configured.
@@ -750,7 +769,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
     description: 'Compare documented OpenClaw skills by category, rating, security status, version, and installation command.',
     canonical: `${BASE_URL}/skills/compare/`,
     jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Compare OpenClaw Skills", description: "Compare documented OpenClaw skills by available directory signals.", url: `${BASE_URL}/skills/compare/` },
-    bodyContent: `<h1>Compare OpenClaw Skills</h1><p>Use the comparison tool to evaluate documented OpenClaw skills side by side. Available directory signals include category, rating, security status, version, description, and installation command.</p><h2>How comparison works</h2><ol><li>Select two documented skills from the directory.</li><li>Compare their descriptions, categories, ratings, security status, and versions.</li><li>Review each installation command and the linked detail page before installing.</li></ol><p>Skill ratings and security labels are directory signals, not guarantees. Review the individual skill page and source information before installation.</p><p><a href="/skills/">Browse the documented skills directory</a> or <a href="/methodology/">read the Trust Score methodology</a>.</p>`
+    bodyContent: `<h1>Compare OpenClaw Skills</h1><p>Use the comparison tool to evaluate documented OpenClaw skills side by side. Available directory signals include category, rating, security status, version, description, and installation command.</p><h2>How comparison works</h2><ol><li>Select two documented skills from the directory.</li><li>Compare their descriptions, categories, ratings, security status, and versions.</li><li>Review each installation command and the linked detail page before installing.</li></ol><p>Skill ratings and security labels are directory signals, not guarantees. Review the individual skill page and source information before installation.</p><p><a href="/skills/">Browse the documented skills directory</a> or <a href="/methodology/">see where our skill data comes from</a>.</p>`
   }));
   count++;
 

@@ -260,7 +260,7 @@ export function profilePageJsonLd() {
       "@type": "Organization",
       name: "ClawSkills",
       url: SITE_URL,
-      description: "A directory of OpenClaw AI agent skills with install guides and Trust Scores.",
+      description: "Independent guides to OpenClaw skills: owner-specific install commands, ClawHub's security scans explained, and tutorials. Not affiliated with ClawHub.",
     },
   };
 }

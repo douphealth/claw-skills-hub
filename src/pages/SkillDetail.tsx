@@ -15,7 +15,6 @@ import NewsletterSection from "@/components/NewsletterSection";
 import { getSkillBySlug, getRelatedSkills, getCategoryBySlug } from "@/data/skills";
 import { skillJsonLd, faqJsonLd, breadcrumbJsonLd } from "@/utils/jsonLd";
 import SkillDownloadPanel from "@/components/SkillDownloadPanel";
-import TrustScore, { computeTrustTotal } from "@/components/TrustScore";
 import { categoryPath, skillPath, skillUrl } from "@/lib/routeUrls";
 import RegistrySkillProfile from "@/components/RegistrySkillProfile";
 
@@ -53,7 +52,6 @@ const SkillDetail = () => {
 
   const sec = securityConfig[skill.securityStatus];
   const SecIcon = sec.icon;
-  const trustTotal = computeTrustTotal(skill.securityStatus, skill.rating, skill.lastUpdated);
   const currentSkillPath = skillPath(skill.categorySlug, skill.slug);
 
   const handleCopy = () => {
@@ -72,27 +70,12 @@ const SkillDetail = () => {
   ]);
 
   // Review schema
-  const reviewJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Review",
-    name: `${skill.name} Review`,
-    reviewBody: skill.longDescription,
-    author: { "@type": "Organization", name: "ClawSkills" },
-    datePublished: skill.lastUpdated,
-    dateModified: skill.lastUpdated,
-    itemReviewed: {
-      "@type": "SoftwareApplication",
-      name: skill.name,
-      applicationCategory: "DeveloperApplication",
-    },
-  };
-
-  const allJsonLd = [sJsonLd, breadcrumbs, reviewJsonLd, ...(faq ? [faq] : [])];
+  const allJsonLd = [sJsonLd, breadcrumbs, ...(faq ? [faq] : [])];
 
   const relatedLinks = [
     { title: `Browse all ${skill.category} skills`, url: categoryPath(skill.categorySlug), description: `See all skills in the ${skill.category} category` },
     { title: "Install Center", url: "/install", description: "Platform-specific setup guides for OpenClaw" },
-    { title: "Security Methodology", url: "/methodology/", description: "How we calculate Trust Scores" },
+    { title: "How we check skills", url: "/methodology/", description: "Where skill data on this site comes from, and its limits" },
     ...related.slice(0, 3).map((r) => ({
       title: `${r.name} (Alternative)`,
       url: skillPath(r.categorySlug, r.slug),
@@ -105,7 +88,7 @@ const SkillDetail = () => {
       <SEOHead
         title={`${skill.name} for OpenClaw — Skill Profile & Install Notes`}
         noindex
-        description={`${skill.name} is a ${skill.securityStatus} OpenClaw skill (Trust Score: ${trustTotal}/100). ${skill.description} Install: ${skill.installCmd}`}
+        description={`${skill.name} is an OpenClaw skill listed in the ClawSkills directory. ${skill.description} Install: ${skill.installCmd}`}
         canonical={skillUrl(skill.categorySlug, skill.slug)}
         jsonLd={allJsonLd}
       />
@@ -144,7 +127,6 @@ const SkillDetail = () => {
               <div className="flex items-center gap-1 text-yellow-400">
                 <Star className="w-3.5 h-3.5 fill-current" /><span className="text-sm font-medium">{skill.rating}</span>
               </div>
-              <Badge variant="secondary" className="text-xs font-semibold">Trust {trustTotal}/100</Badge>
             </motion.div>
 
             {/* H1 */}
@@ -166,7 +148,7 @@ const SkillDetail = () => {
                 </h2>
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2 text-sm text-muted-foreground"><Check className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />{skill.useCases[0]}</li>
-                  <li className="flex items-start gap-2 text-sm text-muted-foreground"><Check className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />Security: {skill.securityStatus} (Trust {trustTotal}/100)</li>
+                  <li className="flex items-start gap-2 text-sm text-muted-foreground"><Check className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />Directory label: {skill.securityStatus} (not a code review)</li>
                   <li className="flex items-start gap-2 text-sm text-muted-foreground"><Check className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />Free, open-source, one-command install</li>
                 </ul>
               </div>
@@ -297,7 +279,6 @@ const SkillDetail = () => {
                   <div className="flex items-center gap-2 mb-3">
                     <SecIcon className={`w-5 h-5 ${sec.color}`} />
                     <span className={`font-semibold ${sec.color}`}>{sec.label} Skill</span>
-                    <span className="text-sm text-muted-foreground">— Trust Score: {trustTotal}/100</span>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                     {skill.securityStatus === "verified" ? `"Verified" is a directory label, not a code audit. Nobody has reviewed ${skill.name}'s code on this site's behalf. Read its SKILL.md and scripts, and test it in a sandbox, before installing.` :
@@ -334,20 +315,17 @@ const SkillDetail = () => {
                         <tr className="border-b border-border">
                           <th className="text-left py-3 px-2 text-muted-foreground font-medium">Skill</th>
                           <th className="text-center py-3 px-2 text-muted-foreground font-medium">Rating</th>
-                          <th className="text-center py-3 px-2 text-muted-foreground font-medium">Trust</th>
                           <th className="text-center py-3 px-2 text-muted-foreground font-medium">Security</th>
                           <th className="text-right py-3 px-2 text-muted-foreground font-medium"></th>
                         </tr>
                       </thead>
                       <tbody>
                         {related.map((rel) => {
-                          const relTrust = computeTrustTotal(rel.securityStatus, rel.rating, rel.lastUpdated);
                           const RelIcon = securityConfig[rel.securityStatus].icon;
                           return (
                             <tr key={rel.slug} className="border-b border-border/50">
                               <td className="py-3 px-2 font-medium text-foreground">{rel.name}</td>
                               <td className="py-3 px-2 text-center"><span className="flex items-center justify-center gap-1"><Star className="w-3 h-3 text-yellow-400 fill-current" />{rel.rating}</span></td>
-                              <td className="py-3 px-2 text-center">{relTrust}/100</td>
                               <td className="py-3 px-2 text-center"><RelIcon className={`w-4 h-4 mx-auto ${securityConfig[rel.securityStatus].color}`} /></td>
                               <td className="py-3 px-2 text-right"><Link to={skillPath(rel.categorySlug, rel.slug)} className="text-primary hover:underline text-xs">Review →</Link></td>
                             </tr>
@@ -400,7 +378,6 @@ const SkillDetail = () => {
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between"><span className="text-muted-foreground">Category</span><Link to={categoryPath(skill.categorySlug)} className="text-primary hover:underline">{skill.category}</Link></div>
                   <div className="flex justify-between"><span className="text-muted-foreground">Rating</span><span className="flex items-center gap-1 text-foreground"><Star className="w-3 h-3 text-yellow-400 fill-current" />{skill.rating}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Trust Score</span><span className="text-foreground font-semibold">{trustTotal}/100</span></div>
                   <div className="flex justify-between"><span className="text-muted-foreground">Security</span><span className={`flex items-center gap-1 ${sec.color}`}><SecIcon className="w-3 h-3" />{sec.label}</span></div>
                   <div className="flex justify-between"><span className="text-muted-foreground">Version</span><span className="text-foreground">{skill.version}</span></div>
                   <div className="flex justify-between"><span className="text-muted-foreground">Author</span><span className="text-foreground">{skill.author}</span></div>
@@ -408,8 +385,6 @@ const SkillDetail = () => {
                   <div className="flex justify-between"><span className="text-muted-foreground">Last Reviewed</span><span className="text-foreground">{skill.lastUpdated}</span></div>
                 </div>
               </div>
-
-              <TrustScore status={skill.securityStatus} rating={skill.rating} lastUpdated={skill.lastUpdated} />
 
               <SkillDownloadPanel skill={skill} />
             </div>

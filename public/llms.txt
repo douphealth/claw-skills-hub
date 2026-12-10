@@ -1,13 +1,12 @@
 # ClawSkills
-> A directory of OpenClaw AI agent skills with install guides and Trust Scores. It indexes 5,705+ skills across 10 categories; the skills with their own detail page also carry a Trust Score and a full breakdown of how that score was calculated.
+> Independent guides to OpenClaw skills: owner-specific install commands, how to read ClawHub's security scans, tutorials and a small set of skill pages rebuilt from ClawHub's registry data. Not affiliated with ClawHub or OpenClaw.
 
 ## About
-ClawSkills is a directory of OpenClaw AI agent skills. It indexes 5,705+ skills across 10 categories. Skills that have their own detail page (71 at present) also carry a Trust Score out of 100 and an install command. Trust Scores are calculated from six dimensions, three of which are measured and three derived from audit status; the full calculation is documented at /methodology. Independent and unaffiliated with OpenClaw.
+ClawSkills is an independent guide to OpenClaw skills, organised in 10 categories. Skill pages rebuilt from ClawHub show the publisher, version, downloads, licence and ClawHub's own scan verdict, with the date fetched; we have not run or audited the skills. The former Trust Score was retired in December 2026 because its inputs could not be traced to a source; see /methodology. Independent and unaffiliated with OpenClaw.
 
 ## Quick Facts
-- Total skills cataloged: 5,705+
 - Categories: 10 (AI & LLMs, Search & Research, Web Dev, DevOps, Browser Automation, Productivity, Marketing, Coding Agents, Notes & PKM, Health & Fitness)
-- Install any skill: `npx clawhub@latest install <skill-name>`
+- Install a skill: `npm i -g clawhub`, then `clawhub install @owner/slug` (name the publisher: several can share a slug)
 - Framework: OpenClaw (open-source, MIT license, 150K+ GitHub stars)
 - Supported OS: macOS, Linux, Windows WSL
 - Supported LLMs: OpenAI, Anthropic, Google, Mistral, Ollama (local)
@@ -15,7 +14,7 @@ ClawSkills is a directory of OpenClaw AI agent skills. It indexes 5,705+ skills 
 ## Pages
 - / — Homepage: featured skills, articles, tutorials, and key statistics
 - /install — Installation Command Center: setup guides for macOS, Linux, Windows WSL with copy-paste commands
-- /skills — Full searchable directory: 5,705+ indexed skills with category filters, install commands, and Trust Scores for the skills that have their own detail page
+- /skills — Skill directory with category filters and install commands
 - /skills/compare — Side-by-side skill comparison engine
 - /skills/ai-llms — AI & LLMs (287 skills): prompt chaining, model routing, RAG pipelines, embeddings
 - /skills/search-research — Search & Research (253 skills): web scraping, academic search, deep research
