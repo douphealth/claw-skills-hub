@@ -40,7 +40,7 @@ const CategoriesSection = () => {
           <span className="text-xs font-semibold uppercase tracking-widest text-primary mb-3 block">Skills Directory</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4">Explore by Category</h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto">
-            Browse 5,705+ indexed skills organized across 10 categories. Find the perfect tool for your workflow.
+            Category guides with the skills we document in each area, how to install them and what to check first.
           </p>
         </motion.div>
 
@@ -67,7 +67,6 @@ const CategoriesSection = () => {
                   </div>
                   <h3 className="font-semibold text-foreground text-xs sm:text-sm mb-1">{cat.name}</h3>
                   <div className="flex items-center justify-between">
-                    <p className="text-[10px] sm:text-xs text-muted-foreground">{cat.count} skills</p>
                     <ArrowRight className="w-3 h-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                 </Link>
@@ -84,7 +83,7 @@ const CategoriesSection = () => {
           className="text-center mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
           <Link to="/skills/" className="text-sm text-primary hover:underline flex items-center gap-1">
-            Browse all 5,705+ indexed skills <ArrowRight className="w-3.5 h-3.5" />
+            Browse the skills directory <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <span className="text-muted-foreground/30 hidden sm:inline">·</span>
           <Link to="/install/" className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">

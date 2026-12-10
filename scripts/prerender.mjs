@@ -22,19 +22,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
 const BASE_URL = 'https://openclaw-skillshub.com';
 
-// Mirror of homepageFaqs in src/pages/Index.tsx — keep in sync.
-// The React app emits FAQPage + CollectionPage JSON-LD via SEOHead; the prerender
-// must emit the same blocks so crawlers that don't run JS see them.
-const HOMEPAGE_FAQS = [
-  { question: "What are OpenClaw skills?", answer: "OpenClaw skills are modular capabilities defined in SKILL.md files that extend what OpenClaw can do. Each skill adds a specific function — from AI prompt chaining and browser automation to Gmail integration and code review. Install any skill with one command: npx clawhub@latest install <skill-name>." },
-  { question: "Are OpenClaw skills safe?", answer: "Each skill carries one of three status labels: verified, community, or unreviewed. The Trust Score reflects that status, how recently the skill was updated, and its rating. The score is not an assessment of what a skill does or whether its code is correct — check the security badge and read the source before installing." },
-  { question: "How do I install OpenClaw skills safely?", answer: "Install with npx clawhub@latest install <skill-name>. For safe installation: use verified skills, pin versions, review SKILL.md permissions (especially system.run and network access), audit dependencies, and test in a sandbox before production use." },
-  { question: "How many OpenClaw skills are there?", answer: "The registry indexes over 5,705 OpenClaw skills across 10 categories including AI & LLMs, DevOps, Web Development, Browser Automation, Productivity, and Marketing. A smaller set of skills — currently 71 — have their own detail page with an install guide and Trust Score." },
-  { question: "What is the Skill Trust Score?", answer: "A 0-100 rating built from six dimensions: security audit status, update recency, community trust, documentation quality, permission scope, and open-source status. Three of those are measured; the other three are derived from audit status. The full formula is on the methodology page." },
-  { question: "How do I create custom OpenClaw skills?", answer: "Create a SKILL.md file with frontmatter (name, description, permissions) and markdown instructions. Define tools, input/output schemas, and behavioral logic. Test locally with npx clawhub@latest install ./path/to/skill, then publish with npx clawhub@latest publish." },
-  { question: "What are the best OpenClaw skills for beginners?", answer: "Start with GPT Prompt Chainer (AI workflows), Deep Research (research automation), Browser Pilot (web automation), Notion Sync (productivity), and LLM Router (cost optimization). These five skills cover the most common use cases and work well together." },
-  { question: "Is OpenClaw free to use?", answer: "Yes. OpenClaw is fully open-source under the MIT license with no framework usage fees. Users only pay for their own LLM provider API costs, or can use free local models via Ollama for zero-cost development." },
-];
+// Homepage title, description and FAQs: single source shared with src/pages/Index.tsx.
+const HOMEPAGE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'homepage.json'), 'utf8'));
+const HOMEPAGE_FAQS = HOMEPAGE.faqs;
+const PRO_STATS = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'proBundleStats.json'), 'utf8'));
 
 // Port of extractFaqsFromArticle in src/pages/ArticlePage.tsx — keep in sync.
 // Extracts Q&A pairs from sections whose heading starts with "FAQ", written in
@@ -131,8 +122,7 @@ function injectMeta(html, { title, description, canonical, type = 'website', jso
     html = html.replace(/<meta name="robots" content="[^"]*"/, `<meta name="robots" content="${robots}"`);
   }
   // Home page title is specified verbatim and must not gain a brand suffix.
-  const HOME_TITLE = 'OpenClaw Skills Hub — Skill Directory, Install Guides & Trust Scores';
-  const fullTitle = (title === HOME_TITLE || title.includes('ClawSkills'))
+  const fullTitle = (title === HOMEPAGE.title || title.includes('ClawSkills'))
     ? title
     : `${title} | ClawSkills`;
   const safeDesc = description.slice(0, 160);
@@ -260,21 +250,38 @@ async function main() {
   const { articles, skills, categories, tutorials, glossaryEntries, intentHubs = [] } = data;
 
   // --- Homepage ---
-  // Already has index.html, but we enhance it
-  const homeHtml = injectMeta(template, {
-    title: 'OpenClaw Skills Hub — Skill Directory, Install Guides & Trust Scores',
-    description: 'Browse OpenClaw AI agent skills with install guides and Trust Scores, and see exactly how each score is calculated before you install.',
+  // The shell's base JSON-LD (WebSite + Organization) is dropped here because this page emits its own
+  // WebSite + Organization below; keeping both duplicated them. Other routes are unchanged.
+  const homeTemplate = template.replace(/\s*<!-- Base JSON-LD for crawlers that don't execute JS -->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+  const fmtN = (n) => n.toLocaleString('en-US');
+  const checked = skills.filter((s) => s.registry)
+    .map((s) => ({ s, top: s.registry.listings[0], owners: s.registry.listings.length }))
+    .sort((x, y) => y.top.downloads - x.top.downloads);
+  const SITE_DESC = 'Independent install guides and safety checks for OpenClaw skills published on ClawHub. Not affiliated with ClawHub or the OpenClaw project.';
+  const startHere = [
+    ['/install/', 'ClawHub install guide', 'install the CLI, install a skill by owner, and fix "command not found"'],
+    ['/glossary/what-is-skill-md/', 'What is SKILL.md?', 'the file every OpenClaw skill is built around'],
+    ['/articles/openclaw-skills-vs-plugins-vs-mcp/', 'OpenClaw skills vs plugins vs MCP', 'which extension type to use for which job'],
+    ['/articles/how-to-audit-skill-md/', 'How to audit a SKILL.md', 'what to read before a skill runs on your machine'],
+    ['/tutorials/how-to-install-first-openclaw-skill/', 'Install your first OpenClaw skill', 'a step-by-step walkthrough'],
+    ['/tutorials/build-custom-openclaw-skill/', 'Build a custom OpenClaw skill', 'write, test and structure your own SKILL.md'],
+  ];
+  const homeHtml = injectMeta(homeTemplate, {
+    title: HOMEPAGE.title,
+    description: HOMEPAGE.description,
     canonical: `${BASE_URL}/`,
     jsonLd: [
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: "ClawSkills",
+        alternateName: ["OpenClaw Skills Hub", "ClawSkills Directory"],
         url: BASE_URL,
-        description: "A directory of OpenClaw AI agent skills with install guides and Trust Scores. 5,705+ indexed skills across 10 categories.",
+        description: SITE_DESC,
+        inLanguage: "en-US",
         potentialAction: {
           "@type": "SearchAction",
-          target: `${BASE_URL}/skills?q={search_term_string}`,
+          target: { "@type": "EntryPoint", urlTemplate: `${BASE_URL}/skills?q={search_term_string}` },
           "query-input": "required name=search_term_string"
         }
       },
@@ -283,15 +290,16 @@ async function main() {
         "@type": "Organization",
         name: "ClawSkills",
         url: BASE_URL,
-        logo: `${BASE_URL}/og-image.png`
+        logo: `${BASE_URL}/og-image.png`,
+        description: SITE_DESC,
+        knowsAbout: ["OpenClaw", "AI agent skills", "SKILL.md", "ClawHub"]
       },
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        name: "OpenClaw Skills Directory",
-        description: "Browse 5,705+ indexed OpenClaw AI agent skills across 10 categories with install guides and Trust Scores.",
+        name: "OpenClaw Skills Hub",
+        description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub.",
         url: `${BASE_URL}/`,
-        numberOfItems: 5705,
         inLanguage: "en-US",
         isPartOf: { "@type": "WebSite", name: "ClawSkills", url: BASE_URL }
       },
@@ -305,23 +313,29 @@ async function main() {
         }))
       }
     ],
-    bodyContent: `<h1>OpenClaw Skills Hub — Skill Directory</h1>
-<p>ClawSkills is the directory for OpenClaw AI agent skills: 5,705+ skills cataloged across ${categories.length} categories, 71 with full detail pages carrying an inspectable Trust Score out of 100. Install any skill with <code>npx clawhub@latest install &lt;skill-name&gt;</code>. Independent and unaffiliated with OpenClaw.</p>
-<p><a href="/pro-bundle/">Get the OpenClaw Skill Safety Kit for $7.99</a> or <a href="/install/">install skills for free</a> from the install center.</p>
+    bodyContent: `<h1>Discover, Install &amp; Audit OpenClaw Skills Before You Ship</h1>
+<p>ClawSkills (OpenClaw Skills Hub) is an independent guide to OpenClaw skills published on <a href="https://clawhub.ai/">ClawHub</a>, the public skill registry. We explain how to install a skill from the right publisher, how to read ClawHub's security scans, and how to build your own. We are not affiliated with ClawHub or the OpenClaw project and do not host skills.</p>
+<p>Install the ClawHub CLI with <code>npm i -g clawhub</code>, then install a skill by owner: <code>clawhub install @owner/slug</code>.</p>
+<h2>What ClawHub's own data shows</h2>
+<p>In a ${esc(PRO_STATS.snapshot)} snapshot of the ${fmtN(PRO_STATS.skills)} most-downloaded ClawHub skills: ${fmtN(PRO_STATS.sharedSlugSkills)} shared their name with another publisher (the slug <code>${esc(PRO_STATS.mostPublishersSlug)}</code> had ${PRO_STATS.mostPublishers}); ${fmtN(PRO_STATS.scannerDoNotInstall)} had at least one ClawHub scanner rate the latest version critical or "do not install"; ${fmtN(PRO_STATS.okToEvaluate)} passed every check (clean scan, no critical finding, a unique name and real installs). <a href="/pro-bundle/">The OpenClaw Skill Safety Kit ($7.99)</a> runs these checks from the command line; the <a href="/install/">install guide</a> is free.</p>
+<h2>Start here</h2>
+<ul>${startHere.map(([href, t, d]) => `<li><a href="${href}">${esc(t)}</a>: ${esc(d)}</li>`).join('')}</ul>
+<h2>Skill pages checked against ClawHub</h2>
+<p>Each page lists every publisher of that skill name on ClawHub, downloads, ClawHub's own review and the install command per owner. Registry data checked ${esc(checked[0]?.s.registry.checked || '')}. We have not run these skills ourselves.</p>
+<ul>${checked.map(({ s, top, owners }) => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${esc(s.name)}</a>: most downloaded @${esc(top.owner)}, ${fmtN(top.downloads)} downloads${owners > 1 ? `; ${owners} publishers share this name` : ''}</li>`).join('')}</ul>
+<h2>Browse by use case</h2>
+<ul>${intentHubs.map(h => `<li><a href="/use-cases/${h.slug}/">${esc(h.title)}</a></li>`).join('')}</ul>
 <h2>Browse OpenClaw skills by category</h2>
-<ul>${categories.map(c => `<li><a href="/skills/${c.slug}/">${c.name}</a> — ${c.description}</li>`).join('')}</ul>
-<h2>Top verified OpenClaw skills</h2>
-<ul>${skills.filter(s => s.securityStatus === 'verified').sort((a, b) => b.rating - a.rating).slice(0, 30).map(s => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${s.name}</a> — ${s.description}</li>`).join('')}</ul>
+<ul>${categories.map(c => `<li><a href="/skills/${c.slug}/">${esc(c.name)}</a>: ${esc(c.description)}</li>`).join('')}</ul>
 <h2>OpenClaw guides and tutorials</h2>
-<ul>${articles.slice(0, 15).map(a => `<li><a href="/articles/${a.slug}/">${a.title}</a></li>`).join('')}</ul>
-<h2>Frequently Asked Questions</h2>
-${HOMEPAGE_FAQS.slice(0, 6).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`).join('')}
+<ul>${articles.slice(0, 12).map(a => `<li><a href="/articles/${a.slug}/">${esc(a.title)}</a></li>`).join('')}</ul>
+<h2>Frequently asked questions</h2>
+${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}
 <h2>OpenClaw Skills Starter Series</h2>
 <p>Get four concise emails covering skill discovery, security checks, practical workflows, and essential resources.</p>
 <form id="newsletter-static" method="post" action="/api/email/subscribe"><label>Email <input type="email" name="email" placeholder="your@email.com" required></label> <button type="submit">Subscribe</button></form>
 <p id="newsletter-static-msg">Free forever. Unsubscribe anytime. No spam.</p>
-<script>document.getElementById('newsletter-static').addEventListener('submit',function(e){e.preventDefault();var f=e.target;fetch('/api/email/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,source_page:location.pathname})}).then(function(r){return r.json()}).then(function(d){document.getElementById('newsletter-static-msg').textContent=d.message||'Check your inbox to confirm your subscription.';f.reset();}).catch(function(){document.getElementById('newsletter-static-msg').textContent='Something went wrong. Try again.';});});</script>
-<p>New to OpenClaw? Start with the <a href="/skills/">full skills directory</a> or the <a href="/install/">install center</a>.</p>`
+<script>document.getElementById('newsletter-static').addEventListener('submit',function(e){e.preventDefault();var f=e.target;fetch('/api/email/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,source_page:location.pathname})}).then(function(r){return r.json()}).then(function(d){document.getElementById('newsletter-static-msg').textContent=d.message||'Check your inbox to confirm your subscription.';f.reset();}).catch(function(){document.getElementById('newsletter-static-msg').textContent='Something went wrong. Try again.';});});</script>`
   });
   fs.writeFileSync(path.join(DIST, 'index.html'), homeHtml);
   count++;

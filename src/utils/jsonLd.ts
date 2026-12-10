@@ -12,13 +12,7 @@ export function organizationJsonLd() {
     name: "ClawSkills",
     url: SITE_URL,
     logo: `${SITE_URL}/og-image.png`,
-    description: "A directory of OpenClaw AI agent skills with install guides and Trust Scores. 5,705+ indexed skills across 10 categories.",
-    foundingDate: "2025",
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      url: `${SITE_URL}/`,
-    },
+    description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub. Not affiliated with ClawHub or the OpenClaw project.",
     knowsAbout: [
       "OpenClaw AI Agent Framework",
       "AI Agent Skills",
@@ -40,7 +34,7 @@ export function websiteJsonLd() {
     name: "ClawSkills",
     alternateName: ["ClawSkills Directory", "OpenClaw Skills Hub"],
     url: SITE_URL,
-    description: "A directory of OpenClaw AI agent skills with install guides and Trust Scores. 5,705+ indexed skills across 10 categories.",
+    description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub. Not affiliated with ClawHub or the OpenClaw project.",
     inLanguage: "en-US",
     potentialAction: {
       "@type": "SearchAction",
