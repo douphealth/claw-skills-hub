@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import homepage from "@/data/homepage.json";
 
-const renderHome = () => {
+const renderRoute = (route = "") => {
   const fixture = mkdtempSync(join(tmpdir(), "openclaw-home-prerender-"));
   try {
     for (const d of ["scripts", "dist", "src/data"]) mkdirSync(join(fixture, d), { recursive: true });
@@ -15,14 +15,14 @@ const renderHome = () => {
     copyFileSync("src/data/homepage.json", join(fixture, "src/data/homepage.json"));
     copyFileSync("index.html", join(fixture, "dist/index.html"));
     execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 15000 });
-    return readFileSync(join(fixture, "dist", "index.html"), "utf8");
+    return readFileSync(join(fixture, "dist", route, "index.html"), "utf8");
   } finally {
     rmSync(fixture, { recursive: true, force: true });
   }
 };
 
 it("prerenders an honest homepage with one set of site schema and links only to indexable skill pages", () => {
-  const html = renderHome();
+  const html = renderRoute();
   expect(html).toContain(`<title>${homepage.title}</title>`);
   expect(html).toContain('<link rel="canonical" href="https://openclaw-skillshub.com/"');
 
@@ -46,4 +46,19 @@ it("prerenders an honest homepage with one set of site schema and links only to 
   }
   expect(html).toContain('href="/pro-bundle/"');
   expect(html).toContain("not affiliated with ClawHub");
+}, 30000);
+
+it("prerenders /methodology/ as sources-and-limits, with the Trust Score formula retired", () => {
+  const html = renderRoute("methodology");
+  expect(html).toContain("<title>How ClawSkills Checks OpenClaw Skills — Sources and Limits</title>");
+  expect(html).toContain('<link rel="canonical" href="https://openclaw-skillshub.com/methodology/"');
+  expect(html).toContain("The Trust Score has been retired");
+  expect(html).toContain("clawhub install @owner/slug");
+  for (const gone of ["normalised against a 60-point maximum", "Trust Score Methodology", "aggregateRating", "ratingValue", "5,705"]) {
+    expect(html).not.toContain(gone);
+  }
+  const types = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => [JSON.parse(m[1])].flat()).map((b) => b["@type"]);
+  expect(types).toContain("FAQPage");
+  expect(types).not.toContain("Review");
 }, 30000);

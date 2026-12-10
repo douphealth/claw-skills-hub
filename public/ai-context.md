@@ -1,10 +1,10 @@
 # ClawSkills — AI Context Document
 
 ## What is ClawSkills?
-ClawSkills is a directory of OpenClaw AI agent skills with install guides and Trust Scores. It helps developers discover, compare, and install skills for the OpenClaw framework — an open-source AI agent platform with 150K+ GitHub stars.
+ClawSkills is an independent guide to OpenClaw AI agent skills, with install guides and skill pages sourced from ClawHub's registry data. It helps developers discover, compare, and install skills for the OpenClaw framework — an open-source AI agent platform with 150K+ GitHub stars.
 
 ## Key Facts
-- **Total Skills**: 5,705+ across 10 categories
+- **Coverage**: 10 skill categories; skill data sourced from ClawHub's public registry
 - **Framework**: OpenClaw (MIT license, open-source)
 - **Install Command**: `npx clawhub@latest install <skill-name>`
 - **Supported OS**: macOS, Linux, Windows WSL

@@ -64,7 +64,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     ],
     relatedTerms: ["what-is-openclaw", "openclaw-vs-other-frameworks", "what-is-prompt-chaining"],
     faqs: [
-      { question: "How many OpenClaw skills are available?", answer: "The ClawSkills registry indexes over 5,705 skills across 10 categories. A smaller set — currently 71 — have their own detail page with a Trust Score." },
+      { question: "How many OpenClaw skills are available?", answer: "At least 1,000 are published on ClawHub, the official registry: our 25 November 2026 snapshot covers its 1,000 most-downloaded skills. ClawSkills groups skills by category, and a small set have their own page rebuilt from ClawHub's registry data." },
       { question: "Are OpenClaw skills free?", answer: "The vast majority of OpenClaw skills are free and open-source. Some enterprise-focused skills may have commercial licenses, which are clearly labeled in the directory." },
       { question: "Can I use multiple skills together?", answer: "Yes. OpenClaw's skill composition system lets you chain multiple skills into complex workflows. For example, you can combine a web scraper skill with a data analysis skill and a report generation skill into a single automated pipeline." },
     ],
@@ -370,7 +370,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     shortDefinition: "ClawHub is the official package registry for OpenClaw skills, providing centralized distribution, versioning, and discovery of SKILL.md-based agent capabilities.",
     sections: [
       { heading: "What is ClawHub?", content: "**ClawHub** is the official registry and distribution platform for OpenClaw skills. It serves as the centralized repository where skill authors publish their SKILL.md files and where developers discover and install skills using `npx clawhub@latest install <skill-name>`.\n\nThink of ClawHub as the npm registry for AI agent skills." },
-      { heading: "ClawHub vs ClawSkills", content: "**ClawHub** is the registry — it stores and distributes skills. Think of it as the warehouse.\n\n**ClawSkills** (this site) is the curated directory — we review, analyze, compare, and recommend skills. Think of it as the buyer's guide.\n\nClawSkills adds Trust Scores, curated skill stacks, comparison tools, editorial guides, and structured data for AI discoverability." },
+      { heading: "ClawHub vs ClawSkills", content: "**ClawHub** is the registry — it stores and distributes skills. Think of it as the warehouse.\n\n**ClawSkills** (this site) is the curated directory — we explain, compare and link to skills. Think of it as the buyer's guide.\n\nClawSkills adds skill pages sourced from ClawHub's registry data, suggested skill stacks, comparison tools and editorial guides." },
     ],
     relatedTerms: ["what-is-openclaw", "what-are-openclaw-skills", "what-is-skill-md"],
     faqs: [
