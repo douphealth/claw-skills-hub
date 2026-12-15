@@ -97,7 +97,7 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
         },
         {
           "label": "OpenClaw security audit",
-          "url": "https://docs.openclaw.ai/gateway/security/running-the-audit"
+          "url": "https://docs.openclaw.ai/gateway/security"
         }
       ]
     },
@@ -181,7 +181,7 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
         },
         {
           "label": "ClawHub registry and verification",
-          "url": "https://docs.openclaw.ai/skills"
+          "url": "https://clawhub.ai/"
         },
         {
           "label": "OpenClaw extension configuration",
@@ -268,16 +268,12 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
           "url": "https://docs.paperclip.ing/reference/adapters/openclaw-gateway/"
         },
         {
-          "label": "Paperclip adapters overview",
-          "url": "https://github.com/paperclipai/paperclip/blob/master/docs/adapters/overview.md"
-        },
-        {
           "label": "OpenClaw getting started",
-          "url": "https://docs.openclaw.ai/getting-started"
+          "url": "https://docs.openclaw.ai/start/getting-started"
         },
         {
           "label": "OpenClaw security audit",
-          "url": "https://docs.openclaw.ai/gateway/security/running-the-audit"
+          "url": "https://docs.openclaw.ai/gateway/security"
         }
       ]
     },
@@ -361,11 +357,11 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
         },
         {
           "label": "ClawHub registry and verification",
-          "url": "https://docs.openclaw.ai/skills"
+          "url": "https://clawhub.ai/"
         },
         {
           "label": "OpenClaw security audit",
-          "url": "https://docs.openclaw.ai/gateway/security/running-the-audit"
+          "url": "https://docs.openclaw.ai/gateway/security"
         }
       ]
     },
@@ -449,7 +445,7 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
         },
         {
           "label": "OpenClaw security audit",
-          "url": "https://docs.openclaw.ai/gateway/security/running-the-audit"
+          "url": "https://docs.openclaw.ai/gateway/security"
         }
       ]
     },
@@ -542,7 +538,7 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
         },
         {
           "label": "OpenClaw security audit",
-          "url": "https://docs.openclaw.ai/gateway/security/running-the-audit"
+          "url": "https://docs.openclaw.ai/gateway/security"
         }
       ]
     },
