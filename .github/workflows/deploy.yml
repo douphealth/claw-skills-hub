@@ -43,6 +43,9 @@ jobs:
           VITE_BUILD_COMMIT: ${{ steps.meta.outputs.full_sha }}
         run: npm run build
       
+      - name: Run regression tests
+        run: npm test
+
       - name: Log deployed commit
         run: |
           echo "Deployed commit: ${{ steps.meta.outputs.full_sha }}"
@@ -66,6 +69,14 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     
     steps:
+      - name: Checkout deployment verification scripts
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js for verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
