@@ -39,7 +39,7 @@ function extractFaqsFromArticle(sections) {
     while ((m = regex.exec(s.content)) !== null) {
       faqs.push({
         question: m[1].trim(),
-        answer: m[2].replace(/\[\[([^|]+)\|[^\]]+\]\]/g, '$1').trim(),
+        answer: m[2].replace(/\[\[([^|]+)\|[^\]]+\]\]/g, '$1').replace(/\*\*|`/g, '').trim(),
       });
     }
   });
@@ -493,9 +493,17 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       }] : [])
     ];
 
-    const sectionContent = article.sections.map((s, i) =>
-      `<h2 id="section-${i}">${esc(s.heading)}</h2>${s.content.split('\n\n').map(p => `<p>${esc(p).replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, (_, text, href) => `<a href="${withTrailingSlash(href)}">${text}</a>`).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`).join('')}${s.code ? `<pre><code>${esc(s.code)}</code></pre>` : ''}`
-    ).join('');
+    // Inline markup, mirroring formatInline in ArticlePage.tsx: [[anchor|/path]], **bold**, `code`.
+    const inline = (t) => esc(t).replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, (_, text, href) => `<a href="${withTrailingSlash(href)}">${text}</a>`).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+    const tableHtml = (t) => t ? `<table><caption>${inline(t.caption)}</caption><thead><tr>${t.headers.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+    const sectionContent = article.sections.map((s, i) => {
+      const isFaq = article.guide && s.heading.toLowerCase().startsWith('faq');
+      const paras = s.content.split('\n\n').map(p => {
+        const qa = isFaq ? p.match(/^\*\*(.+?)\*\*\n([\s\S]+)$/) : null;
+        return qa ? `<h3>${esc(qa[1])}</h3><p>${inline(qa[2])}</p>` : `<p>${inline(p)}</p>`;
+      }).join('');
+      return `<h2 id="section-${i}">${esc(s.heading)}</h2>${paras}${tableHtml(s.table)}${s.code ? `<pre><code>${esc(s.code)}</code></pre>` : ''}`;
+    }).join('');
     const guideContent = article.guide ? `<section aria-label="Interactive workflow guide"><h2>${esc(article.guide.decisionTitle)}</h2>${article.guide.decisions.map((d,i)=>`<details${i===0?' open':''}><summary>${esc(d.label)}</summary><p>${esc(d.action)}</p></details>`).join('')}<h3>Readiness checklist</h3><ul>${article.guide.checklist.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></section><nav aria-label="On this page"><h2>On this page</h2><ol>${article.sections.map((s,i)=>`<li><a href="#section-${i}">${esc(s.heading)}</a></li>`).join('')}</ol></nav>` : '';
     const guideSources = article.guide ? `<section><h2>Primary sources &amp; editorial scope</h2><p>Written from documented capabilities and dated registry evidence. Examples are illustrative; we do not claim independent execution tests or safety certification.</p><ul>${article.guide.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join('')}</ul></section>` : '';
 
@@ -504,7 +512,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
     // JavaScript only its introduction (112 words for the notes & PKM roundup). Ratings are left out on purpose:
     // only skills in skillRegistry.ts carry numbers checked against the ClawHub registry.
     const picks = article.skills || [];
-    const tldr = picks.length
+    const tldr = article.guide?.keyTakeaways ? `<h2>TL;DR — Key Takeaways</h2><ul class="tl-dr">${article.guide.keyTakeaways.map(k => `<li>${inline(k)}</li>`).join('')}</ul>` : picks.length
       ? `<h2>TL;DR — Key Takeaways</h2><p>${esc(article.metaDescription)} This guide covers ${picks.length} curated skills including ${picks.slice(0, 3).map(p => esc(p.name)).join(', ')}${picks.length > 3 ? `, and ${picks.length - 3} more` : ''}.</p>`
       : '';
     const videoContent = (article.videos || []).length
