@@ -174,7 +174,7 @@ export const decemberArticleRewritesPart2: Record<string, ArticleRewrite> = {
         },
         {
           "label": "OpenClaw plugins",
-          "url": "https://docs.openclaw.ai/plugin"
+          "url": "https://docs.openclaw.ai/gateway/config-extensions"
         },
         {
           "label": "Model Context Protocol specification",
@@ -219,7 +219,7 @@ export const decemberArticleRewritesPart2: Record<string, ArticleRewrite> = {
       },
       {
         "heading": "5. Data pipelines and 6. knowledge graphs",
-        "content": "Evaluate the [[Data Pipeline profile|/skills/devops-cloud/data-pipeline/]] for repeatable transformations where the actual listing matches your runtime. Test five known input rows, including a duplicate and missing value, and compare the expected output. Do not allow arbitrary data exports.\n\nThe [[Knowledge Graph profile|/skills/ai-llms/knowledge-graph/]] is a candidate for structured relationships and retrieval. Test with synthetic entities; verify source provenance, update and deletion behavior before storing sensitive knowledge."
+        "content": "Evaluate the [[Data Pipeline profile|/skills/devops-cloud/data-pipeline/]] for repeatable transformations where the actual listing matches your runtime. Test five known input rows, including a duplicate and missing value, and compare the expected output. Do not allow arbitrary data exports.\n\nThe [[Knowledge Graph profile|/skills/search-research/knowledge-graph/]] is a candidate for structured relationships and retrieval. Test with synthetic entities; verify source provenance, update and deletion behavior before storing sensitive knowledge."
       },
       {
         "heading": "7. Notes and 8. model routing",
