@@ -17,6 +17,7 @@ import { articleJsonLd as makeArticleJsonLd, breadcrumbJsonLd, faqJsonLd, videoO
 import { articleHeroImages, articleInfographics } from "@/data/articleImages";
 import RelatedContent from "@/components/RelatedContent";
 import ArticleInfographic from "@/components/ArticleInfographic";
+import ArticleDecisionGuide from "@/components/ArticleDecisionGuide";
 import { skillPath } from "@/lib/routeUrls";
 
 // Internal links must point at the canonical trailing-slash URL; slashless paths are served as duplicates.
@@ -83,7 +84,8 @@ const ArticlePage = () => {
     );
   }
 
-  const otherArticles = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const contextualSlugs = new Set(article.sections.flatMap(section => Array.from(section.content.matchAll(/\[\[[^|]+\|\/articles\/([^/\]]+)/g), match => match[1])));
+  const otherArticles = articles.filter(a => a.slug !== article.slug).sort((a,b) => Number(contextualSlugs.has(b.slug)) - Number(contextualSlugs.has(a.slug))).slice(0,3);
 
   const aJsonLd = makeArticleJsonLd(article);
   const bJsonLd = breadcrumbJsonLd([
@@ -176,10 +178,10 @@ const ArticlePage = () => {
           >
             <h2 className="text-sm font-bold text-primary uppercase tracking-wider mb-2">TL;DR — Key Takeaways</h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              {article.metaDescription} This guide covers {article.skills.length} curated skills including{" "}
+              {article.guide ? article.heroDescription : <>{article.metaDescription} This guide covers {article.skills.length} curated skills including{" "}
               {article.skills.slice(0, 3).map(s => s.name).join(", ")}
               {article.skills.length > 3 ? `, and ${article.skills.length - 3} more` : ""}.
-              Each skill is independently rated, reviewed, and installable via a single CLI command.
+              Check the exact publisher, version and requirements before installing.</>}
             </p>
           </motion.div>
         </div>
@@ -187,8 +189,10 @@ const ArticlePage = () => {
 
       <section className="pb-12 sm:pb-16">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+          {article.guide && <ArticleDecisionGuide key={article.slug} guide={article.guide} />}
+          {article.guide && <nav aria-label="On this page" className="glass rounded-xl p-5 mb-8"><h2 className="font-semibold mb-3">On this page</h2><ol className="grid gap-2 sm:grid-cols-2 text-sm">{article.sections.map((s,i)=><li key={i}><a className="text-primary hover:underline" href={`#section-${i}`}>{s.heading}</a></li>)}</ol></nav>}
           {article.sections.map((section, i) => {
-            const infographicsForSection = (articleInfographics[article.slug] || []).filter(
+            const infographicsForSection = (article.guide ? [] : articleInfographics[article.slug] || []).filter(
               (inf) => inf.afterSection === i
             );
             return (
@@ -205,6 +209,7 @@ const ArticlePage = () => {
                         );
                       return <p key={j} dangerouslySetInnerHTML={{ __html: processed }} />;
                     })}
+                    {section.code && <div className="rounded-xl border border-border bg-background p-4"><div className="flex items-center justify-between mb-2"><span className="text-xs font-semibold">Example / command reference</span><button type="button" className="text-primary text-sm" onClick={() => handleCopy(section.code!, -i-1)} aria-label="Copy example">{copiedIdx === -i-1 ? "Copied" : "Copy"}</button></div><pre className="overflow-x-auto text-xs sm:text-sm whitespace-pre-wrap break-words"><code>{section.code}</code></pre></div>}
                   </div>
                 </motion.div>
                 {infographicsForSection.map((inf, k) => (
@@ -214,6 +219,7 @@ const ArticlePage = () => {
             );
           })}
 
+          {article.guide && <section className="glass rounded-xl p-5 sm:p-7 mb-8" aria-labelledby="article-sources"><h2 id="article-sources" className="text-xl font-bold mb-3">Primary sources & editorial scope</h2><p className="text-sm text-muted-foreground mb-4">Written from documented capabilities and dated registry evidence. Examples are illustrative; we do not claim independent execution tests or safety certification.</p><ul className="space-y-2">{article.guide.sources.map(source => <li key={source.url}><a href={source.url} className="text-primary hover:underline">{source.label}</a></li>)}</ul></section>}
           {/* YouTube Videos */}
           {article.videos && article.videos.length > 0 && (
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 sm:mb-12">

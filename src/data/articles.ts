@@ -1,3 +1,5 @@
+import { decemberArticleRewritesPart1, type ArticleGuide } from "./decemberArticleRewritesPart1";
+import { decemberArticleRewritesPart2 } from "./decemberArticleRewritesPart2";
 export interface ArticleVideo {
   id: string;           // YouTube video ID
   title: string;        // accessible title
@@ -15,6 +17,7 @@ export interface Article {
   heroDescription: string;
   heroImage?: string;
   sections: ArticleSection[];
+  guide?: ArticleGuide;
   skills: ArticleSkill[];
   videos?: ArticleVideo[];
 }
@@ -22,6 +25,7 @@ export interface Article {
 export interface ArticleSection {
   heading: string;
   content: string;
+  code?: string;
 }
 
 export interface ArticleSkill {
@@ -2190,6 +2194,14 @@ articles.push({
     { name: "Code Reviewer", slug: "code-reviewer", description: "Review integration code and configuration for risky changes.", installCmd: "npx clawhub@latest install code-reviewer", whyPicked: "A provider change should be reviewed for secret handling, endpoint changes, fallback behavior, and accidental data exposure.", rating: 4.6 },
   ],
 });
+
+// Apply reviewed content to existing canonical article records, preserving identity and publication dates.
+const decemberRewrites = { ...decemberArticleRewritesPart1, ...decemberArticleRewritesPart2 };
+for (const [slug, rewrite] of Object.entries(decemberRewrites)) {
+  const article = articles.find(item => item.slug === slug);
+  if (!article) throw new Error("Missing rewrite target: " + slug);
+  Object.assign(article, rewrite);
+}
 
 export function getArticleBySlug(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);

@@ -493,9 +493,11 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       }] : [])
     ];
 
-    const sectionContent = article.sections.map(s =>
-      `<h2>${s.heading}</h2><p>${s.content.replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, (_, text, href) => `<a href="${withTrailingSlash(href)}">${text}</a>`).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`
+    const sectionContent = article.sections.map((s, i) =>
+      `<h2 id="section-${i}">${esc(s.heading)}</h2>${s.content.split('\n\n').map(p => `<p>${esc(p).replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, (_, text, href) => `<a href="${withTrailingSlash(href)}">${text}</a>`).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`).join('')}${s.code ? `<pre><code>${esc(s.code)}</code></pre>` : ''}`
     ).join('');
+    const guideContent = article.guide ? `<section aria-label="Interactive workflow guide"><h2>${esc(article.guide.decisionTitle)}</h2>${article.guide.decisions.map((d,i)=>`<details${i===0?' open':''}><summary>${esc(d.label)}</summary><p>${esc(d.action)}</p></details>`).join('')}<h3>Readiness checklist</h3><ul>${article.guide.checklist.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></section><nav aria-label="On this page"><h2>On this page</h2><ol>${article.sections.map((s,i)=>`<li><a href="#section-${i}">${esc(s.heading)}</a></li>`).join('')}</ol></nav>` : '';
+    const guideSources = article.guide ? `<section><h2>Primary sources &amp; editorial scope</h2><p>Written from documented capabilities and dated registry evidence. Examples are illustrative; we do not claim independent execution tests or safety certification.</p><ul>${article.guide.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join('')}</ul></section>` : '';
 
     // Mirror ArticlePage.tsx: the "TL;DR" line, the video titles and the skill picks. The picks are the body of a
     // roundup, and they were missing here: a page that shows visitors five skills gave crawlers that do not run
@@ -522,7 +524,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       canonical: `${BASE_URL}/articles/${article.slug}/`,
       type: 'article',
       jsonLd: articleJsonLd,
-      bodyContent: `<h1>${article.title}</h1><p>${article.heroDescription}</p>${tldr}${sectionContent}${videoContent}${pickContent}`
+      bodyContent: `<h1>${article.title}</h1><p>${article.heroDescription}</p>${tldr}${guideContent}${sectionContent}${guideSources}${videoContent}${pickContent}`
     }));
     count++;
   }
