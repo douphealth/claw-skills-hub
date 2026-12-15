@@ -28,6 +28,13 @@ const withTrailingSlash = (path: string): string => {
   return `${base}/${rest}`;
 };
 
+const escapeHtml = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/** Inline markup for article text: **bold**, `code`, [[anchor|/path]]. Guide articles are escaped first. */
+const formatInline = (t: string, escape: boolean) => (escape ? escapeHtml(t) : t)
+  .replace(/`([^`]+)`/g, '<code class="rounded bg-muted px-1.5 py-0.5 text-[0.85em] text-foreground">$1</code>')
+  .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
+  .replace(/\[\[(.*?)\|(.*?)\]\]/g, (_, text, path) => `<a href="${withTrailingSlash(path)}" data-internal="true" class="text-primary hover:underline font-medium transition-colors">${text}</a>`);
+
 /** Extract Q&A pairs from FAQ sections using the **Question?**\nAnswer format */
 function extractFaqsFromArticle(sections: { heading: string; content: string }[]) {
   const faqs: { question: string; answer: string }[] = [];
@@ -38,7 +45,7 @@ function extractFaqsFromArticle(sections: { heading: string; content: string }[]
     while ((m = regex.exec(s.content)) !== null) {
       faqs.push({
         question: m[1].trim(),
-        answer: m[2].replace(/\[\[([^|]+)\|[^\]]+\]\]/g, "$1").trim(),
+        answer: m[2].replace(/\[\[([^|]+)\|[^\]]+\]\]/g, "$1").replace(/\*\*|`/g, "").trim(),
       });
     }
   });
@@ -177,12 +184,16 @@ const ArticlePage = () => {
             className="glass rounded-xl p-4 sm:p-6 border-l-4 border-primary"
           >
             <h2 className="text-sm font-bold text-primary uppercase tracking-wider mb-2">TL;DR — Key Takeaways</h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {article.guide?.keyTakeaways ? (
+              <ul className="tl-dr space-y-2 text-sm sm:text-base text-muted-foreground leading-relaxed list-disc pl-5" data-speakable>
+                {article.guide.keyTakeaways.map((k, i) => <li key={i} dangerouslySetInnerHTML={{ __html: formatInline(k, true) }} />)}
+              </ul>
+            ) : <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               {article.guide ? article.heroDescription : <>{article.metaDescription} This guide covers {article.skills.length} curated skills including{" "}
               {article.skills.slice(0, 3).map(s => s.name).join(", ")}
               {article.skills.length > 3 ? `, and ${article.skills.length - 3} more` : ""}.
               Check the exact publisher, version and requirements before installing.</>}
-            </p>
+            </p>}
           </motion.div>
         </div>
       </section>
@@ -201,14 +212,11 @@ const ArticlePage = () => {
                   <h2 id={`section-${i}`} className="text-xl sm:text-2xl font-bold text-foreground mb-3 sm:mb-4">{section.heading}</h2>
                   <div className="text-sm sm:text-base text-muted-foreground leading-relaxed space-y-3 sm:space-y-4">
                     {section.content.split("\n\n").map((p, j) => {
-                      const processed = p
-                        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
-                        .replace(
-                          /\[\[(.*?)\|(.*?)\]\]/g,
-                          (_, text, path) => `<a href="${withTrailingSlash(path)}" data-internal="true" class="text-primary hover:underline font-medium transition-colors">${text}</a>`
-                        );
-                      return <p key={j} dangerouslySetInnerHTML={{ __html: processed }} />;
+                      const qa = article.guide && section.heading.toLowerCase().startsWith("faq") ? p.match(/^\*\*(.+?)\*\*\n([\s\S]+)$/) : null;
+                      if (qa) return <div key={j}><h3 className="text-base sm:text-lg font-semibold text-foreground mb-1">{qa[1]}</h3><p dangerouslySetInnerHTML={{ __html: formatInline(qa[2], true) }} /></div>;
+                      return <p key={j} dangerouslySetInnerHTML={{ __html: formatInline(p, !!article.guide) }} />;
                     })}
+                    {section.table && <div className="overflow-x-auto rounded-xl border border-border"><table className="w-full text-left text-xs sm:text-sm"><caption className="caption-top px-4 pt-3 pb-2 text-left text-xs font-semibold uppercase tracking-wider text-primary" dangerouslySetInnerHTML={{ __html: formatInline(section.table.caption, true) }} /><thead className="bg-muted/60 text-foreground"><tr>{section.table.headers.map(h => <th key={h} scope="col" className="px-4 py-2.5 font-semibold">{h}</th>)}</tr></thead><tbody>{section.table.rows.map((row, r) => <tr key={r} className="border-t border-border align-top">{row.map((cell, c) => c === 0 ? <th key={c} scope="row" className="px-4 py-2.5 font-medium text-foreground" dangerouslySetInnerHTML={{ __html: formatInline(cell, true) }} /> : <td key={c} className="px-4 py-2.5" dangerouslySetInnerHTML={{ __html: formatInline(cell, true) }} />)}</tr>)}</tbody></table></div>}
                     {section.code && <div className="rounded-xl border border-border bg-background p-4"><div className="flex items-center justify-between mb-2"><span className="text-xs font-semibold">Example / command reference</span><button type="button" className="text-primary text-sm" onClick={() => handleCopy(section.code!, -i-1)} aria-label="Copy example">{copiedIdx === -i-1 ? "Copied" : "Copy"}</button></div><pre className="overflow-x-auto text-xs sm:text-sm whitespace-pre-wrap break-words"><code>{section.code}</code></pre></div>}
                   </div>
                 </motion.div>

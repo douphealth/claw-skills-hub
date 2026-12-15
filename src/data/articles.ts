@@ -1,4 +1,4 @@
-import { decemberArticleRewritesPart1, type ArticleGuide } from "./decemberArticleRewritesPart1";
+import { decemberArticleRewritesPart1, type ArticleGuide, type ArticleTable } from "./decemberArticleRewritesPart1";
 import { decemberArticleRewritesPart2 } from "./decemberArticleRewritesPart2";
 export interface ArticleVideo {
   id: string;           // YouTube video ID
@@ -26,6 +26,7 @@ export interface ArticleSection {
   heading: string;
   content: string;
   code?: string;
+  table?: ArticleTable;
 }
 
 export interface ArticleSkill {
