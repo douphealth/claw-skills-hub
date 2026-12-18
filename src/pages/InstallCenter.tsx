@@ -189,7 +189,7 @@ const InstallCenter = () => {
           </div>
           <ol className="space-y-4">
             {steps.map((step, i) => (
-              <motion.li key={`${platform}-${i}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-xl p-4 sm:p-5 flex gap-3">
+              <motion.li key={`${platform}-${i}`} initial={false} animate={{ opacity: 1 }} className="glass rounded-xl p-4 sm:p-5 flex gap-3">
                 <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5">{i + 1}</span>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-sm font-semibold text-foreground mb-2">{step.title}</h3>

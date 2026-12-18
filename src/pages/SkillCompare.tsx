@@ -68,7 +68,7 @@ const SkillCompare = () => {
       <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-15" />
         <div className="relative z-10 container mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-8">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -80,7 +80,7 @@ const SkillCompare = () => {
             </Breadcrumb>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary mb-3 block">Skill Comparison</span>
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
               Compare <span className="text-gradient">Skills</span>
@@ -182,7 +182,7 @@ function ComparisonTable({ skillA, skillB }: { skillA: Skill; skillB: Skill }) {
   ];
 
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto">
+    <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto">
       <div className="glass rounded-xl overflow-hidden">
         {/* Header */}
         <div className="grid grid-cols-3 border-b border-border">

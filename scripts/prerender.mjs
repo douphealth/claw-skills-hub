@@ -249,12 +249,85 @@ async function loadData() {
   return null;
 }
 
+// --- Critical-path preloads (Vite manifest) ---------------------------------------------
+// Each route is a lazy chunk; without hints the browser finds it only after the main
+// bundle runs (main.js -> route chunk -> data chunk). Preloading them from the HTML loads
+// them in parallel, and the hero image (the LCP element on article/install pages) starts
+// with the HTML instead of after React renders.
+const MANIFEST = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(DIST, '.vite/manifest.json'), 'utf-8')); } catch { return null; }
+})();
+const ENTRY_FILES = new Set();
+if (MANIFEST) {
+  const walk = (key) => { const e = MANIFEST[key]; if (!e || ENTRY_FILES.has(e.file)) return; ENTRY_FILES.add(e.file); (e.imports || []).forEach(walk); };
+  Object.keys(MANIFEST).filter((k) => MANIFEST[k].isEntry).forEach(walk);
+}
+const ARTICLE_HEROES = (() => {
+  const file = path.resolve(__dirname, '..', 'src/data/articleImages.ts');
+  if (!MANIFEST || !fs.existsSync(file)) return {};
+  const src = fs.readFileSync(file, 'utf-8');
+  const vars = Object.fromEntries([...src.matchAll(/^import (\w+) from "@\/(assets\/[^"]+)";/gm)].map((m) => [m[1], `src/${m[2]}`]));
+  const block = src.slice(src.indexOf('articleHeroImages'), src.indexOf('articleInfographics'));
+  return Object.fromEntries([...block.matchAll(/["']?([\w-]+)["']?\s*:\s*(\w+)\s*,/g)].filter((m) => vars[m[2]]).map((m) => [m[1], vars[m[2]]]));
+})();
+const PAGE_MODULE = [
+  [/^\/$/, 'Index'], [/^\/skills\/$/, 'SkillsDirectory'], [/^\/skills\/compare\/$/, 'SkillCompare'],
+  [/^\/skills\/[^/]+\/$/, 'CategoryLanding'], [/^\/skills\/[^/]+\/[^/]+\/$/, 'SkillDetail'],
+  [/^\/articles\/$/, 'ArticlesIndex'], [/^\/articles\/[^/]+\/$/, 'ArticlePage'],
+  [/^\/tutorials\/$/, 'TutorialsIndex'], [/^\/tutorials\/[^/]+\/$/, 'TutorialPage'],
+  [/^\/glossary\/$/, 'GlossaryIndex'], [/^\/glossary\/[^/]+\/$/, 'GlossaryPage'],
+  [/^\/install\/$/, 'InstallCenter'], [/^\/versions\/$/, 'Versions'], [/^\/use-cases\/[^/]+\/$/, 'IntentHubPage'],
+  [/^\/(trust-)?methodology\/$/, 'Methodology'], [/^\/pro-bundle\/$/, 'ProBundle'],
+  [/^\/pro-bundle\/(success|restore)\/$/, 'ProBundleAccess'], [/^\/privacy\/$/, 'Privacy'], [/^\/terms\/$/, 'Terms'],
+];
+const PAGE_HERO = { '/install/': 'src/assets/install-center-hero.webp' };
+
+function preloadTags(urlPath) {
+  if (!MANIFEST) return '';
+  const files = new Set();
+  const css = new Set();
+  const walk = (key) => {
+    const e = MANIFEST[key];
+    if (!e || ENTRY_FILES.has(e.file) || files.has(e.file)) return;
+    files.add(e.file);
+    (e.css || []).forEach((c) => css.add(c));
+    (e.imports || []).forEach(walk);
+  };
+  const page = PAGE_MODULE.find(([re]) => re.test(urlPath));
+  if (page) walk(`src/pages/${page[1]}.tsx`);
+  const article = urlPath.match(/^\/articles\/([^/]+)\/$/);
+  if (article) walk(`src/data/generated/articles/${article[1]}.json`);
+  const hero = heroFile(urlPath);
+  return [
+    hero && `<link rel="preload" as="image" href="/${hero}" fetchpriority="high" />`,
+    ...[...css].map((f) => `<link rel="stylesheet" href="/${f}" />`),
+    ...[...files].map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`),
+  ].filter(Boolean).join('\n    ');
+}
+
+function heroFile(urlPath) {
+  if (!MANIFEST) return null;
+  const article = urlPath.match(/^\/articles\/([^/]+)\/$/);
+  const key = article ? ARTICLE_HEROES[article[1]] : PAGE_HERO[urlPath];
+  return (key && MANIFEST[key]?.file) || null;
+}
+
+function withPreloads(html, urlPath) {
+  const tags = preloadTags(urlPath);
+  if (tags) html = html.replace('</head>', `    ${tags}\n  </head>`);
+  // Paint the hero (decorative background, the LCP element) with the first paint instead of after React renders.
+  const hero = heroFile(urlPath);
+  if (hero) html = html.replace('<div class="prerendered-content">', `<div class="prerendered-content"><img class="prerendered-hero" src="/${hero}" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />`);
+  return html;
+}
+
 function writeRoute(routePath, html) {
   const key = `/${routePath}/`.replace(/\/+/g, '/');
   const rel = SEMANTIC[key]?.related || [];
   html = html.replace('<!--related-->', rel.length
     ? `<section aria-label="Related reading"><h2>Related reading</h2><ul>${rel.map(r => `<li><a href="${r.path}">${esc(r.title)}</a></li>`).join('')}</ul></section>`
     : '');
+  html = withPreloads(html, key);
   const dir = path.join(DIST, routePath);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
@@ -386,7 +459,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
 <p id="newsletter-static-msg">Free forever. Unsubscribe anytime. No spam.</p>
 <script>document.getElementById('newsletter-static').addEventListener('submit',function(e){e.preventDefault();var f=e.target;fetch('/api/email/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,source_page:location.pathname})}).then(function(r){return r.json()}).then(function(d){document.getElementById('newsletter-static-msg').textContent=d.message||'Check your inbox to confirm your subscription.';f.reset();}).catch(function(){document.getElementById('newsletter-static-msg').textContent='Something went wrong. Try again.';});});</script>`
   });
-  fs.writeFileSync(path.join(DIST, 'index.html'), homeHtml);
+  fs.writeFileSync(path.join(DIST, 'index.html'), withPreloads(homeHtml, '/'));
   count++;
 
   // --- Skills Directory ---

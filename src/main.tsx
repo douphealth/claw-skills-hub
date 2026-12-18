@@ -36,4 +36,7 @@ window.addEventListener("unhandledrejection", (event) => {
 
 window.sessionStorage.removeItem(CHUNK_RELOAD_FLAG);
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById("root")!;
+// Keep the prerendered page so the first <Suspense> fallback can show it (see PageLoader in App.tsx).
+window.__PRERENDERED__ = root.querySelector(".prerendered-content")?.innerHTML;
+createRoot(root).render(<App />);

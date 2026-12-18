@@ -56,7 +56,7 @@ const GlossaryPage = () => {
         <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-glow opacity-[0.04] blur-[120px]" />
 
         <div className="relative z-10 container mx-auto px-6 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-8">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -68,7 +68,7 @@ const GlossaryPage = () => {
             </Breadcrumb>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
             <div className="flex items-center gap-3 mb-4">
               <BookOpen className="w-6 h-6 text-primary" />
               <span className="text-sm font-semibold text-primary uppercase tracking-wider">Glossary</span>
@@ -87,7 +87,7 @@ const GlossaryPage = () => {
       <section className="pb-16">
         <div className="container mx-auto px-6 max-w-4xl space-y-12">
           {entry.sections.map((section, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <motion.div key={i} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <h2 className="text-2xl font-bold text-foreground mb-4">{section.heading}</h2>
               <div className="text-muted-foreground leading-relaxed space-y-4">
                 {section.content.split("\n\n").map((p, j) => (
@@ -106,7 +106,7 @@ const GlossaryPage = () => {
 
           {/* FAQ */}
           {entry.faqs.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <h2 className="text-2xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
               <div className="space-y-4">
                 {entry.faqs.map((faq, i) => (
@@ -121,7 +121,7 @@ const GlossaryPage = () => {
 
           {/* Related terms */}
           {relatedEntries.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <h2 className="text-2xl font-bold text-foreground mb-6">Related Terms</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {relatedEntries.map((re) => (

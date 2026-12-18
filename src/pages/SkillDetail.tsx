@@ -100,7 +100,7 @@ const SkillDetail = () => {
         <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-glow opacity-[0.04] blur-[100px]" />
 
         <div className="relative z-10 container mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-6">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -120,7 +120,7 @@ const SkillDetail = () => {
 
           <div className="max-w-4xl">
             {/* Badges row */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center gap-3 mb-4">
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center gap-3 mb-4">
               <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${sec.bg} ${sec.color}`}>
                 <SecIcon className="w-3.5 h-3.5" />{sec.label}
               </div>
@@ -130,17 +130,17 @@ const SkillDetail = () => {
             </motion.div>
 
             {/* H1 */}
-            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-bold text-foreground mb-4">
+            <motion.h1 initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-bold text-foreground mb-4">
               {skill.name} for OpenClaw <span className="text-gradient">— Review & Guide</span>
             </motion.h1>
 
             {/* Direct answer (40-60 words, AEO-optimized) */}
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6" data-speakable>
+            <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6" data-speakable>
               {skill.description} Maintained by {skill.author}, currently at v{skill.version}. Security status: {skill.securityStatus}. Install with one command via ClawHub.
             </motion.p>
 
             {/* Key Takeaways + Best For + Install (above the fold) */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="grid sm:grid-cols-2 gap-4 mb-6">
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="grid sm:grid-cols-2 gap-4 mb-6">
               {/* Key Takeaways */}
               <div className="glass rounded-xl p-5">
                 <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
@@ -166,7 +166,7 @@ const SkillDetail = () => {
             </motion.div>
 
             {/* Install command */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="glass rounded-xl p-4 flex items-center justify-between gap-4 max-w-2xl">
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="glass rounded-xl p-4 flex items-center justify-between gap-4 max-w-2xl">
               <div className="flex items-center gap-3 min-w-0">
                 <Terminal className="w-5 h-5 text-primary shrink-0" />
                 <code className="font-mono text-sm text-muted-foreground truncate">
@@ -178,7 +178,7 @@ const SkillDetail = () => {
               </Button>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="flex flex-wrap items-center gap-4 mt-5 text-sm text-muted-foreground">
+            <motion.div initial={false} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="flex flex-wrap items-center gap-4 mt-5 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5"><User className="w-3.5 h-3.5" />{skill.author}</span>
               <span>v{skill.version}</span>
               <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />Last reviewed: {skill.lastUpdated}</span>
@@ -193,13 +193,13 @@ const SkillDetail = () => {
           <div className="grid lg:grid-cols-3 gap-12 max-w-6xl">
             <div className="lg:col-span-2 space-y-12">
               {/* 1. What This Skill Does */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-2xl font-bold text-foreground mb-4">What {skill.name} Does</h2>
                 <p className="text-muted-foreground leading-relaxed text-base">{skill.longDescription}</p>
               </motion.div>
 
               {/* 2. Who Should Use It */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
                   <Target className="w-5 h-5 text-primary" /> Who Should Use {skill.name}
                 </h2>
@@ -215,7 +215,7 @@ const SkillDetail = () => {
               </motion.div>
 
               {/* 3. Requirements & Compatibility */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
                   <Monitor className="w-5 h-5 text-primary" /> Requirements & Compatibility
                 </h2>
@@ -237,7 +237,7 @@ const SkillDetail = () => {
               </motion.div>
 
               {/* 4. Setup & Installation */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
                   <Download className="w-5 h-5 text-primary" /> Setup & Installation
                 </h2>
@@ -258,7 +258,7 @@ const SkillDetail = () => {
               </motion.div>
 
               {/* 5. Tools & Permissions */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
                   <Wrench className="w-5 h-5 text-primary" /> Tools & Permissions
                 </h2>
@@ -271,7 +271,7 @@ const SkillDetail = () => {
               </motion.div>
 
               {/* 6. Security Review */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
                   <Shield className="w-5 h-5 text-primary" /> Security Review
                 </h2>
@@ -290,7 +290,7 @@ const SkillDetail = () => {
               </motion.div>
 
               {/* 7. Limitations & Risks */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
                   <AlertTriangle className="w-5 h-5 text-primary" /> Limitations & Risks
                 </h2>
@@ -305,7 +305,7 @@ const SkillDetail = () => {
 
               {/* 8. Alternatives */}
               {related.length > 0 && (
-                <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                   <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
                     <Cpu className="w-5 h-5 text-primary" /> Alternatives to {skill.name}
                   </h2>
@@ -339,7 +339,7 @@ const SkillDetail = () => {
 
               {/* 9. FAQ */}
               {skill.faqs?.length > 0 && (
-                <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                   <h2 className="text-2xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
                   <div className="space-y-4">
                     {skill.faqs.map((f, i) => (
@@ -353,7 +353,7 @@ const SkillDetail = () => {
               )}
 
               {/* 10. Changelog */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
                   <GitBranch className="w-5 h-5 text-primary" /> Changelog & Last Reviewed
                 </h2>

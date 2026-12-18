@@ -13,13 +13,28 @@
     <link rel="canonical" href="https://openclaw-skillshub.com/" />
     <link rel="alternate" hreflang="en" href="https://openclaw-skillshub.com/" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPPKCG2SE3"></script>
+    <!-- Google Analytics 4: one loader for the whole app. Production host only; skips
+         automation (headless, Lighthouse, crawlers) so they don't pollute reports.
+         gtag.js loads after the page's load event to keep it off the critical path;
+         commands queue in dataLayer until then. SPA page views come from GA4's
+         enhanced measurement (history changes), so the app sends none itself. -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-EPPKCG2SE3');
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        var ua = navigator.userAgent || "";
+        if (location.hostname !== "openclaw-skillshub.com" || navigator.webdriver ||
+            /bot|crawl|spider|slurp|lighthouse|headless|pagespeed|gtmetrix|ptst|preview/i.test(ua)) return;
+        gtag("js", new Date());
+        gtag("config", "G-EPPKCG2SE3");
+        var load = function () {
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=G-EPPKCG2SE3";
+          document.head.appendChild(s);
+        };
+        if (document.readyState === "complete") load(); else window.addEventListener("load", load, { once: true });
+      })();
     </script>
 
     <!-- Self-hosted font: preload the Latin file the first paint needs -->

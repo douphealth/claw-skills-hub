@@ -1,7 +1,7 @@
 import { m as motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Terminal, Wrench, Shield, PenLine, Users, ArrowRight } from "lucide-react";
-import { tutorials } from "@/data/tutorials";
+import tutorials from "@/data/generated/tutorialIndex.json";
 import { Badge } from "@/components/ui/badge";
 
 const iconMap: Record<string, React.ElementType> = {

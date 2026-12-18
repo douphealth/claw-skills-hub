@@ -63,7 +63,7 @@ const TutorialPage = () => {
         <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] rounded-full bg-glow opacity-[0.04] blur-[120px]" />
 
         <div className="relative z-10 container mx-auto px-6 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-8">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -75,7 +75,7 @@ const TutorialPage = () => {
             </Breadcrumb>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
             <Badge className={`mb-4 ${difficultyColor[tutorial.difficulty]}`}>{tutorial.difficulty}</Badge>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
               {tutorial.title}
@@ -95,7 +95,7 @@ const TutorialPage = () => {
       {/* TL;DR Summary for AI extraction */}
       <section className="pb-4">
         <div className="container mx-auto px-6 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             className="glass rounded-xl p-6 border-l-4 border-primary"
           >
             <h2 className="text-sm font-bold text-primary uppercase tracking-wider mb-2">TL;DR — What You'll Learn</h2>
@@ -112,7 +112,7 @@ const TutorialPage = () => {
       {/* Table of Contents */}
       <section className="pb-8">
         <div className="container mx-auto px-6 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass rounded-xl p-6">
+          <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass rounded-xl p-6">
             <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-primary" /> Table of Contents
             </h3>
@@ -138,7 +138,7 @@ const TutorialPage = () => {
               <motion.div
                 key={i}
                 id={`section-${i}`}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
