@@ -28,7 +28,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto flex items-center justify-between h-16 px-6">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src={logoIcon} alt="ClawSkills logo" className="w-8 h-8 rounded-lg" />
+          <img src={logoIcon} alt="OpenClaw Skills Hub logo" className="w-8 h-8 rounded-lg" />
           <span className="text-lg font-bold text-foreground">
             Claw<span className="text-primary">Skills</span>
           </span>

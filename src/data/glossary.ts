@@ -365,8 +365,8 @@ export const glossaryEntries: GlossaryEntry[] = [
   {
     slug: "what-is-clawhub",
     term: "ClawHub",
-    metaTitle: "What Is ClawHub? OpenClaw's Skill Registry Explained",
-    metaDescription: "ClawHub (clawhub.ai) is the public registry for OpenClaw skills and plugins. What it hosts, how to install from it safely, and what its security audits mean.",
+    metaTitle: "What Is ClawHub? OpenClaw Skill Registry, Install & Safety",
+    metaDescription: "ClawHub (clawhub.ai) is the official registry for OpenClaw skills. What it hosts, the one command that installs a skill, and how to check it is safe first.",
     shortDefinition: "ClawHub (clawhub.ai) is the public registry for OpenClaw skills and plugins. It stores versioned SKILL.md bundles and plugin packages with downloads, stars and security audit results, and OpenClaw installs from it with openclaw skills install @owner/slug.",
     sections: [
       { heading: "What is ClawHub?", content: "**ClawHub** is the public registry for OpenClaw skills and plugins, run by the OpenClaw project at clawhub.ai. Skill authors publish versioned bundles (a `SKILL.md` plus supporting files); users search, inspect and install them.\n\nEach listing shows its publisher, versions and tags such as `latest`, a changelog, files, downloads, stars and a security audit summary, so you can check a skill before your agent runs it." },
