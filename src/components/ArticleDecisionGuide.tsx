@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { ArticleGuide } from "@/data/decemberArticleRewritesPart1";
 
-// Escape, then render `code` and **bold** (same markup as article sections).
+// Escape, then render `code`, **bold** and [[anchor|/path/]] links (same markup as article sections).
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const inline = (t: string) => ({ __html: esc(t)
   .replace(/`([^`]+)`/g, '<code class="rounded bg-muted px-1.5 py-0.5 text-[0.85em] text-foreground">$1</code>')
-  .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>') });
+  .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
+  .replace(/\[\[([^|\]]+)\|(\/[^\]\s]*)\]\]/g, '<a href="$2" class="text-primary hover:underline">$1</a>') });
 
 export default function ArticleDecisionGuide({ guide }: { guide: ArticleGuide }) {
   const [checked, setChecked] = useState<boolean[]>(() => guide.checklist.map(() => false));

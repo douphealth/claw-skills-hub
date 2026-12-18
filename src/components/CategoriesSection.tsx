@@ -7,6 +7,9 @@ import {
 import { categories } from "@/data/categories";
 import categoriesBg from "@/assets/categories-bg.webp";
 import { categoryPath } from "@/lib/routeUrls";
+import categoryGuides from "@/data/categoryGuides.json";
+
+const guides = categoryGuides as Record<string, { path: string; title: string }>;
 
 const iconMap: Record<string, React.ElementType> = {
   Brain, Search, Globe, Cloud, Monitor, ListChecks, Megaphone, Code2, BookOpen, HeartPulse,
@@ -74,6 +77,21 @@ const CategoriesSection = () => {
             );
           })}
         </motion.div>
+
+        {/* Each category's full guide: plain links so readers and crawlers reach every guide from the homepage. */}
+        <nav aria-label="Category guides" className="mt-8 sm:mt-10 text-center text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <span className="font-medium text-foreground">Full category guides:</span>{" "}
+          {categories
+            .filter((cat) => guides[cat.slug])
+            .map((cat, i) => (
+              <span key={cat.slug}>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <Link to={guides[cat.slug].path} className="hover:text-primary hover:underline">
+                  {cat.name}
+                </Link>
+              </span>
+            ))}
+        </nav>
 
         {/* Quick action */}
         <motion.div

@@ -4,7 +4,7 @@ import path from "path";
 import sitemapPlugin from "./vite-plugin-sitemap";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   server: {
     host: "::",
     port: 8080,
@@ -21,10 +21,12 @@ export default defineConfig(({ mode }) => ({
     // pulls in tailwindcss/resolveConfig.js and fails config loading if that
     // path is unavailable. Leaving it out keeps dev tooling from being able to
     // break a production build.
-    mode === "production" && sitemapPlugin(),
+    mode === "production" && !isSsrBuild && sitemapPlugin(),
   ].filter(Boolean),
   // The manifest lets scripts/prerender.mjs preload each page's own route chunk and data.
-  build: { manifest: true },
+  build: { manifest: !isSsrBuild },
+  // The build-time renderer (src/entry-server.tsx -> dist-ssr) needs no copy of public/.
+  publicDir: isSsrBuild ? false : "public",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

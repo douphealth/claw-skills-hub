@@ -21,7 +21,8 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      initial={{ y: -20, opacity: 0 }}
+      // Visible in the server-rendered first paint; no slide-in after hydration.
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="fixed top-0 left-0 right-0 z-50 glass-strong"

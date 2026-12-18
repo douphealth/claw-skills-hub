@@ -8,21 +8,43 @@ interface LazySectionProps {
   rootMargin?: string;
 }
 
+/** Opens once the section nears the viewport; until then, rendering the section suspends. */
+function createGate() {
+  let open = typeof window === "undefined" || typeof IntersectionObserver === "undefined";
+  let release = () => {};
+  const promise = open ? Promise.resolve() : new Promise<void>((r) => (release = r));
+  return {
+    isOpen: () => open,
+    open: () => {
+      open = true;
+      release();
+    },
+    promise,
+  };
+}
+type Gate = ReturnType<typeof createGate>;
+
+const Gated = ({ gate, component: Component }: { gate: Gate; component: ComponentType }) => {
+  if (!gate.isOpen()) throw gate.promise;
+  return <Component />;
+};
+
 /**
- * Renders a below-the-fold section only when the reader gets near it, so its code
- * and data stay out of the first download. Loads at once where IntersectionObserver
- * is missing.
+ * A below-the-fold section whose code loads only when the reader gets near it.
+ * The build-time render (src/entry-server.tsx) includes the section, so its text is in the HTML for
+ * crawlers and first paint. While hydrating, the suspended boundary keeps that server HTML as it is
+ * until the section nears the viewport; then its code loads and React hydrates it.
  */
-const LazySection = ({ component: Component, minHeight, rootMargin = "800px 0px" }: LazySectionProps) => {
+const LazySection = ({ component, minHeight, rootMargin = "800px 0px" }: LazySectionProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(typeof IntersectionObserver === "undefined");
+  const [gate] = useState(createGate);
 
   useEffect(() => {
-    if (visible || !ref.current) return;
+    if (gate.isOpen() || !ref.current) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
+          gate.open();
           observer.disconnect();
         }
       },
@@ -30,14 +52,14 @@ const LazySection = ({ component: Component, minHeight, rootMargin = "800px 0px"
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [visible, rootMargin]);
+  }, [gate, rootMargin]);
 
-  const placeholder = <div ref={ref} style={{ minHeight }} aria-hidden="true" />;
-  if (!visible) return placeholder;
   return (
-    <Suspense fallback={<div style={{ minHeight }} aria-hidden="true" />}>
-      <Component />
-    </Suspense>
+    <div ref={ref} style={{ minHeight }}>
+      <Suspense fallback={<div style={{ minHeight }} aria-hidden="true" />}>
+        <Gated gate={gate} component={component} />
+      </Suspense>
+    </div>
   );
 };
 

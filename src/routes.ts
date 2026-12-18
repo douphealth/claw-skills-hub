@@ -51,6 +51,15 @@ export const isAppRoute = (path: string) => ROUTES.some(([re]) => re.test(path))
 
 const started = new Set<string>();
 
+/** Loads the code and data for the page at `path`. Resolves when they are in memory; never rejects. */
+export function loadRoute(path: string): Promise<void> {
+  for (const [re, load] of ROUTES) {
+    const m = path.match(re);
+    if (m) return load(m).then(() => undefined, () => undefined);
+  }
+  return Promise.resolve();
+}
+
 /** Starts loading the code and data for the page at `path` (once per path). Never rejects. */
 export function prefetchRoute(path: string): void {
   if (started.has(path)) return;

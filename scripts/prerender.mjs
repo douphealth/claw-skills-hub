@@ -295,6 +295,8 @@ function preloadTags(urlPath) {
   };
   const page = PAGE_MODULE.find(([re]) => re.test(urlPath));
   if (page) walk(`src/pages/${page[1]}.tsx`);
+  // Animation features: src/main.tsx loads them before hydrating server-rendered pages.
+  walk('src/lib/motionFeatures.ts');
   // Per-page data chunks (scripts/generate-data-split.mjs): an article or a glossary entry.
   const data = urlPath.match(/^\/(articles|glossary)\/([^/]+)\/$/);
   const dataKey = data && `src/data/generated/${data[1]}/${data[2]}.json`;
