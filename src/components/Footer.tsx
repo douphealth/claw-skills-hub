@@ -13,7 +13,7 @@ const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-10">
           <div className="col-span-2 md:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <img src={logoIcon} alt="ClawSkills logo" className="w-7 h-7 rounded-md" />
+              <img src={logoIcon} alt="OpenClaw Skills Hub logo" className="w-7 h-7 rounded-md" />
               <span className="text-base font-bold text-foreground">
                 Claw<span className="text-primary">Skills</span>
               </span>
@@ -96,7 +96,7 @@ const Footer = () => {
 
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-muted-foreground">
-              © 2026 ClawSkills. Not affiliated with OpenClaw.{" "}
+              © 2026 OpenClaw Skills Hub (ClawSkills). Not affiliated with OpenClaw.{" "}
               <span
                 className="text-muted-foreground/50"
                 title={`Commit: ${buildInfo.commit} • Built: ${buildInfo.time}`}

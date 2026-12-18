@@ -47,7 +47,7 @@ const SEOHead = ({
 
     // Standard meta
     setMeta("description", safeDesc);
-    setMeta("author", "ClawSkills");
+    setMeta("author", "OpenClaw Skills Hub");
 
     // Open Graph
     const ogImg = ogImage || DEFAULT_OG_IMAGE;
@@ -57,7 +57,7 @@ const SEOHead = ({
     setMeta("og:image", ogImg, true);
     setMeta("og:image:width", "1200", true);
     setMeta("og:image:height", "630", true);
-    setMeta("og:site_name", "ClawSkills", true);
+    setMeta("og:site_name", "OpenClaw Skills Hub", true);
     setMeta("og:locale", "en_US", true);
     if (canonical) {
       setMeta("og:url", canonical, true);
@@ -74,7 +74,7 @@ const SEOHead = ({
     if (type === "article") {
       if (publishedDate) setMeta("article:published_time", publishedDate, true);
       if (updatedDate) setMeta("article:modified_time", updatedDate, true);
-      setMeta("article:author", "ClawSkills", true);
+      setMeta("article:author", "OpenClaw Skills Hub", true);
       setMeta("article:section", "Technology", true);
     }
 
@@ -83,7 +83,7 @@ const SEOHead = ({
 
     // AI content declaration
     setMeta("ai-content-declaration", "human-created");
-    setMeta("ai-terms", "ClawSkills, OpenClaw, AI agent skills, skill directory");
+    setMeta("ai-terms", "OpenClaw Skills Hub, ClawSkills, OpenClaw, AI agent skills, skill directory");
 
     // Canonical
     if (canonical) {

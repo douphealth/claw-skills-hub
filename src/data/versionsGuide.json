@@ -1,6 +1,6 @@
 {
-  "title": "OpenClaw Versions: Latest Release & Version History",
-  "description": "Latest OpenClaw version, every stable release with dates and contributor counts from GitHub, how version numbers work, and how to check, update or pin a version.",
+  "title": "OpenClaw Versions: Latest Version & Release History",
+  "description": "What is the latest OpenClaw version? See the current stable and beta release, every past release with its date, and how to check, update or pin yours.",
   "h1": "OpenClaw versions and release history",
   "versioning": "OpenClaw uses calendar versions: **year.month.number**, for example `2026.12.14`. The last number counts releases within that month's line and can pass 31 (`2026.11.33`), so it is not a day of the month. Betas carry a suffix such as `2026.12.15-beta.3`.",
   "channels": {

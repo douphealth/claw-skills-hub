@@ -7,7 +7,7 @@
     { "label": "ClawHub docs: troubleshooting", "url": "https://github.com/openclaw/clawhub/blob/main/docs/troubleshooting.md" }
   ],
   "title": "How to Install OpenClaw Skills from ClawHub (2026)",
-  "description": "Install OpenClaw skills with openclaw skills install @owner/slug: search, verify, install, update and remove, plus fixes for clawhub command not found and 429 errors.",
+  "description": "Install any OpenClaw skill from ClawHub with one command: openclaw skills install @owner/slug. Check the publisher first, then update or remove it safely.",
   "h1": "How to install OpenClaw skills from ClawHub",
   "answer": "Install a skill from inside OpenClaw with **`openclaw skills install @owner/slug`**. Always include the publisher: several people can publish a skill under the same name. Run `openclaw skills verify @owner/slug` first to see ClawHub's scan results. The separate `clawhub` CLI (`npm i -g clawhub`) is for publishing, inspecting files and removing skills.",
   "platforms": [

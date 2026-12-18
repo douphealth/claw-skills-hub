@@ -1,5 +1,6 @@
 import { decemberArticleRewritesPart1, type ArticleGuide, type ArticleTable } from "./decemberArticleRewritesPart1";
 import { decemberArticleRewritesPart2 } from "./decemberArticleRewritesPart2";
+import { decemberArticleRewritesPart3 } from "./decemberArticleRewritesPart3";
 export interface ArticleVideo {
   id: string;           // YouTube video ID
   title: string;        // accessible title
@@ -2197,7 +2198,7 @@ articles.push({
 });
 
 // Apply reviewed content to existing canonical article records, preserving identity and publication dates.
-const decemberRewrites = { ...decemberArticleRewritesPart1, ...decemberArticleRewritesPart2 };
+const decemberRewrites = { ...decemberArticleRewritesPart1, ...decemberArticleRewritesPart2, ...decemberArticleRewritesPart3 };
 for (const [slug, rewrite] of Object.entries(decemberRewrites)) {
   const article = articles.find(item => item.slug === slug);
   if (!article) throw new Error("Missing rewrite target: " + slug);

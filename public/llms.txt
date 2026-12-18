@@ -1,8 +1,8 @@
-# ClawSkills
+# OpenClaw Skills Hub (ClawSkills)
 > Independent guides to OpenClaw skills: owner-specific install commands, how to read ClawHub's security scans, tutorials and a small set of skill pages rebuilt from ClawHub's registry data. Not affiliated with ClawHub or OpenClaw.
 
 ## About
-ClawSkills is an independent guide to OpenClaw skills, organised in 10 categories. Skill pages rebuilt from ClawHub show the publisher, version, downloads, licence and ClawHub's own scan verdict, with the date fetched; we have not run or audited the skills. The former Trust Score was retired in December 2026 because its inputs could not be traced to a source; see /methodology. Independent and unaffiliated with OpenClaw.
+OpenClaw Skills Hub (ClawSkills) is an independent guide to OpenClaw skills, organised in 10 categories. Skill pages rebuilt from ClawHub show the publisher, version, downloads, licence and ClawHub's own scan verdict, with the date fetched; we have not run or audited the skills. The former Trust Score was retired in December 2026 because its inputs could not be traced to a source; see /methodology. Independent and unaffiliated with OpenClaw.
 
 ## Quick Facts
 - Categories: 10 (AI & LLMs, Search & Research, Web Dev, DevOps, Browser Automation, Productivity, Marketing, Coding Agents, Notes & PKM, Health & Fitness)

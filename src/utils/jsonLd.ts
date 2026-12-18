@@ -9,7 +9,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "ClawSkills",
+    name: "OpenClaw Skills Hub",
     url: SITE_URL,
     logo: `${SITE_URL}/og-image.png`,
     description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub. Not affiliated with ClawHub or the OpenClaw project.",
@@ -31,8 +31,8 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "ClawSkills",
-    alternateName: ["ClawSkills Directory", "OpenClaw Skills Hub"],
+    name: "OpenClaw Skills Hub",
+    alternateName: ["ClawSkills", "ClawSkills Directory"],
     url: SITE_URL,
     description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub. Not affiliated with ClawHub or the OpenClaw project.",
     inLanguage: "en-US",
@@ -46,7 +46,7 @@ export function websiteJsonLd() {
     },
     publisher: {
       "@type": "Organization",
-      name: "ClawSkills",
+      name: "OpenClaw Skills Hub",
       url: SITE_URL,
     },
   };
@@ -68,7 +68,7 @@ export function collectionPageJsonLd(
     inLanguage: "en-US",
     isPartOf: {
       "@type": "WebSite",
-      name: "ClawSkills",
+      name: "OpenClaw Skills Hub",
       url: SITE_URL,
     },
   };
@@ -89,7 +89,7 @@ export function webPageJsonLd(
     inLanguage: "en-US",
     isPartOf: {
       "@type": "WebSite",
-      name: "ClawSkills",
+      name: "OpenClaw Skills Hub",
       url: SITE_URL,
     },
     ...(dateModified && { dateModified }),
@@ -163,10 +163,10 @@ export function articleJsonLd(article: Article) {
     dateModified: article.updatedDate,
     wordCount: article.readTime ? parseInt(article.readTime) * 200 : undefined,
     inLanguage: "en-US",
-    author: { "@type": "Organization", name: "ClawSkills", url: SITE_URL },
+    author: { "@type": "Organization", name: "OpenClaw Skills Hub", url: SITE_URL },
     publisher: {
       "@type": "Organization",
-      name: "ClawSkills",
+      name: "OpenClaw Skills Hub",
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
@@ -183,7 +183,7 @@ export function articleJsonLd(article: Article) {
     },
     isPartOf: {
       "@type": "WebSite",
-      name: "ClawSkills",
+      name: "OpenClaw Skills Hub",
       url: SITE_URL,
     },
   };
@@ -258,7 +258,7 @@ export function profilePageJsonLd() {
     "@type": "ProfilePage",
     mainEntity: {
       "@type": "Organization",
-      name: "ClawSkills",
+      name: "OpenClaw Skills Hub",
       url: SITE_URL,
       description: "Independent guides to OpenClaw skills: owner-specific install commands, ClawHub's security scans explained, and tutorials. Not affiliated with ClawHub.",
     },

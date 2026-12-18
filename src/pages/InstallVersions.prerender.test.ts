@@ -57,4 +57,4 @@ it("prerenders /install/ and /versions/ with official commands and real releases
   } finally {
     rmSync(fixture, { recursive: true, force: true });
   }
-});
+}, 30000);

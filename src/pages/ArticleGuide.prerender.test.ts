@@ -28,7 +28,8 @@ it("prerenders guide articles with takeaways, tables, FAQ questions and only res
     for (const a of guides) {
       const html = readFileSync(join(fixture, "dist/articles", a.slug, "index.html"), "utf8");
       const body = html.split('<div class="prerendered-content">')[1] ?? "";
-      const text = body.replace(/<[^>]+>/g, " ");
+      // Code blocks are verbatim (a SKILL.md template may contain backticks); check everything else.
+      const text = body.replace(/<pre[\s\S]*?<\/pre>/g, " ").replace(/<[^>]+>/g, " ");
       if (a.guide?.keyTakeaways) expect(body, `${a.slug}: takeaways`).toContain('<ul class="tl-dr">');
       expect((body.match(/<table>/g) ?? []).length, `${a.slug}: tables`).toBe(a.sections.filter(s => s.table).length);
       expect(html, `${a.slug}: FAQPage schema`).toContain('"@type":"FAQPage"');

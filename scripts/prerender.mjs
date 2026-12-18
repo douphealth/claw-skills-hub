@@ -132,9 +132,9 @@ function registrySkillPage(skill, category) {
 
 // Google shows ~60 characters of a title. Add the brand only when it still fits,
 // so the words people search for are never cut off. Keep in step with SEOHead.tsx.
-const BRAND_SUFFIX = ' | ClawSkills';
+const BRAND_SUFFIX = ' | OpenClaw Skills Hub';
 function brandTitle(title) {
-  const base = title.replace(/\s*\|\s*ClawSkills\s*$/, '').trim();
+  const base = title.replace(/\s*\|\s*(?:ClawSkills|OpenClaw Skills Hub)\s*$/, '').trim();
   return (base + BRAND_SUFFIX).length <= 60 ? base + BRAND_SUFFIX : base;
 }
 
@@ -293,8 +293,8 @@ async function main() {
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "ClawSkills",
-        alternateName: ["OpenClaw Skills Hub", "ClawSkills Directory"],
+        name: "OpenClaw Skills Hub",
+        alternateName: ["ClawSkills", "ClawSkills Directory"],
         url: BASE_URL,
         description: SITE_DESC,
         inLanguage: "en-US",
@@ -307,7 +307,7 @@ async function main() {
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        name: "ClawSkills",
+        name: "OpenClaw Skills Hub",
         url: BASE_URL,
         logo: `${BASE_URL}/og-image.png`,
         description: SITE_DESC,
@@ -320,7 +320,7 @@ async function main() {
         description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub.",
         url: `${BASE_URL}/`,
         inLanguage: "en-US",
-        isPartOf: { "@type": "WebSite", name: "ClawSkills", url: BASE_URL }
+        isPartOf: { "@type": "WebSite", name: "OpenClaw Skills Hub", url: BASE_URL }
       },
       {
         "@context": "https://schema.org",
@@ -491,8 +491,8 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
         description: article.metaDescription,
         datePublished: article.publishedDate,
         dateModified: article.updatedDate,
-        author: { "@type": "Organization", name: "ClawSkills" },
-        publisher: { "@type": "Organization", name: "ClawSkills", url: BASE_URL },
+        author: { "@type": "Organization", name: "OpenClaw Skills Hub" },
+        publisher: { "@type": "Organization", name: "OpenClaw Skills Hub", url: BASE_URL },
         mainEntityOfPage: { "@type": "WebPage", "@id": `${BASE_URL}/articles/${article.slug}/` }
       },
       {
@@ -526,7 +526,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       }).join('');
       return `<h2 id="section-${i}">${esc(s.heading)}</h2>${paras}${tableHtml(s.table)}${s.code ? `<pre><code>${esc(s.code)}</code></pre>` : ''}`;
     }).join('');
-    const guideContent = article.guide ? `<section aria-label="Interactive workflow guide"><h2>${esc(article.guide.decisionTitle)}</h2>${article.guide.decisions.map((d,i)=>`<details${i===0?' open':''}><summary>${esc(d.label)}</summary><p>${esc(d.action)}</p></details>`).join('')}<h3>Readiness checklist</h3><ul>${article.guide.checklist.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></section><nav aria-label="On this page"><h2>On this page</h2><ol>${article.sections.map((s,i)=>`<li><a href="#section-${i}">${esc(s.heading)}</a></li>`).join('')}</ol></nav>` : '';
+    const guideContent = article.guide ? `<section aria-label="Interactive workflow guide"><h2>${esc(article.guide.decisionTitle)}</h2>${article.guide.decisions.map((d,i)=>`<details${i===0?' open':''}><summary>${esc(d.label)}</summary><p>${inline(d.action)}</p></details>`).join('')}<h3>Readiness checklist</h3><ul>${article.guide.checklist.map(item=>`<li>${inline(item)}</li>`).join('')}</ul></section><nav aria-label="On this page"><h2>On this page</h2><ol>${article.sections.map((s,i)=>`<li><a href="#section-${i}">${esc(s.heading)}</a></li>`).join('')}</ol></nav>` : '';
     const guideSources = article.guide ? `<section><h2>Primary sources &amp; editorial scope</h2><p>Written from documented capabilities and dated registry evidence. Examples are illustrative; we do not claim independent execution tests or safety certification.</p><ul>${article.guide.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join('')}</ul></section>` : '';
 
     // Mirror ArticlePage.tsx: the "TL;DR" line, the video titles and the skill picks. The picks are the body of a
@@ -760,8 +760,8 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
         "@type": "Product",
         name: pbName,
         description: `Downloadable kit for checking OpenClaw skills before installing them: the clawkit command-line checker, a catalogue of the ${pb.skills} most-downloaded ClawHub skills with scan results, three playbooks and three SKILL.md templates.`,
-        brand: { "@type": "Brand", name: "ClawSkills" },
-        offers: { "@type": "Offer", url: `${BASE_URL}/pro-bundle/`, priceCurrency: "USD", price: "7.99", availability: pbLive ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", seller: { "@type": "Organization", name: "ClawSkills" } }
+        brand: { "@type": "Brand", name: "OpenClaw Skills Hub" },
+        offers: { "@type": "Offer", url: `${BASE_URL}/pro-bundle/`, priceCurrency: "USD", price: "7.99", availability: pbLive ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", seller: { "@type": "Organization", name: "OpenClaw Skills Hub" } }
       },
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: pbFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }
     ],
