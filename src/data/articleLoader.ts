@@ -31,3 +31,13 @@ export function readArticle(slug: string): Article | undefined {
   }
   throw p;
 }
+
+/** Starts loading an entry so a later readArticle() returns it without suspending. Never rejects. */
+export function preloadArticle(slug: string): Promise<void> {
+  try {
+    readArticle(slug);
+    return Promise.resolve();
+  } catch (thrown) {
+    return thrown instanceof Promise ? thrown.then(() => undefined) : Promise.resolve();
+  }
+}

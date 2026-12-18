@@ -28,3 +28,13 @@ export function readGlossaryEntry(slug: string): GlossaryEntry | undefined {
   }
   throw p;
 }
+
+/** Starts loading an entry so a later readGlossaryEntry() returns it without suspending. Never rejects. */
+export function preloadGlossaryEntry(slug: string): Promise<void> {
+  try {
+    readGlossaryEntry(slug);
+    return Promise.resolve();
+  } catch (thrown) {
+    return thrown instanceof Promise ? thrown.then(() => undefined) : Promise.resolve();
+  }
+}

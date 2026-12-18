@@ -1,8 +1,13 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { LazyMotion } from "framer-motion";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
+import {
+  Index, NotFound, SkillsDirectory, CategoryLanding, SkillDetail, SkillCompare, ArticlesIndex, ArticlePage,
+  TutorialsIndex, TutorialPage, GlossaryIndex, GlossaryPage, Privacy, Terms, InstallCenter, Versions,
+  IntentHubPage, Methodology, ProBundle, ProBundleAccess, prefetchOnIntent,
+} from "@/routes";
 
 
 // Lazy load all other routes for code splitting
@@ -12,27 +17,7 @@ const ChatWidget = lazy(() => import("@/components/ChatWidget"));
 const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
 // Animation features load after first paint; content renders without waiting for them.
 const loadMotionFeatures = () => import("@/lib/motionFeatures").then((m) => m.default);
-// Every route is its own chunk; the prerendered HTML preloads the chunk its page needs.
-const Index = lazy(() => import("./pages/Index"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const SkillsDirectory = lazy(() => import("./pages/SkillsDirectory"));
-const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
-const SkillDetail = lazy(() => import("./pages/SkillDetail"));
-const SkillCompare = lazy(() => import("./pages/SkillCompare"));
-const ArticlesIndex = lazy(() => import("./pages/ArticlesIndex"));
-const ArticlePage = lazy(() => import("./pages/ArticlePage"));
-const TutorialsIndex = lazy(() => import("./pages/TutorialsIndex"));
-const TutorialPage = lazy(() => import("./pages/TutorialPage"));
-const GlossaryIndex = lazy(() => import("./pages/GlossaryIndex"));
-const GlossaryPage = lazy(() => import("./pages/GlossaryPage"));
-const Privacy = lazy(() => import("./pages/Privacy"));
-const Terms = lazy(() => import("./pages/Terms"));
-const InstallCenter = lazy(() => import("./pages/InstallCenter"));
-const Versions = lazy(() => import("./pages/Versions"));
-const IntentHubPage = lazy(() => import("./pages/IntentHubPage"));
-const Methodology = lazy(() => import("./pages/Methodology"));
-const ProBundle = lazy(() => import("./pages/ProBundle"));
-const ProBundleAccess = lazy(() => import("./pages/ProBundleAccess"));
+
 
 // The crawler-ready HTML the server sent for this URL (captured in main.tsx before React mounts).
 // While the first route chunk loads, keep showing it instead of a blank spinner.
@@ -47,6 +32,7 @@ const PageLoader = () =>
   );
 
 const App = () => {
+  useEffect(prefetchOnIntent, []);
   return (
     // `m` components + async domAnimation instead of `motion`: same animations, less JS up front.
     <LazyMotion features={loadMotionFeatures}>
