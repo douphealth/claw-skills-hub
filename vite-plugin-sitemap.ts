@@ -3,7 +3,7 @@ import { skills, categories } from "./src/data/skills";
 import { articles } from "./src/data/articles";
 import { tutorials } from "./src/data/tutorials";
 import { glossaryEntries } from "./src/data/glossary";
-import { intentHubs } from "./src/data/intentHubs";
+import { liveIntentHubs as intentHubs } from "./src/data/intentHubs";
 
 const BASE_URL = "https://openclaw-skillshub.com";
 

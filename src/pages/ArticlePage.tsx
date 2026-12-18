@@ -19,6 +19,7 @@ import RelatedContent from "@/components/RelatedContent";
 import ArticleInfographic from "@/components/ArticleInfographic";
 import ArticleDecisionGuide from "@/components/ArticleDecisionGuide";
 import { skillPath } from "@/lib/routeUrls";
+import { semanticRelated } from "@/components/SemanticRelated";
 
 // Internal links must point at the canonical trailing-slash URL; slashless paths are served as duplicates.
 const withTrailingSlash = (path: string): string => {
@@ -33,7 +34,12 @@ const escapeHtml = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 const formatInline = (t: string, escape: boolean) => (escape ? escapeHtml(t) : t)
   .replace(/`([^`]+)`/g, '<code class="rounded bg-muted px-1.5 py-0.5 text-[0.85em] text-foreground">$1</code>')
   .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
-  .replace(/\[\[(.*?)\|(.*?)\]\]/g, (_, text, path) => `<a href="${withTrailingSlash(path)}" data-internal="true" class="text-primary hover:underline font-medium transition-colors">${text}</a>`);
+  .replace(/\[\[(.*?)\|(.*?)\]\]/g, (_, text, path) => {
+    // Only skills checked against ClawHub have an indexable page; links to the invented (noindex) ones become text.
+    const skill = path.match(/^\/skills\/[^/]+\/([^/]+)\/?$/);
+    if (skill && !getSkillBySlug(skill[1])?.registry) return text;
+    return `<a href="${withTrailingSlash(path)}" data-internal="true" class="text-primary hover:underline font-medium transition-colors">${text}</a>`;
+  });
 
 /** Extract Q&A pairs from FAQ sections using the **Question?**\nAnswer format */
 function extractFaqsFromArticle(sections: { heading: string; content: string }[]) {
@@ -98,7 +104,7 @@ const ArticlePage = () => {
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
     { name: "Articles", url: "/articles/" },
-    { name: article.title, url: `/articles/${article.slug}` },
+    { name: article.title, url: `/articles/${article.slug}/` },
   ]);
 
   // Extract FAQs from FAQ-headed sections for rich results
@@ -293,10 +299,10 @@ const ArticlePage = () => {
 
                 <div className="mt-3 sm:mt-4 flex justify-end">
                   {(() => {
+                    // Only skills checked against ClawHub have an indexable review page; the rest are noindex.
                     const fullSkill = getSkillBySlug(skill.slug);
-                    const href = fullSkill
-                      ? skillPath(fullSkill.categorySlug, fullSkill.slug)
-                      : `/skills/`;
+                    if (!fullSkill?.registry) return null;
+                    const href = skillPath(fullSkill.categorySlug, fullSkill.slug);
                     return (
                       <Link to={href} className="text-xs sm:text-sm text-primary hover:underline flex items-center gap-1">
                         Full skill review <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
@@ -310,10 +316,12 @@ const ArticlePage = () => {
 
           {/* Related Content internal links */}
           <RelatedContent
-            title="Continue Reading"
+            title="Related reading"
             links={[
               { title: "Installation Command Center", url: "/install/", description: "Get copy-paste install commands for every skill on macOS, Linux, and Windows" },
-              ...otherArticles.slice(0, 3).map(a => ({ title: a.title, url: `/articles/${a.slug}`, description: a.heroDescription })),
+              ...(semanticRelated(`/articles/${article.slug}/`).length
+                ? semanticRelated(`/articles/${article.slug}/`).map(r => ({ title: r.title, url: r.path }))
+                : otherArticles.slice(0, 3).map(a => ({ title: a.title, url: `/articles/${a.slug}/`, description: a.heroDescription }))),
               { title: "Browse All Skills", url: "/skills/", description: "Documented skill pages with owner-specific install commands" },
             ]}
           />

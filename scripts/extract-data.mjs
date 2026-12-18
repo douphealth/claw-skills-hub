@@ -64,7 +64,8 @@ async function extract() {
       result.glossaryEntries = mod.glossaryEntries;
     } else if (key === 'intentHubs') {
       // Resolve each hub's skills here so prerender mirrors getHubSkills() in IntentHubPage.tsx.
-      result.intentHubs = mod.intentHubs.map((hub) => ({
+      result.homeHubCards = mod.intentHubs.map((h) => ({ title: h.title, path: mod.hubPath(h) }));
+      result.intentHubs = mod.liveIntentHubs.map((hub) => ({
         ...hub,
         hubSkills: mod.getHubSkills(hub).map((s) => ({ name: s.name, slug: s.slug, categorySlug: s.categorySlug, description: s.description })),
       }));

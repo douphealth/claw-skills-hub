@@ -16,6 +16,7 @@ import guide from "@/data/installGuide.json";
 import { breadcrumbJsonLd, webPageJsonLd, faqJsonLd } from "@/utils/jsonLd";
 import installHero from "@/assets/install-center-hero.webp";
 import { skillPath } from "@/lib/routeUrls";
+import SemanticRelated from "@/components/SemanticRelated";
 
 /** Renders `code` and **bold** inside guide text. */
 const Rich = ({ text }: { text: string }) => (
@@ -329,6 +330,7 @@ const InstallCenter = () => {
         </div>
       </section>
 
+      <SemanticRelated />
       <Footer />
     </div>
   );

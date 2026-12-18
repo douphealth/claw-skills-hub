@@ -12,6 +12,7 @@ import NewsletterSection from "@/components/NewsletterSection";
 import SEOHead from "@/components/SEOHead";
 import { getTutorialBySlug, tutorials } from "@/data/tutorials";
 import { howToJsonLd, breadcrumbJsonLd } from "@/utils/jsonLd";
+import SemanticRelated from "@/components/SemanticRelated";
 
 const difficultyColor: Record<string, string> = {
   Beginner: "bg-green-400/10 text-green-400 border-green-400/20",
@@ -193,6 +194,7 @@ const TutorialPage = () => {
         </div>
       </section>
 
+      <SemanticRelated />
       <NewsletterSection />
       <Footer />
     </div>

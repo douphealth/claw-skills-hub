@@ -12,6 +12,7 @@ import type { Category, Skill } from "@/data/skills";
 import { clawhubUrl, installCommand, type RegistryListing, type RegistryProfile } from "@/data/skillRegistry";
 import { faqJsonLd, breadcrumbJsonLd } from "@/utils/jsonLd";
 import { categoryPath, skillPath, skillUrl } from "@/lib/routeUrls";
+import SemanticRelated from "@/components/SemanticRelated";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 const fmtDate = (iso: string) =>
@@ -239,6 +240,7 @@ const RegistrySkillProfile = ({ skill, profile, category, related }: Props) => {
         </div>
       </main>
 
+      <SemanticRelated />
       <Footer />
     </div>
   );

@@ -1,4 +1,5 @@
 import { skills, type Skill } from "./skills";
+import mergedPages from "./mergedPages.json";
 
 export interface IntentHub {
   slug: string;
@@ -155,6 +156,12 @@ export const intentHubs: IntentHub[] = [
     ],
   },
 ];
+
+/** Hubs still served as pages. All six were merged into their articles (thin duplicates, see mergedPages.json). */
+export const liveIntentHubs = intentHubs.filter((h) => !(`/use-cases/${h.slug}/` in mergedPages));
+
+/** Where a hub's URL now lives: its own page, or the article it was merged into. */
+export const hubPath = (h: IntentHub): string => (mergedPages as Record<string, string>)[`/use-cases/${h.slug}/`] ?? `/use-cases/${h.slug}/`;
 
 export function getHubBySlug(slug: string): IntentHub | undefined {
   return intentHubs.find((h) => h.slug === slug);

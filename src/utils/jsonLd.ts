@@ -4,6 +4,8 @@ import type { Tutorial } from "@/data/tutorials";
 import { skillUrl } from "@/lib/routeUrls";
 
 const SITE_URL = "https://openclaw-skillshub.com";
+/** Absolute canonical URL for a site path: page URLs end in "/" (the no-slash form 301s). */
+const abs = (p: string) => `${SITE_URL}${/[.?#]/.test(p) || p.endsWith("/") ? p : `${p}/`}`;
 
 export function organizationJsonLd() {
   return {
@@ -63,7 +65,7 @@ export function collectionPageJsonLd(
     "@type": "CollectionPage",
     name,
     description,
-    url: `${SITE_URL}${url}`,
+    url: abs(url),
     numberOfItems,
     inLanguage: "en-US",
     isPartOf: {
@@ -85,7 +87,7 @@ export function webPageJsonLd(
     "@type": "WebPage",
     name,
     description,
-    url: `${SITE_URL}${url}`,
+    url: abs(url),
     inLanguage: "en-US",
     isPartOf: {
       "@type": "WebSite",
@@ -148,7 +150,7 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${SITE_URL}${item.url}`,
+      item: abs(item.url),
     })),
   };
 }
@@ -175,7 +177,7 @@ export function articleJsonLd(article: Article) {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/articles/${article.slug}`,
+      "@id": abs(`/articles/${article.slug}`),
     },
     speakable: {
       "@type": "SpeakableSpecification",
@@ -214,7 +216,7 @@ export function itemListJsonLd(items: { name: string; url: string; position: num
       "@type": "ListItem",
       position: item.position,
       name: item.name,
-      url: `${SITE_URL}${item.url}`,
+      url: abs(item.url),
     })),
   };
 }
@@ -225,11 +227,11 @@ export function definedTermJsonLd(term: string, definition: string, url: string)
     "@type": "DefinedTerm",
     name: term,
     description: definition,
-    url: `${SITE_URL}${url}`,
+    url: abs(url),
     inDefinedTermSet: {
       "@type": "DefinedTermSet",
       name: "OpenClaw Glossary",
-      url: `${SITE_URL}/glossary`,
+      url: `${SITE_URL}/glossary/`,
     },
   };
 }

@@ -1,6 +1,8 @@
 import { decemberArticleRewritesPart1, type ArticleGuide, type ArticleTable } from "./decemberArticleRewritesPart1";
 import { decemberArticleRewritesPart2 } from "./decemberArticleRewritesPart2";
 import { decemberArticleRewritesPart3 } from "./decemberArticleRewritesPart3";
+import { decemberArticleRewritesPart4 } from "./decemberArticleRewritesPart4";
+import mergedPages from "./mergedPages.json";
 export interface ArticleVideo {
   id: string;           // YouTube video ID
   title: string;        // accessible title
@@ -1447,7 +1449,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Where Skills Live: ClawHub and the Registry",
-        content: "**ClawHub** is the official OpenClaw skills registry — think of it as npm for AI agent skills. When you run `npx clawhub@latest install deep-research`, the CLI fetches the SKILL.md from the ClawHub registry and saves it to your local skills directory.\n\nClawHub indexes **5,700+ skills** across [[10 categories|/skills]]. Each listing includes:\n- The full SKILL.md source (inspectable before install)\n- Version history and changelog\n- Community ratings and reviews\n- Download count and maintenance status\n- Security scan results (automated static analysis)\n\n**Important distinction:** ClawHub is the *registry* (where skills are stored). ClawSkills (this site) is an independent guide on top — it adds install guides, editorial analysis and comparisons, and rebuilds a small set of skill pages from ClawHub's own registry data.\n\nFor details on how ClawHub works internally, see our [[What Is ClawHub? guide|/articles/what-is-clawhub]]."
+        content: "**ClawHub** is the official OpenClaw skills registry — think of it as npm for AI agent skills. When you run `npx clawhub@latest install deep-research`, the CLI fetches the SKILL.md from the ClawHub registry and saves it to your local skills directory.\n\nClawHub indexes **5,700+ skills** across [[10 categories|/skills]]. Each listing includes:\n- The full SKILL.md source (inspectable before install)\n- Version history and changelog\n- Community ratings and reviews\n- Download count and maintenance status\n- Security scan results (automated static analysis)\n\n**Important distinction:** ClawHub is the *registry* (where skills are stored). ClawSkills (this site) is an independent guide on top — it adds install guides, editorial analysis and comparisons, and rebuilds a small set of skill pages from ClawHub's own registry data.\n\nFor details on how ClawHub works internally, see our [[What Is ClawHub? guide|/glossary/what-is-clawhub/]]."
       },
       {
         heading: "How Skills Execute: The Runtime Model",
@@ -1604,7 +1606,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Skills: Configuration-Based Extension (SKILL.md)",
-        content: "**What they are:** Plain-text SKILL.md files containing system prompts, tool declarations, permissions, and configuration.\n\n**How they work:** Skills tell the agent *what to do* and *what tools to use*. They don't execute code themselves — they configure the agent's behavior. See [[What Are OpenClaw Skills?|/articles/what-are-openclaw-skills]] for the full deep-dive.\n\n**Best for:**\n- Adding domain expertise (code review, research, writing)\n- Orchestrating multi-step workflows\n- Sharing reusable agent configurations\n- Beginners and non-developers\n\n**Risks:** Skills inject system prompts into the model's context. A malicious skill can manipulate the agent's behavior by overriding instructions. Permissions are advisory, not enforced.\n\n**Ecosystem size:** 5,700+ on [[ClawHub|/articles/what-is-clawhub]]\n\n**Example:** The [[RAG Pipeline skill|/skills/ai-llms/rag-pipeline]] defines a complete document Q&A workflow — document ingestion, embedding, search, and response generation — all in a single SKILL.md."
+        content: "**What they are:** Plain-text SKILL.md files containing system prompts, tool declarations, permissions, and configuration.\n\n**How they work:** Skills tell the agent *what to do* and *what tools to use*. They don't execute code themselves — they configure the agent's behavior. See [[What Are OpenClaw Skills?|/articles/what-are-openclaw-skills]] for the full deep-dive.\n\n**Best for:**\n- Adding domain expertise (code review, research, writing)\n- Orchestrating multi-step workflows\n- Sharing reusable agent configurations\n- Beginners and non-developers\n\n**Risks:** Skills inject system prompts into the model's context. A malicious skill can manipulate the agent's behavior by overriding instructions. Permissions are advisory, not enforced.\n\n**Ecosystem size:** 5,700+ on [[ClawHub|/glossary/what-is-clawhub/]]\n\n**Example:** The [[RAG Pipeline skill|/skills/ai-llms/rag-pipeline]] defines a complete document Q&A workflow — document ingestion, embedding, search, and response generation — all in a single SKILL.md."
       },
       {
         heading: "MCP Servers: Universal Tool Protocol",
@@ -1758,7 +1760,7 @@ export const articles: Article[] = [
     sections: [
       {
         heading: "The Minimum Valid SKILL.md",
-        content: "Every SKILL.md needs three things to be installable: a name, a description, and instructions. Here's the smallest valid skill:\n\n```\n---\nname: hello-world\ndescription: A simple greeting skill\nversion: 1.0.0\nauthor: your-name\n---\n\n# Hello World\n\nYou are a friendly assistant. When the user says hello, respond with a warm, personalized greeting.\n```\n\nThat's it. This skill loads, runs, and can be published to [[ClawHub|/articles/what-is-clawhub]]. Of course, production skills need much more — tools, permissions, configuration, and thorough testing. But understanding the minimum helps you see the structure clearly."
+        content: "Every SKILL.md needs three things to be installable: a name, a description, and instructions. Here's the smallest valid skill:\n\n```\n---\nname: hello-world\ndescription: A simple greeting skill\nversion: 1.0.0\nauthor: your-name\n---\n\n# Hello World\n\nYou are a friendly assistant. When the user says hello, respond with a warm, personalized greeting.\n```\n\nThat's it. This skill loads, runs, and can be published to [[ClawHub|/glossary/what-is-clawhub/]]. Of course, production skills need much more — tools, permissions, configuration, and thorough testing. But understanding the minimum helps you see the structure clearly."
       },
       {
         heading: "The Full SKILL.md Template",
@@ -1766,7 +1768,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Bad vs Better: Real Examples",
-        content: "**Bad description:** 'A skill for doing code stuff'\n**Better:** 'Reviews pull requests for bugs, security issues, and style violations with line-level comments'\n\nWhy: Descriptions are the first thing users and [[ClawHub search|/articles/what-is-clawhub]] see. Vague descriptions get skipped. Specific descriptions get installs.\n\n**Bad permissions:** `fileAccess: write` (all paths)\n**Better:** `fileAccess: { write: [\"./output\", \"./reports\"] }`\n\nWhy: Overly broad permissions trigger security warnings and fail [[our audit checklist|/articles/how-to-audit-skill-md]]. Scoped permissions build trust.\n\n**Bad system prompt:** 'You are a helpful assistant that can do many things.'\n**Better:** 'You are a code review expert specializing in TypeScript and Python. When reviewing code: 1) Check for bugs and logic errors first, 2) Flag security vulnerabilities with severity levels, 3) Suggest specific fixes with code examples, 4) Note style issues last. Never approve code with critical security issues.'\n\nWhy: Generic prompts produce generic output. Specific, structured prompts produce consistent, high-quality results. See our [[complete skill architecture guide|/articles/openclaw-tools-vs-skills]] for deeper patterns."
+        content: "**Bad description:** 'A skill for doing code stuff'\n**Better:** 'Reviews pull requests for bugs, security issues, and style violations with line-level comments'\n\nWhy: Descriptions are the first thing users and [[ClawHub search|/glossary/what-is-clawhub/]] see. Vague descriptions get skipped. Specific descriptions get installs.\n\n**Bad permissions:** `fileAccess: write` (all paths)\n**Better:** `fileAccess: { write: [\"./output\", \"./reports\"] }`\n\nWhy: Overly broad permissions trigger security warnings and fail [[our audit checklist|/articles/how-to-audit-skill-md]]. Scoped permissions build trust.\n\n**Bad system prompt:** 'You are a helpful assistant that can do many things.'\n**Better:** 'You are a code review expert specializing in TypeScript and Python. When reviewing code: 1) Check for bugs and logic errors first, 2) Flag security vulnerabilities with severity levels, 3) Suggest specific fixes with code examples, 4) Note style issues last. Never approve code with critical security issues.'\n\nWhy: Generic prompts produce generic output. Specific, structured prompts produce consistent, high-quality results. See our [[complete skill architecture guide|/articles/openclaw-tools-vs-skills]] for deeper patterns."
       },
       {
         heading: "12 Mistakes That Sink Skills",
@@ -1774,7 +1776,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Publishing to ClawHub",
-        content: "Once your SKILL.md is ready:\n\n**1. Validate:** `npx clawhub@latest validate ./SKILL.md`\nFixes formatting issues and checks required fields.\n\n**2. Test locally:** `npx clawhub@latest install ./SKILL.md`\nInstall from the local file and run several test prompts.\n\n**3. Publish:** `npx clawhub@latest publish ./SKILL.md`\nUploads to [[ClawHub|/articles/what-is-clawhub]]. Your skill is immediately available but marked 'unreviewed.'\n\n**4. Request review:** After publishing, request community review on the ClawHub listing page. Skills with 5+ positive reviews earn 'Community Verified' status.\n\n**5. Submit for ClawSkills review:** If you want your skill featured in our [[directory|/skills]], submit it via our contact form. We'll run our [[independent security audit|/articles/how-to-audit-skill-md]] and editorial review."
+        content: "Once your SKILL.md is ready:\n\n**1. Validate:** `npx clawhub@latest validate ./SKILL.md`\nFixes formatting issues and checks required fields.\n\n**2. Test locally:** `npx clawhub@latest install ./SKILL.md`\nInstall from the local file and run several test prompts.\n\n**3. Publish:** `npx clawhub@latest publish ./SKILL.md`\nUploads to [[ClawHub|/glossary/what-is-clawhub/]]. Your skill is immediately available but marked 'unreviewed.'\n\n**4. Request review:** After publishing, request community review on the ClawHub listing page. Skills with 5+ positive reviews earn 'Community Verified' status.\n\n**5. Submit for ClawSkills review:** If you want your skill featured in our [[directory|/skills]], submit it via our contact form. We'll run our [[independent security audit|/articles/how-to-audit-skill-md]] and editorial review."
       },
       {
         heading: "FAQ: Writing SKILL.md Files",
@@ -2025,7 +2027,7 @@ articles.push({
     },
     {
       heading: "What Is OpenClaw? A Quick Recap",
-      content: "OpenClaw launched **January 25, 2026**, built by Peter Steinberger. It became one of the fastest-growing open-source projects in GitHub history, and had about **395,000 GitHub stars** on 25 November 2026. It is developed by the independent OpenClaw Foundation.\n\nOpenClaw is a **TypeScript/Node.js AI agent framework** that runs locally and operates as a multi-channel gateway. Its defining feature is the **[[skills ecosystem|/skills]]** — over 5,700 community-built capabilities covering [[AI & LLMs|/skills/ai-llms]], [[DevOps|/skills/devops-cloud]], [[browser automation|/skills/browser-automation]], [[productivity|/skills/productivity]], and more.\n\nKey capabilities include:\n• **5,700+ skills** on [[ClawHub|/articles/what-is-clawhub]] marketplace\n• **Multi-channel**: Slack, Discord, Teams, CLI, web UI\n• **Plugin sandbox**: Isolated execution for third-party code\n• **OpenAI-compatible gateway**: `/v1/models`, `/v1/embeddings` endpoints\n• **NemoClaw integration**: Enterprise security layer by NVIDIA\n• **Container CLI**: Docker-based deployment with `--container` flag\n\nFor the full version history, see our [[OpenClaw versions page|/versions]]."
+      content: "OpenClaw launched **January 25, 2026**, built by Peter Steinberger. It became one of the fastest-growing open-source projects in GitHub history, and had about **395,000 GitHub stars** on 25 November 2026. It is developed by the independent OpenClaw Foundation.\n\nOpenClaw is a **TypeScript/Node.js AI agent framework** that runs locally and operates as a multi-channel gateway. Its defining feature is the **[[skills ecosystem|/skills]]** — over 5,700 community-built capabilities covering [[AI & LLMs|/skills/ai-llms]], [[DevOps|/skills/devops-cloud]], [[browser automation|/skills/browser-automation]], [[productivity|/skills/productivity]], and more.\n\nKey capabilities include:\n• **5,700+ skills** on [[ClawHub|/glossary/what-is-clawhub/]] marketplace\n• **Multi-channel**: Slack, Discord, Teams, CLI, web UI\n• **Plugin sandbox**: Isolated execution for third-party code\n• **OpenAI-compatible gateway**: `/v1/models`, `/v1/embeddings` endpoints\n• **NemoClaw integration**: Enterprise security layer by NVIDIA\n• **Container CLI**: Docker-based deployment with `--container` flag\n\nFor the full version history, see our [[OpenClaw versions page|/versions]]."
     },
     {
       heading: "Head-to-Head Feature Comparison Table",
@@ -2037,7 +2039,7 @@ articles.push({
     },
     {
       heading: "Ecosystem and Community: OpenClaw's Unfair Advantage",
-      content: "OpenClaw's ecosystem is 100x larger than Hermes's. With **5,700+ skills** covering every category from [[AI & LLMs|/skills/ai-llms]] to [[health & fitness|/skills/health-fitness]], OpenClaw has a pre-built solution for almost any workflow.\n\nThe [[ClawHub marketplace|/articles/what-is-clawhub]] provides one-click installation, version management, and community ratings. Skills are categorized, searchable, and many are security-audited.\n\nHermes's tool ecosystem is smaller but more self-contained. With 40+ built-in tools and the ability to generate new ones, Hermes is designed for users who want to build rather than browse.\n\n**The practical difference**: An OpenClaw user wanting email automation installs the [[Gmail skill|/articles/openclaw-gmail-skill]] in 30 seconds. A Hermes user would need to build that integration from scratch (though Hermes might learn to do it better over time).\n\nFor teams and enterprise deployments, OpenClaw's ecosystem maturity is a decisive advantage. For solo developers who enjoy building tools, Hermes offers more creative freedom."
+      content: "OpenClaw's ecosystem is 100x larger than Hermes's. With **5,700+ skills** covering every category from [[AI & LLMs|/skills/ai-llms]] to [[health & fitness|/skills/health-fitness]], OpenClaw has a pre-built solution for almost any workflow.\n\nThe [[ClawHub marketplace|/glossary/what-is-clawhub/]] provides one-click installation, version management, and community ratings. Skills are categorized, searchable, and many are security-audited.\n\nHermes's tool ecosystem is smaller but more self-contained. With 40+ built-in tools and the ability to generate new ones, Hermes is designed for users who want to build rather than browse.\n\n**The practical difference**: An OpenClaw user wanting email automation installs the [[Gmail skill|/articles/openclaw-gmail-skill]] in 30 seconds. A Hermes user would need to build that integration from scratch (though Hermes might learn to do it better over time).\n\nFor teams and enterprise deployments, OpenClaw's ecosystem maturity is a decisive advantage. For solo developers who enjoy building tools, Hermes offers more creative freedom."
     },
     {
       heading: "Security Comparison: Which Agent Is Safer?",
@@ -2100,7 +2102,7 @@ articles.push({
     },
     {
       heading: "What Is OpenClaw? A Quick Recap",
-      content: "OpenClaw is the world's most popular open-source AI assistant framework with about **395,000 GitHub stars** (25 Nov 2026) and **5,700+ community-built skills**. Developed by the independent OpenClaw Foundation, it runs locally and operates as a multi-channel gateway.\n\nOpenClaw focuses on making a **single agent extremely capable** through:\n\n• **[[Skills ecosystem|/skills]]**: 5,700+ installable capabilities from [[ClawHub|/articles/what-is-clawhub]]\n• **Multi-channel support**: Slack, Discord, Teams, CLI, web UI\n• **Local-first execution**: All processing happens on your machine\n• **Plugin sandbox**: Isolated environments for third-party code\n• **OpenAI-compatible gateway**: Standard API endpoints for integrations\n• **[[NemoClaw|/articles/does-nemoclaw-replace-openclaw]]**: Enterprise security layer by NVIDIA\n\nOpenClaw is an **execution layer** — the individual agent that performs tasks. Paperclip is the **management layer** that coordinates multiple OpenClaw instances."
+      content: "OpenClaw is the world's most popular open-source AI assistant framework with about **395,000 GitHub stars** (25 Nov 2026) and **5,700+ community-built skills**. Developed by the independent OpenClaw Foundation, it runs locally and operates as a multi-channel gateway.\n\nOpenClaw focuses on making a **single agent extremely capable** through:\n\n• **[[Skills ecosystem|/skills]]**: 5,700+ installable capabilities from [[ClawHub|/glossary/what-is-clawhub/]]\n• **Multi-channel support**: Slack, Discord, Teams, CLI, web UI\n• **Local-first execution**: All processing happens on your machine\n• **Plugin sandbox**: Isolated environments for third-party code\n• **OpenAI-compatible gateway**: Standard API endpoints for integrations\n• **[[NemoClaw|/articles/does-nemoclaw-replace-openclaw]]**: Enterprise security layer by NVIDIA\n\nOpenClaw is an **execution layer** — the individual agent that performs tasks. Paperclip is the **management layer** that coordinates multiple OpenClaw instances."
     },
     {
       heading: "Architecture Comparison: Control Plane vs Execution Plane",
@@ -2198,11 +2200,16 @@ articles.push({
 });
 
 // Apply reviewed content to existing canonical article records, preserving identity and publication dates.
-const decemberRewrites = { ...decemberArticleRewritesPart1, ...decemberArticleRewritesPart2, ...decemberArticleRewritesPart3 };
+const decemberRewrites = { ...decemberArticleRewritesPart1, ...decemberArticleRewritesPart2, ...decemberArticleRewritesPart3, ...decemberArticleRewritesPart4 };
 for (const [slug, rewrite] of Object.entries(decemberRewrites)) {
   const article = articles.find(item => item.slug === slug);
   if (!article) throw new Error("Missing rewrite target: " + slug);
   Object.assign(article, rewrite);
+}
+
+// Articles merged into a stronger page (301 in public/_redirects; chosen by the semantic audit).
+for (let i = articles.length - 1; i >= 0; i--) {
+  if (`/articles/${articles[i].slug}/` in mergedPages) articles.splice(i, 1);
 }
 
 export function getArticleBySlug(slug: string): Article | undefined {

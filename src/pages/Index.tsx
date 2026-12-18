@@ -13,7 +13,7 @@ import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
 import { websiteJsonLd, organizationJsonLd, faqJsonLd, collectionPageJsonLd } from "@/utils/jsonLd";
 import { skills } from "@/data/skills";
-import { intentHubs } from "@/data/intentHubs";
+import { intentHubs, hubPath } from "@/data/intentHubs";
 import { REGISTRY_CHECKED } from "@/data/skillRegistry";
 import { skillPath } from "@/lib/routeUrls";
 import homepage from "@/data/homepage.json";
@@ -40,7 +40,7 @@ const startHere = [
   { to: "/articles/openclaw-skills-vs-plugins-vs-mcp/", icon: Layers, title: "Skills vs plugins vs MCP", text: "Which extension type to use for which job." },
   { to: "/articles/how-to-audit-skill-md/", icon: ShieldCheck, title: "How to audit a SKILL.md", text: "What to read before you let a skill run on your machine." },
   { to: "/tutorials/how-to-install-first-openclaw-skill/", icon: Terminal, title: "Install your first skill", text: "A step-by-step walkthrough from an empty project." },
-  { to: "/tutorials/build-custom-openclaw-skill/", icon: Wrench, title: "Build a custom skill", text: "Write, test and structure your own SKILL.md." },
+  { to: "/articles/how-to-create-openclaw-skills/", icon: Wrench, title: "Build a custom skill", text: "Write, test and structure your own SKILL.md." },
 ];
 
 /** Skill pages rebuilt from public ClawHub registry data, most-downloaded listing first. */
@@ -143,13 +143,13 @@ const Index = () => {
             {intentHubs.map((hub) => {
               const Icon = useCaseIcons[hub.slug] || Zap;
               return (
-                <Link key={hub.slug} to={`/use-cases/${hub.slug}/`} className="group glass rounded-xl p-5 flex items-start gap-4 card-hover block">
+                <Link key={hub.slug} to={hubPath(hub)} className="group glass rounded-xl p-5 flex items-start gap-4 card-hover block">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-primary" />
                   </div>
                   <div className="min-w-0">
                     <p className="font-semibold text-foreground group-hover:text-primary transition-colors text-sm">{hub.title}</p>
-                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{hub.metaDescription.slice(0, 80)}…</p>
+                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{hub.bestFor}</p>
                   </div>
                 </Link>
               );

@@ -1,0 +1,1680 @@
+{
+ "generated": "2026-12-18",
+ "method": "all-MiniLM-L6-v2 + bge-small-en-v1.5 page embeddings; Ward clusters; see semantic-audit/scripts",
+ "pages": {
+  "/install/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/articles/how-to-install-openclaw-skills/",
+     "title": "How to Install OpenClaw Skills on macOS, Windows, and Linux (2026)"
+    },
+    {
+     "path": "/tutorials/how-to-install-first-openclaw-skill/",
+     "title": "How to Install Your First OpenClaw Skill (Step-by-Step)"
+    },
+    {
+     "path": "/glossary/what-are-openclaw-skills/",
+     "title": "OpenClaw Skills"
+    }
+   ]
+  },
+  "/versions/": {
+   "cluster": "C10",
+   "topic": "connect, release, vs openclaw, openclaw openclaw",
+   "pillar": "/articles/paperclip-vs-openclaw/",
+   "related": [
+    {
+     "path": "/articles/paperclip-vs-openclaw/",
+     "title": "Paperclip vs OpenClaw: Differences, When to Use Each, and How to Connect Them"
+    },
+    {
+     "path": "/articles/does-nemoclaw-replace-openclaw/",
+     "title": "Does NemoClaw Replace OpenClaw? What NVIDIA's Stack Actually Is (2026)"
+    },
+    {
+     "path": "/articles/openclaw-provider-apis-guide/",
+     "title": "OpenClaw Provider APIs: How to Choose Ollama Cloud, Anthropic, OpenRouter, and xAI"
+    },
+    {
+     "path": "/articles/openclaw-gmail-skill/",
+     "title": "OpenClaw Gmail Integration: Pub/Sub Setup, a Restricted Reader, and Safe Inbox Triage"
+    }
+   ]
+  },
+  "/skills/ai-llms/llm-router/": {
+   "cluster": "C9",
+   "topic": "llm, prompt chaining, tool, chaining",
+   "pillar": "/glossary/what-is-llm-orchestration/",
+   "related": [
+    {
+     "path": "/glossary/what-is-llm-orchestration/",
+     "title": "LLM Orchestration"
+    },
+    {
+     "path": "/glossary/what-is-llm-routing/",
+     "title": "LLM Routing"
+    },
+    {
+     "path": "/glossary/what-is-tool-calling/",
+     "title": "Tool Calling"
+    },
+    {
+     "path": "/glossary/what-is-prompt-chaining/",
+     "title": "Prompt Chaining"
+    }
+   ]
+  },
+  "/skills/ai-llms/vision-analyzer/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/glossary/what-is-clawhub/",
+     "title": "ClawHub"
+    },
+    {
+     "path": "/skills/search-research/knowledge-graph/",
+     "title": "Knowledge Graph OpenClaw skill"
+    },
+    {
+     "path": "/skills/devops-cloud/data-pipeline/",
+     "title": "Data Pipeline OpenClaw skill"
+    },
+    {
+     "path": "/articles/how-to-write-skill-md/",
+     "title": "How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)"
+    }
+   ]
+  },
+  "/skills/search-research/deep-research/": {
+   "cluster": "C13",
+   "topic": "research, search, search research, research openclaw",
+   "pillar": "/articles/best-search-research-skills-openclaw/",
+   "related": [
+    {
+     "path": "/articles/best-search-research-skills-openclaw/",
+     "title": "7 Best Search & Research Skills for OpenClaw in 2026"
+    }
+   ]
+  },
+  "/skills/search-research/knowledge-graph/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/glossary/what-is-clawhub/",
+     "title": "ClawHub"
+    },
+    {
+     "path": "/articles/how-to-write-skill-md/",
+     "title": "How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)"
+    },
+    {
+     "path": "/glossary/what-is-skill-md/",
+     "title": "SKILL.md"
+    },
+    {
+     "path": "/skills/marketing-sales/social-media-manager/",
+     "title": "Social Media Manager OpenClaw skill"
+    }
+   ]
+  },
+  "/skills/devops-cloud/vercel-deploy/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/glossary/what-is-clawhub/",
+     "title": "ClawHub"
+    },
+    {
+     "path": "/articles/how-to-write-skill-md/",
+     "title": "How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)"
+    },
+    {
+     "path": "/skills/coding-agents/github-manager/",
+     "title": "GitHub Manager OpenClaw skill"
+    },
+    {
+     "path": "/skills/search-research/knowledge-graph/",
+     "title": "Knowledge Graph OpenClaw skill"
+    }
+   ]
+  },
+  "/skills/browser-automation/pdf-generator/": {
+   "cluster": "C8",
+   "topic": "browser automation, frontend, web, dev",
+   "pillar": "/articles/best-browser-automation-skills-openclaw/",
+   "related": [
+    {
+     "path": "/articles/best-browser-automation-skills-openclaw/",
+     "title": "6 Best Browser & Automation Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/articles/best-web-frontend-skills-openclaw/",
+     "title": "6 Best Web & Frontend Dev Skills for OpenClaw in 2026"
+    }
+   ]
+  },
+  "/skills/marketing-sales/social-media-manager/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/glossary/what-is-clawhub/",
+     "title": "ClawHub"
+    },
+    {
+     "path": "/skills/coding-agents/github-manager/",
+     "title": "GitHub Manager OpenClaw skill"
+    },
+    {
+     "path": "/skills/search-research/knowledge-graph/",
+     "title": "Knowledge Graph OpenClaw skill"
+    },
+    {
+     "path": "/articles/how-to-write-skill-md/",
+     "title": "How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)"
+    }
+   ]
+  },
+  "/skills/coding-agents/github-manager/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/glossary/what-is-clawhub/",
+     "title": "ClawHub"
+    },
+    {
+     "path": "/skills/marketing-sales/social-media-manager/",
+     "title": "Social Media Manager OpenClaw skill"
+    },
+    {
+     "path": "/articles/how-to-write-skill-md/",
+     "title": "How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)"
+    },
+    {
+     "path": "/skills/search-research/knowledge-graph/",
+     "title": "Knowledge Graph OpenClaw skill"
+    }
+   ]
+  },
+  "/skills/notes-pkm/logseq-bridge/": {
+   "cluster": "C15",
+   "topic": "notes pkm, pkm, notes, logseq",
+   "pillar": "/skills/notes-pkm/logseq-bridge/",
+   "related": [
+    {
+     "path": "/articles/best-notes-pkm-skills-openclaw/",
+     "title": "5 Best Notes & PKM Skills for OpenClaw in 2026"
+    }
+   ]
+  },
+  "/skills/devops-cloud/data-pipeline/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/glossary/what-is-clawhub/",
+     "title": "ClawHub"
+    },
+    {
+     "path": "/skills/search-research/knowledge-graph/",
+     "title": "Knowledge Graph OpenClaw skill"
+    },
+    {
+     "path": "/skills/ai-llms/vision-analyzer/",
+     "title": "Vision Analyzer OpenClaw skill"
+    },
+    {
+     "path": "/articles/how-to-write-skill-md/",
+     "title": "How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)"
+    }
+   ]
+  },
+  "/articles/best-ai-llm-skills-openclaw/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/glossary/what-is-openclaw/",
+     "title": "OpenClaw"
+    },
+    {
+     "path": "/articles/hermes-agent-vs-openclaw/",
+     "title": "Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?"
+    },
+    {
+     "path": "/glossary/openclaw-vs-other-frameworks/",
+     "title": "OpenClaw vs Other AI Agent Frameworks"
+    }
+   ]
+  },
+  "/articles/best-web-frontend-skills-openclaw/": {
+   "cluster": "C8",
+   "topic": "browser automation, frontend, web, dev",
+   "pillar": "/articles/best-browser-automation-skills-openclaw/",
+   "related": [
+    {
+     "path": "/articles/best-browser-automation-skills-openclaw/",
+     "title": "6 Best Browser & Automation Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/skills/browser-automation/pdf-generator/",
+     "title": "PDF Generator OpenClaw skill"
+    }
+   ]
+  },
+  "/articles/best-devops-cloud-skills-openclaw/": {
+   "cluster": "C6",
+   "topic": "coding, devops, devops cloud, cloud",
+   "pillar": "/articles/best-openclaw-skills-coding-devops/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-coding-devops/",
+     "title": "Best OpenClaw Skills for Coding, DevOps, and Git Workflows (2026)"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-for-developers/",
+     "title": "Best OpenClaw Skills for Developers: 7 Workflows That Actually Ship Code"
+    }
+   ]
+  },
+  "/articles/best-browser-automation-skills-openclaw/": {
+   "cluster": "C8",
+   "topic": "browser automation, frontend, web, dev",
+   "pillar": "/articles/best-browser-automation-skills-openclaw/",
+   "related": [
+    {
+     "path": "/articles/best-web-frontend-skills-openclaw/",
+     "title": "6 Best Web & Frontend Dev Skills for OpenClaw in 2026"
+    }
+   ]
+  },
+  "/articles/best-productivity-skills-openclaw/": {
+   "cluster": "C7",
+   "topic": "productivity, hub, tasks, slack",
+   "pillar": "/articles/openclaw-slack-skill/",
+   "related": [
+    {
+     "path": "/articles/openclaw-slack-skill/",
+     "title": "OpenClaw Slack Skill: AI-Powered Team Communication"
+    },
+    {
+     "path": "/articles/best-health-fitness-skills-openclaw/",
+     "title": "How to Build a Progressive Overload Tracker with OpenClaw"
+    },
+    {
+     "path": "/articles/openclaw-skills-examples/",
+     "title": "OpenClaw Skills Examples: 20+ Real-World Use Cases"
+    }
+   ]
+  },
+  "/articles/best-marketing-sales-skills-openclaw/": {
+   "cluster": "C3",
+   "topic": "sales, marketing, marketing sales, seo",
+   "pillar": "/articles/best-openclaw-skills-by-use-case/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-by-use-case/",
+     "title": "Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops"
+    },
+    {
+     "path": "/articles/best-skills-content-creators/",
+     "title": "Best OpenClaw Skills for Content Creators in 2026"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-for-founders/",
+     "title": "Best OpenClaw Skills for Founders: Automate Sales, Ops & Growth"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-marketing-seo/",
+     "title": "OpenClaw for SEO: The Skills and Agent Workflows That Actually Help (2026)"
+    }
+   ]
+  },
+  "/articles/best-coding-agent-skills-openclaw/": {
+   "cluster": "C6",
+   "topic": "coding, devops, devops cloud, cloud",
+   "pillar": "/articles/best-openclaw-skills-coding-devops/",
+   "related": [
+    {
+     "path": "/articles/best-devops-cloud-skills-openclaw/",
+     "title": "8 Best DevOps & Cloud Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-2026/",
+     "title": "Best OpenClaw Skills in 2026: 10 Picks by Use Case (and How to Vet Any List)"
+    },
+    {
+     "path": "/tutorials/openclaw-multi-agent-shared-skills-setup/",
+     "title": "OpenClaw Multi-Agent Setup: Using Shared vs Per-Agent Skills"
+    },
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    }
+   ]
+  },
+  "/articles/best-health-fitness-skills-openclaw/": {
+   "cluster": "C7",
+   "topic": "productivity, hub, tasks, slack",
+   "pillar": "/articles/openclaw-slack-skill/",
+   "related": [
+    {
+     "path": "/articles/openclaw-slack-skill/",
+     "title": "OpenClaw Slack Skill: AI-Powered Team Communication"
+    },
+    {
+     "path": "/articles/best-productivity-skills-openclaw/",
+     "title": "9 Best Productivity & Task Management Skills for OpenClaw in 2026"
+    }
+   ]
+  },
+  "/articles/multi-agent-orchestration-guide/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/glossary/what-is-multi-agent-system/",
+     "title": "Multi-Agent System"
+    },
+    {
+     "path": "/tutorials/openclaw-multi-agent-shared-skills-setup/",
+     "title": "OpenClaw Multi-Agent Setup: Using Shared vs Per-Agent Skills"
+    },
+    {
+     "path": "/glossary/what-is-ai-agent/",
+     "title": "AI Agent"
+    }
+   ]
+  },
+  "/articles/best-skills-content-creators/": {
+   "cluster": "C3",
+   "topic": "sales, marketing, marketing sales, seo",
+   "pillar": "/articles/best-openclaw-skills-by-use-case/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-by-use-case/",
+     "title": "Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops"
+    },
+    {
+     "path": "/articles/best-marketing-sales-skills-openclaw/",
+     "title": "6 Best Marketing & Sales Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/articles/how-to-choose-openclaw-skills/",
+     "title": "How to Choose the Best OpenClaw Skills for Coding, Research, Email, and Automation"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-marketing-seo/",
+     "title": "OpenClaw for SEO: The Skills and Agent Workflows That Actually Help (2026)"
+    }
+   ]
+  },
+  "/articles/security-audit-checklist-openclaw-skills/": {
+   "cluster": "C5",
+   "topic": "security, permissions, sandboxing, audit",
+   "pillar": "/articles/openclaw-skills-security/",
+   "related": [
+    {
+     "path": "/tutorials/openclaw-skill-security-checklist/",
+     "title": "OpenClaw Skill Security: What to Check Before Installing"
+    },
+    {
+     "path": "/glossary/what-is-openclaw-permissions/",
+     "title": "OpenClaw Permissions"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-for-developers/",
+     "title": "Best OpenClaw Skills for Developers: 7 Workflows That Actually Ship Code"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-2026/",
+     "title": "Best OpenClaw Skills in 2026: 10 Picks by Use Case (and How to Vet Any List)"
+    }
+   ]
+  },
+  "/articles/getting-started-openclaw-skills-beginner/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/articles/how-to-create-openclaw-skills/",
+     "title": "How to Create OpenClaw Skills: Complete Guide with Examples"
+    },
+    {
+     "path": "/glossary/what-are-openclaw-skills/",
+     "title": "OpenClaw Skills"
+    },
+    {
+     "path": "/tutorials/how-to-install-first-openclaw-skill/",
+     "title": "How to Install Your First OpenClaw Skill (Step-by-Step)"
+    }
+   ]
+  },
+  "/articles/openclaw-skills-security/": {
+   "cluster": "C5",
+   "topic": "security, permissions, sandboxing, audit",
+   "pillar": "/articles/openclaw-skills-security/",
+   "related": [
+    {
+     "path": "/articles/how-to-audit-skill-md/",
+     "title": "How to Audit a SKILL.md Before Installing It (and What the OpenClaw test-audit Skill Is)"
+    },
+    {
+     "path": "/articles/security-audit-checklist-openclaw-skills/",
+     "title": "OpenClaw Security Audit Checklist: 8 Production Controls and the Commands to Check Them"
+    },
+    {
+     "path": "/articles/openclaw-security-guide/",
+     "title": "OpenClaw Security Guide: Safe Permissions, Sandboxing, and VPS Best Practices"
+    },
+    {
+     "path": "/glossary/what-is-openclaw-permissions/",
+     "title": "OpenClaw Permissions"
+    },
+    {
+     "path": "/glossary/what-is-agent-sandboxing/",
+     "title": "Agent Sandboxing"
+    }
+   ]
+  },
+  "/articles/how-to-create-openclaw-skills/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/glossary/what-are-openclaw-skills/",
+     "title": "OpenClaw Skills"
+    },
+    {
+     "path": "/articles/getting-started-openclaw-skills-beginner/",
+     "title": "Getting Started with OpenClaw Skills: A Beginner's Guide"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-2026/",
+     "title": "Best OpenClaw Skills in 2026: 10 Picks by Use Case (and How to Vet Any List)"
+    }
+   ]
+  },
+  "/articles/best-openclaw-skills-for-developers/": {
+   "cluster": "C6",
+   "topic": "coding, devops, devops cloud, cloud",
+   "pillar": "/articles/best-openclaw-skills-coding-devops/",
+   "related": [
+    {
+     "path": "/articles/best-devops-cloud-skills-openclaw/",
+     "title": "8 Best DevOps & Cloud Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-2026/",
+     "title": "Best OpenClaw Skills in 2026: 10 Picks by Use Case (and How to Vet Any List)"
+    },
+    {
+     "path": "/articles/security-audit-checklist-openclaw-skills/",
+     "title": "OpenClaw Security Audit Checklist: 8 Production Controls and the Commands to Check Them"
+    },
+    {
+     "path": "/articles/openclaw-skills-security/",
+     "title": "OpenClaw Skills Security: Are OpenClaw Skills Safe to Install?"
+    }
+   ]
+  },
+  "/articles/best-openclaw-skills-for-founders/": {
+   "cluster": "C3",
+   "topic": "sales, marketing, marketing sales, seo",
+   "pillar": "/articles/best-openclaw-skills-by-use-case/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-by-use-case/",
+     "title": "Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops"
+    },
+    {
+     "path": "/articles/openclaw-skills-examples/",
+     "title": "OpenClaw Skills Examples: 20+ Real-World Use Cases"
+    },
+    {
+     "path": "/articles/how-to-choose-openclaw-skills/",
+     "title": "How to Choose the Best OpenClaw Skills for Coding, Research, Email, and Automation"
+    },
+    {
+     "path": "/articles/best-skills-content-creators/",
+     "title": "Best OpenClaw Skills for Content Creators in 2026"
+    }
+   ]
+  },
+  "/articles/openclaw-gmail-skill/": {
+   "cluster": "C10",
+   "topic": "connect, release, vs openclaw, openclaw openclaw",
+   "pillar": "/articles/paperclip-vs-openclaw/",
+   "related": [
+    {
+     "path": "/articles/paperclip-vs-openclaw/",
+     "title": "Paperclip vs OpenClaw: Differences, When to Use Each, and How to Connect Them"
+    },
+    {
+     "path": "/articles/openclaw-provider-apis-guide/",
+     "title": "OpenClaw Provider APIs: How to Choose Ollama Cloud, Anthropic, OpenRouter, and xAI"
+    },
+    {
+     "path": "/versions/",
+     "title": "OpenClaw versions and release history"
+    },
+    {
+     "path": "/articles/does-nemoclaw-replace-openclaw/",
+     "title": "Does NemoClaw Replace OpenClaw? What NVIDIA's Stack Actually Is (2026)"
+    }
+   ]
+  },
+  "/articles/openclaw-slack-skill/": {
+   "cluster": "C7",
+   "topic": "productivity, hub, tasks, slack",
+   "pillar": "/articles/openclaw-slack-skill/",
+   "related": [
+    {
+     "path": "/articles/best-productivity-skills-openclaw/",
+     "title": "9 Best Productivity & Task Management Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/articles/best-health-fitness-skills-openclaw/",
+     "title": "How to Build a Progressive Overload Tracker with OpenClaw"
+    }
+   ]
+  },
+  "/articles/openclaw-mcp-vs-skills/": {
+   "cluster": "C12",
+   "topic": "mcp, vs skills, mcp servers, servers",
+   "pillar": "/articles/openclaw-mcp-vs-skills/",
+   "related": [
+    {
+     "path": "/articles/openclaw-tools-vs-skills/",
+     "title": "OpenClaw Tools vs Skills: What Actually Makes the Agent Work?"
+    },
+    {
+     "path": "/articles/openclaw-skills-vs-plugins-vs-mcp/",
+     "title": "OpenClaw Skills vs Plugins vs MCP: Which Extension Should You Use?"
+    },
+    {
+     "path": "/glossary/what-is-mcp-server/",
+     "title": "MCP Server"
+    }
+   ]
+  },
+  "/articles/openclaw-skills-examples/": {
+   "cluster": "C3",
+   "topic": "sales, marketing, marketing sales, seo",
+   "pillar": "/articles/best-openclaw-skills-by-use-case/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-by-use-case/",
+     "title": "Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops"
+    },
+    {
+     "path": "/articles/how-to-choose-openclaw-skills/",
+     "title": "How to Choose the Best OpenClaw Skills for Coding, Research, Email, and Automation"
+    },
+    {
+     "path": "/articles/best-skills-content-creators/",
+     "title": "Best OpenClaw Skills for Content Creators in 2026"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-marketing-seo/",
+     "title": "OpenClaw for SEO: The Skills and Agent Workflows That Actually Help (2026)"
+    }
+   ]
+  },
+  "/articles/best-openclaw-alternatives/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/glossary/openclaw-vs-other-frameworks/",
+     "title": "OpenClaw vs Other AI Agent Frameworks"
+    },
+    {
+     "path": "/glossary/what-is-openclaw/",
+     "title": "OpenClaw"
+    },
+    {
+     "path": "/articles/hermes-agent-vs-openclaw/",
+     "title": "Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?"
+    },
+    {
+     "path": "/articles/best-ai-llm-skills-openclaw/",
+     "title": "12 Best AI & LLM Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/articles/multi-agent-orchestration-guide/",
+     "title": "How to Build Multi-Agent AI Systems with OpenClaw"
+    },
+    {
+     "path": "/tutorials/openclaw-multi-agent-shared-skills-setup/",
+     "title": "OpenClaw Multi-Agent Setup: Using Shared vs Per-Agent Skills"
+    },
+    {
+     "path": "/glossary/what-is-ai-agent/",
+     "title": "AI Agent"
+    },
+    {
+     "path": "/glossary/what-is-multi-agent-system/",
+     "title": "Multi-Agent System"
+    }
+   ]
+  },
+  "/articles/openclaw-vs-nanoclaw/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/openclaw-vs-nanobot/",
+     "title": "OpenClaw vs Nanobot: Tiny Codebase, MCP Support, and Full Customization"
+    },
+    {
+     "path": "/glossary/what-is-openclaw/",
+     "title": "OpenClaw"
+    },
+    {
+     "path": "/glossary/openclaw-vs-other-frameworks/",
+     "title": "OpenClaw vs Other AI Agent Frameworks"
+    },
+    {
+     "path": "/articles/hermes-agent-vs-openclaw/",
+     "title": "Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?"
+    }
+   ]
+  },
+  "/articles/openclaw-vs-moltworker/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/glossary/what-is-openclaw/",
+     "title": "OpenClaw"
+    },
+    {
+     "path": "/articles/hermes-agent-vs-openclaw/",
+     "title": "Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?"
+    },
+    {
+     "path": "/articles/openclaw-vs-nanoclaw/",
+     "title": "OpenClaw vs NanoClaw: Which Autonomous Agent Is Better for Security?"
+    },
+    {
+     "path": "/articles/openclaw-vs-nanobot/",
+     "title": "OpenClaw vs Nanobot: Tiny Codebase, MCP Support, and Full Customization"
+    }
+   ]
+  },
+  "/articles/openclaw-vs-nanobot/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/glossary/openclaw-vs-other-frameworks/",
+     "title": "OpenClaw vs Other AI Agent Frameworks"
+    },
+    {
+     "path": "/glossary/what-is-openclaw/",
+     "title": "OpenClaw"
+    },
+    {
+     "path": "/articles/hermes-agent-vs-openclaw/",
+     "title": "Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?"
+    }
+   ]
+  },
+  "/articles/openclaw-vs-memu/": {
+   "cluster": "C14",
+   "topic": "memory, context, agent memory, context window",
+   "pillar": "/articles/openclaw-vs-memu/",
+   "related": [
+    {
+     "path": "/glossary/what-is-agent-memory/",
+     "title": "Agent Memory"
+    },
+    {
+     "path": "/glossary/what-is-context-window/",
+     "title": "Context Window"
+    }
+   ]
+  },
+  "/articles/openclaw-tools-vs-skills/": {
+   "cluster": "C12",
+   "topic": "mcp, vs skills, mcp servers, servers",
+   "pillar": "/articles/openclaw-mcp-vs-skills/",
+   "related": [
+    {
+     "path": "/articles/openclaw-skills-vs-plugins-vs-mcp/",
+     "title": "OpenClaw Skills vs Plugins vs MCP: Which Extension Should You Use?"
+    },
+    {
+     "path": "/glossary/what-is-mcp-server/",
+     "title": "MCP Server"
+    },
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/glossary/what-are-openclaw-skills/",
+     "title": "OpenClaw Skills"
+    }
+   ]
+  },
+  "/articles/how-to-choose-openclaw-skills/": {
+   "cluster": "C3",
+   "topic": "sales, marketing, marketing sales, seo",
+   "pillar": "/articles/best-openclaw-skills-by-use-case/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-by-use-case/",
+     "title": "Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops"
+    },
+    {
+     "path": "/articles/openclaw-skills-examples/",
+     "title": "OpenClaw Skills Examples: 20+ Real-World Use Cases"
+    },
+    {
+     "path": "/articles/best-skills-content-creators/",
+     "title": "Best OpenClaw Skills for Content Creators in 2026"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-marketing-seo/",
+     "title": "OpenClaw for SEO: The Skills and Agent Workflows That Actually Help (2026)"
+    }
+   ]
+  },
+  "/articles/openclaw-security-guide/": {
+   "cluster": "C5",
+   "topic": "security, permissions, sandboxing, audit",
+   "pillar": "/articles/openclaw-skills-security/",
+   "related": [
+    {
+     "path": "/articles/openclaw-skills-security/",
+     "title": "OpenClaw Skills Security: Are OpenClaw Skills Safe to Install?"
+    },
+    {
+     "path": "/glossary/what-is-agent-sandboxing/",
+     "title": "Agent Sandboxing"
+    },
+    {
+     "path": "/articles/security-audit-checklist-openclaw-skills/",
+     "title": "OpenClaw Security Audit Checklist: 8 Production Controls and the Commands to Check Them"
+    },
+    {
+     "path": "/glossary/what-is-openclaw-permissions/",
+     "title": "OpenClaw Permissions"
+    }
+   ]
+  },
+  "/articles/openclaw-setup-guide-2026/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/how-to-create-openclaw-skills/",
+     "title": "How to Create OpenClaw Skills: Complete Guide with Examples"
+    },
+    {
+     "path": "/glossary/what-are-openclaw-skills/",
+     "title": "OpenClaw Skills"
+    }
+   ]
+  },
+  "/articles/best-openclaw-skills-by-use-case/": {
+   "cluster": "C3",
+   "topic": "sales, marketing, marketing sales, seo",
+   "pillar": "/articles/best-openclaw-skills-by-use-case/",
+   "related": [
+    {
+     "path": "/articles/how-to-choose-openclaw-skills/",
+     "title": "How to Choose the Best OpenClaw Skills for Coding, Research, Email, and Automation"
+    },
+    {
+     "path": "/articles/openclaw-skills-examples/",
+     "title": "OpenClaw Skills Examples: 20+ Real-World Use Cases"
+    },
+    {
+     "path": "/articles/best-skills-content-creators/",
+     "title": "Best OpenClaw Skills for Content Creators in 2026"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-marketing-seo/",
+     "title": "OpenClaw for SEO: The Skills and Agent Workflows That Actually Help (2026)"
+    },
+    {
+     "path": "/articles/best-marketing-sales-skills-openclaw/",
+     "title": "6 Best Marketing & Sales Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/tutorials/openclaw-take-the-wheel-long-form-writing/",
+     "title": "How to Use OpenClaw's 'Take the Wheel' Skill for Long-Form Writing"
+    }
+   ]
+  },
+  "/articles/what-are-openclaw-skills/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/how-to-create-openclaw-skills/",
+     "title": "How to Create OpenClaw Skills: Complete Guide with Examples"
+    },
+    {
+     "path": "/glossary/what-are-openclaw-skills/",
+     "title": "OpenClaw Skills"
+    },
+    {
+     "path": "/install/",
+     "title": "How to install OpenClaw skills from ClawHub"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-2026/",
+     "title": "Best OpenClaw Skills in 2026: 10 Picks by Use Case (and How to Vet Any List)"
+    },
+    {
+     "path": "/articles/getting-started-openclaw-skills-beginner/",
+     "title": "Getting Started with OpenClaw Skills: A Beginner's Guide"
+    },
+    {
+     "path": "/tutorials/how-to-install-first-openclaw-skill/",
+     "title": "How to Install Your First OpenClaw Skill (Step-by-Step)"
+    }
+   ]
+  },
+  "/articles/how-to-install-openclaw-skills/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/install/",
+     "title": "How to install OpenClaw skills from ClawHub"
+    },
+    {
+     "path": "/tutorials/how-to-install-first-openclaw-skill/",
+     "title": "How to Install Your First OpenClaw Skill (Step-by-Step)"
+    },
+    {
+     "path": "/articles/getting-started-openclaw-skills-beginner/",
+     "title": "Getting Started with OpenClaw Skills: A Beginner's Guide"
+    }
+   ]
+  },
+  "/articles/how-to-audit-skill-md/": {
+   "cluster": "C5",
+   "topic": "security, permissions, sandboxing, audit",
+   "pillar": "/articles/openclaw-skills-security/",
+   "related": [
+    {
+     "path": "/articles/openclaw-skills-security/",
+     "title": "OpenClaw Skills Security: Are OpenClaw Skills Safe to Install?"
+    },
+    {
+     "path": "/articles/openclaw-security-guide/",
+     "title": "OpenClaw Security Guide: Safe Permissions, Sandboxing, and VPS Best Practices"
+    },
+    {
+     "path": "/glossary/what-is-openclaw-permissions/",
+     "title": "OpenClaw Permissions"
+    },
+    {
+     "path": "/glossary/what-is-agent-sandboxing/",
+     "title": "Agent Sandboxing"
+    }
+   ]
+  },
+  "/articles/best-openclaw-skills-2026/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/articles/how-to-create-openclaw-skills/",
+     "title": "How to Create OpenClaw Skills: Complete Guide with Examples"
+    },
+    {
+     "path": "/articles/getting-started-openclaw-skills-beginner/",
+     "title": "Getting Started with OpenClaw Skills: A Beginner's Guide"
+    },
+    {
+     "path": "/glossary/what-are-openclaw-skills/",
+     "title": "OpenClaw Skills"
+    }
+   ]
+  },
+  "/articles/how-to-write-skill-md/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/glossary/what-is-clawhub/",
+     "title": "ClawHub"
+    },
+    {
+     "path": "/glossary/what-is-skill-md/",
+     "title": "SKILL.md"
+    },
+    {
+     "path": "/skills/search-research/knowledge-graph/",
+     "title": "Knowledge Graph OpenClaw skill"
+    },
+    {
+     "path": "/skills/coding-agents/github-manager/",
+     "title": "GitHub Manager OpenClaw skill"
+    }
+   ]
+  },
+  "/articles/best-openclaw-skills-coding-devops/": {
+   "cluster": "C6",
+   "topic": "coding, devops, devops cloud, cloud",
+   "pillar": "/articles/best-openclaw-skills-coding-devops/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-for-developers/",
+     "title": "Best OpenClaw Skills for Developers: 7 Workflows That Actually Ship Code"
+    },
+    {
+     "path": "/articles/best-devops-cloud-skills-openclaw/",
+     "title": "8 Best DevOps & Cloud Skills for OpenClaw in 2026"
+    },
+    {
+     "path": "/articles/best-coding-agent-skills-openclaw/",
+     "title": "OpenClaw coding-agent Skill: Enable It, Connect Claude Code, Codex or OpenCode, and 6 Safe…"
+    }
+   ]
+  },
+  "/articles/best-openclaw-skills-marketing-seo/": {
+   "cluster": "C3",
+   "topic": "sales, marketing, marketing sales, seo",
+   "pillar": "/articles/best-openclaw-skills-by-use-case/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-by-use-case/",
+     "title": "Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops"
+    },
+    {
+     "path": "/articles/best-skills-content-creators/",
+     "title": "Best OpenClaw Skills for Content Creators in 2026"
+    },
+    {
+     "path": "/articles/how-to-choose-openclaw-skills/",
+     "title": "How to Choose the Best OpenClaw Skills for Coding, Research, Email, and Automation"
+    },
+    {
+     "path": "/articles/openclaw-skills-examples/",
+     "title": "OpenClaw Skills Examples: 20+ Real-World Use Cases"
+    }
+   ]
+  },
+  "/articles/openclaw-skill-not-loading-fixes/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/install/",
+     "title": "How to install OpenClaw skills from ClawHub"
+    },
+    {
+     "path": "/tutorials/how-to-install-first-openclaw-skill/",
+     "title": "How to Install Your First OpenClaw Skill (Step-by-Step)"
+    },
+    {
+     "path": "/articles/how-to-create-openclaw-skills/",
+     "title": "How to Create OpenClaw Skills: Complete Guide with Examples"
+    }
+   ]
+  },
+  "/articles/does-nemoclaw-replace-openclaw/": {
+   "cluster": "C10",
+   "topic": "connect, release, vs openclaw, openclaw openclaw",
+   "pillar": "/articles/paperclip-vs-openclaw/",
+   "related": [
+    {
+     "path": "/articles/paperclip-vs-openclaw/",
+     "title": "Paperclip vs OpenClaw: Differences, When to Use Each, and How to Connect Them"
+    },
+    {
+     "path": "/versions/",
+     "title": "OpenClaw versions and release history"
+    },
+    {
+     "path": "/articles/openclaw-provider-apis-guide/",
+     "title": "OpenClaw Provider APIs: How to Choose Ollama Cloud, Anthropic, OpenRouter, and xAI"
+    },
+    {
+     "path": "/articles/openclaw-gmail-skill/",
+     "title": "OpenClaw Gmail Integration: Pub/Sub Setup, a Restricted Reader, and Safe Inbox Triage"
+    }
+   ]
+  },
+  "/articles/hermes-agent-vs-openclaw/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/glossary/openclaw-vs-other-frameworks/",
+     "title": "OpenClaw vs Other AI Agent Frameworks"
+    },
+    {
+     "path": "/glossary/what-is-openclaw/",
+     "title": "OpenClaw"
+    },
+    {
+     "path": "/articles/best-ai-llm-skills-openclaw/",
+     "title": "12 Best AI & LLM Skills for OpenClaw in 2026"
+    }
+   ]
+  },
+  "/articles/paperclip-vs-openclaw/": {
+   "cluster": "C10",
+   "topic": "connect, release, vs openclaw, openclaw openclaw",
+   "pillar": "/articles/paperclip-vs-openclaw/",
+   "related": [
+    {
+     "path": "/articles/openclaw-provider-apis-guide/",
+     "title": "OpenClaw Provider APIs: How to Choose Ollama Cloud, Anthropic, OpenRouter, and xAI"
+    },
+    {
+     "path": "/versions/",
+     "title": "OpenClaw versions and release history"
+    },
+    {
+     "path": "/articles/openclaw-gmail-skill/",
+     "title": "OpenClaw Gmail Integration: Pub/Sub Setup, a Restricted Reader, and Safe Inbox Triage"
+    },
+    {
+     "path": "/articles/does-nemoclaw-replace-openclaw/",
+     "title": "Does NemoClaw Replace OpenClaw? What NVIDIA's Stack Actually Is (2026)"
+    }
+   ]
+  },
+  "/articles/openclaw-provider-apis-guide/": {
+   "cluster": "C10",
+   "topic": "connect, release, vs openclaw, openclaw openclaw",
+   "pillar": "/articles/paperclip-vs-openclaw/",
+   "related": [
+    {
+     "path": "/articles/paperclip-vs-openclaw/",
+     "title": "Paperclip vs OpenClaw: Differences, When to Use Each, and How to Connect Them"
+    },
+    {
+     "path": "/articles/does-nemoclaw-replace-openclaw/",
+     "title": "Does NemoClaw Replace OpenClaw? What NVIDIA's Stack Actually Is (2026)"
+    },
+    {
+     "path": "/versions/",
+     "title": "OpenClaw versions and release history"
+    },
+    {
+     "path": "/articles/openclaw-gmail-skill/",
+     "title": "OpenClaw Gmail Integration: Pub/Sub Setup, a Restricted Reader, and Safe Inbox Triage"
+    }
+   ]
+  },
+  "/tutorials/how-to-install-first-openclaw-skill/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/articles/getting-started-openclaw-skills-beginner/",
+     "title": "Getting Started with OpenClaw Skills: A Beginner's Guide"
+    },
+    {
+     "path": "/articles/how-to-install-openclaw-skills/",
+     "title": "How to Install OpenClaw Skills on macOS, Windows, and Linux (2026)"
+    },
+    {
+     "path": "/articles/how-to-create-openclaw-skills/",
+     "title": "How to Create OpenClaw Skills: Complete Guide with Examples"
+    }
+   ]
+  },
+  "/tutorials/openclaw-skill-security-checklist/": {
+   "cluster": "C5",
+   "topic": "security, permissions, sandboxing, audit",
+   "pillar": "/articles/openclaw-skills-security/",
+   "related": [
+    {
+     "path": "/articles/openclaw-skills-security/",
+     "title": "OpenClaw Skills Security: Are OpenClaw Skills Safe to Install?"
+    },
+    {
+     "path": "/articles/how-to-audit-skill-md/",
+     "title": "How to Audit a SKILL.md Before Installing It (and What the OpenClaw test-audit Skill Is)"
+    },
+    {
+     "path": "/articles/security-audit-checklist-openclaw-skills/",
+     "title": "OpenClaw Security Audit Checklist: 8 Production Controls and the Commands to Check Them"
+    },
+    {
+     "path": "/glossary/what-is-openclaw-permissions/",
+     "title": "OpenClaw Permissions"
+    }
+   ]
+  },
+  "/tutorials/openclaw-take-the-wheel-long-form-writing/": {
+   "cluster": "C3",
+   "topic": "sales, marketing, marketing sales, seo",
+   "pillar": "/articles/best-openclaw-skills-by-use-case/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-skills-by-use-case/",
+     "title": "Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops"
+    },
+    {
+     "path": "/articles/best-skills-content-creators/",
+     "title": "Best OpenClaw Skills for Content Creators in 2026"
+    },
+    {
+     "path": "/articles/openclaw-skills-examples/",
+     "title": "OpenClaw Skills Examples: 20+ Real-World Use Cases"
+    },
+    {
+     "path": "/articles/how-to-choose-openclaw-skills/",
+     "title": "How to Choose the Best OpenClaw Skills for Coding, Research, Email, and Automation"
+    }
+   ]
+  },
+  "/tutorials/openclaw-multi-agent-shared-skills-setup/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/glossary/what-is-multi-agent-system/",
+     "title": "Multi-Agent System"
+    },
+    {
+     "path": "/articles/multi-agent-orchestration-guide/",
+     "title": "How to Build Multi-Agent AI Systems with OpenClaw"
+    },
+    {
+     "path": "/glossary/what-is-openclaw/",
+     "title": "OpenClaw"
+    }
+   ]
+  },
+  "/glossary/what-is-openclaw/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/glossary/openclaw-vs-other-frameworks/",
+     "title": "OpenClaw vs Other AI Agent Frameworks"
+    },
+    {
+     "path": "/articles/hermes-agent-vs-openclaw/",
+     "title": "Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?"
+    },
+    {
+     "path": "/articles/openclaw-vs-nanobot/",
+     "title": "OpenClaw vs Nanobot: Tiny Codebase, MCP Support, and Full Customization"
+    }
+   ]
+  },
+  "/glossary/what-are-openclaw-skills/": {
+   "cluster": "C2",
+   "topic": "step, guides, install, install openclaw",
+   "pillar": "/articles/what-are-openclaw-skills/",
+   "related": [
+    {
+     "path": "/articles/what-are-openclaw-skills/",
+     "title": "What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill"
+    },
+    {
+     "path": "/articles/how-to-create-openclaw-skills/",
+     "title": "How to Create OpenClaw Skills: Complete Guide with Examples"
+    },
+    {
+     "path": "/articles/getting-started-openclaw-skills-beginner/",
+     "title": "Getting Started with OpenClaw Skills: A Beginner's Guide"
+    },
+    {
+     "path": "/articles/best-openclaw-skills-2026/",
+     "title": "Best OpenClaw Skills in 2026: 10 Picks by Use Case (and How to Vet Any List)"
+    }
+   ]
+  },
+  "/glossary/openclaw-vs-other-frameworks/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/glossary/what-is-openclaw/",
+     "title": "OpenClaw"
+    },
+    {
+     "path": "/articles/hermes-agent-vs-openclaw/",
+     "title": "Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?"
+    },
+    {
+     "path": "/articles/openclaw-vs-nanobot/",
+     "title": "OpenClaw vs Nanobot: Tiny Codebase, MCP Support, and Full Customization"
+    }
+   ]
+  },
+  "/glossary/what-is-rag-pipeline/": {
+   "cluster": "C17",
+   "topic": "vector, embeddings, rag, faq difference",
+   "pillar": "/glossary/what-is-rag-pipeline/",
+   "related": [
+    {
+     "path": "/glossary/what-is-vector-embedding/",
+     "title": "Vector Embedding"
+    }
+   ]
+  },
+  "/glossary/what-is-prompt-chaining/": {
+   "cluster": "C9",
+   "topic": "llm, prompt chaining, tool, chaining",
+   "pillar": "/glossary/what-is-llm-orchestration/",
+   "related": [
+    {
+     "path": "/glossary/what-is-llm-orchestration/",
+     "title": "LLM Orchestration"
+    },
+    {
+     "path": "/glossary/what-is-llm-routing/",
+     "title": "LLM Routing"
+    },
+    {
+     "path": "/glossary/what-is-tool-calling/",
+     "title": "Tool Calling"
+    },
+    {
+     "path": "/skills/ai-llms/llm-router/",
+     "title": "LLM Router OpenClaw skill"
+    }
+   ]
+  },
+  "/glossary/what-is-ai-agent/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/articles/multi-agent-orchestration-guide/",
+     "title": "How to Build Multi-Agent AI Systems with OpenClaw"
+    },
+    {
+     "path": "/glossary/what-is-multi-agent-system/",
+     "title": "Multi-Agent System"
+    },
+    {
+     "path": "/articles/best-ai-llm-skills-openclaw/",
+     "title": "12 Best AI & LLM Skills for OpenClaw in 2026"
+    }
+   ]
+  },
+  "/glossary/what-is-llm-routing/": {
+   "cluster": "C9",
+   "topic": "llm, prompt chaining, tool, chaining",
+   "pillar": "/glossary/what-is-llm-orchestration/",
+   "related": [
+    {
+     "path": "/glossary/what-is-llm-orchestration/",
+     "title": "LLM Orchestration"
+    },
+    {
+     "path": "/skills/ai-llms/llm-router/",
+     "title": "LLM Router OpenClaw skill"
+    },
+    {
+     "path": "/glossary/what-is-tool-calling/",
+     "title": "Tool Calling"
+    },
+    {
+     "path": "/glossary/what-is-prompt-chaining/",
+     "title": "Prompt Chaining"
+    }
+   ]
+  },
+  "/glossary/what-is-vector-embedding/": {
+   "cluster": "C17",
+   "topic": "vector, embeddings, rag, faq difference",
+   "pillar": "/glossary/what-is-rag-pipeline/",
+   "related": [
+    {
+     "path": "/glossary/what-is-rag-pipeline/",
+     "title": "RAG Pipeline"
+    }
+   ]
+  },
+  "/glossary/what-is-skill-md/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/glossary/what-is-clawhub/",
+     "title": "ClawHub"
+    },
+    {
+     "path": "/articles/how-to-write-skill-md/",
+     "title": "How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)"
+    },
+    {
+     "path": "/skills/search-research/knowledge-graph/",
+     "title": "Knowledge Graph OpenClaw skill"
+    },
+    {
+     "path": "/skills/ai-llms/vision-analyzer/",
+     "title": "Vision Analyzer OpenClaw skill"
+    }
+   ]
+  },
+  "/glossary/what-is-mcp-server/": {
+   "cluster": "C12",
+   "topic": "mcp, vs skills, mcp servers, servers",
+   "pillar": "/articles/openclaw-mcp-vs-skills/",
+   "related": [
+    {
+     "path": "/articles/openclaw-mcp-vs-skills/",
+     "title": "OpenClaw MCP vs Skills: When to Use Each (Complete Comparison)"
+    },
+    {
+     "path": "/articles/openclaw-skills-vs-plugins-vs-mcp/",
+     "title": "OpenClaw Skills vs Plugins vs MCP: Which Extension Should You Use?"
+    },
+    {
+     "path": "/articles/openclaw-tools-vs-skills/",
+     "title": "OpenClaw Tools vs Skills: What Actually Makes the Agent Work?"
+    }
+   ]
+  },
+  "/glossary/what-is-agent-sandboxing/": {
+   "cluster": "C5",
+   "topic": "security, permissions, sandboxing, audit",
+   "pillar": "/articles/openclaw-skills-security/",
+   "related": [
+    {
+     "path": "/articles/openclaw-skills-security/",
+     "title": "OpenClaw Skills Security: Are OpenClaw Skills Safe to Install?"
+    },
+    {
+     "path": "/articles/openclaw-security-guide/",
+     "title": "OpenClaw Security Guide: Safe Permissions, Sandboxing, and VPS Best Practices"
+    },
+    {
+     "path": "/glossary/what-is-openclaw-permissions/",
+     "title": "OpenClaw Permissions"
+    },
+    {
+     "path": "/articles/security-audit-checklist-openclaw-skills/",
+     "title": "OpenClaw Security Audit Checklist: 8 Production Controls and the Commands to Check Them"
+    }
+   ]
+  },
+  "/glossary/what-is-prompt-injection/": {
+   "cluster": "C16",
+   "topic": "guardrails, injection, prompt injection, types",
+   "pillar": "/glossary/what-is-prompt-injection/",
+   "related": [
+    {
+     "path": "/glossary/what-are-ai-guardrails/",
+     "title": "AI Guardrails"
+    }
+   ]
+  },
+  "/glossary/what-is-tool-calling/": {
+   "cluster": "C9",
+   "topic": "llm, prompt chaining, tool, chaining",
+   "pillar": "/glossary/what-is-llm-orchestration/",
+   "related": [
+    {
+     "path": "/glossary/what-is-llm-orchestration/",
+     "title": "LLM Orchestration"
+    },
+    {
+     "path": "/glossary/what-is-llm-routing/",
+     "title": "LLM Routing"
+    },
+    {
+     "path": "/glossary/what-is-prompt-chaining/",
+     "title": "Prompt Chaining"
+    },
+    {
+     "path": "/skills/ai-llms/llm-router/",
+     "title": "LLM Router OpenClaw skill"
+    }
+   ]
+  },
+  "/glossary/what-is-agent-memory/": {
+   "cluster": "C14",
+   "topic": "memory, context, agent memory, context window",
+   "pillar": "/articles/openclaw-vs-memu/",
+   "related": [
+    {
+     "path": "/articles/openclaw-vs-memu/",
+     "title": "OpenClaw vs memU: Which AI Agent Has Better Long-Term Memory?"
+    },
+    {
+     "path": "/glossary/what-is-context-window/",
+     "title": "Context Window"
+    }
+   ]
+  },
+  "/glossary/what-is-llm-orchestration/": {
+   "cluster": "C9",
+   "topic": "llm, prompt chaining, tool, chaining",
+   "pillar": "/glossary/what-is-llm-orchestration/",
+   "related": [
+    {
+     "path": "/glossary/what-is-prompt-chaining/",
+     "title": "Prompt Chaining"
+    },
+    {
+     "path": "/glossary/what-is-tool-calling/",
+     "title": "Tool Calling"
+    },
+    {
+     "path": "/glossary/what-is-llm-routing/",
+     "title": "LLM Routing"
+    },
+    {
+     "path": "/skills/ai-llms/llm-router/",
+     "title": "LLM Router OpenClaw skill"
+    }
+   ]
+  },
+  "/glossary/what-is-clawhub/": {
+   "cluster": "C4",
+   "topic": "clawhub, install, openclaw skill, skill",
+   "pillar": "/glossary/what-is-clawhub/",
+   "related": [
+    {
+     "path": "/articles/how-to-write-skill-md/",
+     "title": "How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)"
+    },
+    {
+     "path": "/glossary/what-is-skill-md/",
+     "title": "SKILL.md"
+    },
+    {
+     "path": "/skills/coding-agents/github-manager/",
+     "title": "GitHub Manager OpenClaw skill"
+    },
+    {
+     "path": "/skills/search-research/knowledge-graph/",
+     "title": "Knowledge Graph OpenClaw skill"
+    },
+    {
+     "path": "/skills/devops-cloud/vercel-deploy/",
+     "title": "Vercel Deploy OpenClaw skill"
+    },
+    {
+     "path": "/skills/marketing-sales/social-media-manager/",
+     "title": "Social Media Manager OpenClaw skill"
+    },
+    {
+     "path": "/skills/ai-llms/vision-analyzer/",
+     "title": "Vision Analyzer OpenClaw skill"
+    },
+    {
+     "path": "/skills/devops-cloud/data-pipeline/",
+     "title": "Data Pipeline OpenClaw skill"
+    }
+   ]
+  },
+  "/glossary/what-is-openclaw-permissions/": {
+   "cluster": "C5",
+   "topic": "security, permissions, sandboxing, audit",
+   "pillar": "/articles/openclaw-skills-security/",
+   "related": [
+    {
+     "path": "/articles/openclaw-skills-security/",
+     "title": "OpenClaw Skills Security: Are OpenClaw Skills Safe to Install?"
+    },
+    {
+     "path": "/articles/openclaw-security-guide/",
+     "title": "OpenClaw Security Guide: Safe Permissions, Sandboxing, and VPS Best Practices"
+    },
+    {
+     "path": "/tutorials/openclaw-skill-security-checklist/",
+     "title": "OpenClaw Skill Security: What to Check Before Installing"
+    },
+    {
+     "path": "/glossary/what-is-agent-sandboxing/",
+     "title": "Agent Sandboxing"
+    }
+   ]
+  },
+  "/glossary/what-is-multi-agent-system/": {
+   "cluster": "C1",
+   "topic": "agent, ai, ai agent, vs",
+   "pillar": "/articles/best-openclaw-alternatives/",
+   "related": [
+    {
+     "path": "/articles/best-openclaw-alternatives/",
+     "title": "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared"
+    },
+    {
+     "path": "/articles/multi-agent-orchestration-guide/",
+     "title": "How to Build Multi-Agent AI Systems with OpenClaw"
+    },
+    {
+     "path": "/tutorials/openclaw-multi-agent-shared-skills-setup/",
+     "title": "OpenClaw Multi-Agent Setup: Using Shared vs Per-Agent Skills"
+    },
+    {
+     "path": "/glossary/what-is-ai-agent/",
+     "title": "AI Agent"
+    }
+   ]
+  },
+  "/glossary/what-is-context-window/": {
+   "cluster": "C14",
+   "topic": "memory, context, agent memory, context window",
+   "pillar": "/articles/openclaw-vs-memu/",
+   "related": [
+    {
+     "path": "/articles/openclaw-vs-memu/",
+     "title": "OpenClaw vs memU: Which AI Agent Has Better Long-Term Memory?"
+    },
+    {
+     "path": "/glossary/what-is-agent-memory/",
+     "title": "Agent Memory"
+    }
+   ]
+  },
+  "/glossary/what-are-ai-guardrails/": {
+   "cluster": "C16",
+   "topic": "guardrails, injection, prompt injection, types",
+   "pillar": "/glossary/what-is-prompt-injection/",
+   "related": [
+    {
+     "path": "/glossary/what-is-prompt-injection/",
+     "title": "Prompt Injection"
+    }
+   ]
+  }
+ }
+}
