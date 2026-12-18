@@ -1,7 +1,7 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { m as motion } from "framer-motion";
 import { ArrowLeft, Clock, Terminal, Copy, Check, ArrowRight, Calendar, RefreshCw } from "lucide-react";
-import { useState, useCallback, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -66,7 +66,6 @@ function extractFaqsFromArticle(sections: { heading: string; content: string }[]
 const ArticlePage = () => {
   const { articleSlug } = useParams<{ articleSlug: string }>();
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
-  const navigate = useNavigate();
   const article = readArticle(articleSlug || "");
 
   const handleCopy = (cmd: string, idx: number) => {
@@ -75,19 +74,7 @@ const ArticlePage = () => {
     setTimeout(() => setCopiedIdx(null), 2000);
   };
 
-  // Handle internal [[]] link clicks for SPA navigation
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest('a[data-internal="true"]');
-      if (target) {
-        e.preventDefault();
-        const href = target.getAttribute("href");
-        if (href) navigate(href);
-      }
-    };
-    document.addEventListener("click", handler);
-    return () => document.removeEventListener("click", handler);
-  }, [navigate]);
+  // Internal [[]] links open in place via NavigationManager (App.tsx).
 
   if (!article) {
     return (

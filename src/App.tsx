@@ -3,6 +3,7 @@ import { LazyMotion } from "framer-motion";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
+import NavigationManager from "@/components/NavigationManager";
 import {
   Index, NotFound, SkillsDirectory, CategoryLanding, SkillDetail, SkillCompare, ArticlesIndex, ArticlePage,
   TutorialsIndex, TutorialPage, GlossaryIndex, GlossaryPage, Privacy, Terms, InstallCenter, Versions,
@@ -41,6 +42,7 @@ const App = () => {
         </Suspense>
         <ErrorBoundary>
           <BrowserRouter>
+            <NavigationManager />
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route path="/" element={<Index />} />

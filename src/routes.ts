@@ -46,6 +46,9 @@ const ROUTES: [RegExp, Preload][] = [
   [/^\/terms\/?$/, () => Terms.preload()],
 ];
 
+/** True for paths the app renders itself (not files such as /llms.txt or /sitemap.xml). */
+export const isAppRoute = (path: string) => ROUTES.some(([re]) => re.test(path));
+
 const started = new Set<string>();
 
 /** Starts loading the code and data for the page at `path` (once per path). Never rejects. */
