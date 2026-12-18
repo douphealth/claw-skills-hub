@@ -23,6 +23,8 @@ export default defineConfig(({ mode }) => ({
     // break a production build.
     mode === "production" && sitemapPlugin(),
   ].filter(Boolean),
+  // The manifest lets scripts/prerender.mjs preload each page's own route chunk and data.
+  build: { manifest: true },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

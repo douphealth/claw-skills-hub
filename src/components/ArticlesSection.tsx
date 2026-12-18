@@ -1,7 +1,7 @@
 import { m as motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Clock, TrendingUp, ArrowRight } from "lucide-react";
-import { articles } from "@/data/articles";
+import articles from "@/data/generated/articleIndex.json";
 import { articleHeroImages } from "@/data/articleImages";
 
 /** Guides readers find most from search (GSC, Sep–Dec 2026), shown first. */

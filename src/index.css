@@ -156,3 +156,34 @@
     background-size: 24px 24px;
   }
 }
+
+/* Prerendered HTML shown until the page's React chunk renders (see scripts/prerender.mjs and
+   PageLoader in App.tsx): readable and on-brand instead of raw browser defaults. */
+.prerendered-content {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 3rem;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.7;
+}
+.prerendered-content h1 { color: hsl(var(--foreground)); font-size: 2.5rem; line-height: 1.2; font-weight: 700; margin-bottom: 1rem; }
+.prerendered-content h2 { color: hsl(var(--foreground)); font-size: 1.5rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+.prerendered-content h3 { color: hsl(var(--foreground)); font-weight: 600; margin: 1.25rem 0 0.5rem; }
+.prerendered-content p, .prerendered-content ul, .prerendered-content ol, .prerendered-content table { margin-bottom: 1rem; }
+.prerendered-content ul { list-style: disc; padding-left: 1.25rem; }
+.prerendered-content a { color: hsl(var(--primary)); }
+.prerendered-content code { font-family: ui-monospace, monospace; font-size: 0.875em; }
+.prerendered-content pre { overflow-x: auto; padding: 1rem; border-radius: 0.5rem; background: hsl(var(--muted)); margin-bottom: 1rem; }
+.prerendered-content table { display: block; overflow-x: auto; }
+.prerendered-content > p:first-of-type { font-size: 1.125rem; }
+/* Full-bleed hero like the React page's (same image and opacity), painted with the HTML. 88vh, not 100vh:
+   Chrome ignores viewport-filling images for LCP, and it must be at least as large as React's hero
+   (68–84% of a phone viewport) so React's redraw does not register as a later LCP. */
+.prerendered-hero { position: absolute; top: 0; left: 0; width: 100%; height: 88vh; max-height: 56rem; object-fit: cover; opacity: 0.25; z-index: -1; pointer-events: none; }
+
+/* Mobile paint budget: backdrop blur on every card and 100px+ blur glows are expensive on phone GPUs
+   and nearly invisible over the dark background. Same look, far less paint work. Desktop unchanged. */
+@media (max-width: 767px) {
+  .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: hsl(var(--surface-glass) / 0.85); }
+  .blur-\[120px\], .blur-\[100px\], .blur-\[80px\] { --tw-blur: blur(48px); filter: blur(48px); }
+}

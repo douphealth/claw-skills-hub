@@ -12,7 +12,7 @@ import LazySection from "@/components/LazySection";
 import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
 import { websiteJsonLd, organizationJsonLd, faqJsonLd, collectionPageJsonLd } from "@/utils/jsonLd";
-import { skills } from "@/data/skills";
+import checkedSkills from "@/data/generated/checkedSkills.json";
 import { intentHubs, hubPath } from "@/data/intentHubs";
 import { REGISTRY_CHECKED } from "@/data/skillRegistry";
 import { skillPath } from "@/lib/routeUrls";
@@ -43,11 +43,7 @@ const startHere = [
   { to: "/articles/how-to-create-openclaw-skills/", icon: Wrench, title: "Build a custom skill", text: "Write, test and structure your own SKILL.md." },
 ];
 
-/** Skill pages rebuilt from public ClawHub registry data, most-downloaded listing first. */
-const checkedSkills = skills
-  .filter((s) => s.registry)
-  .map((s) => ({ skill: s, top: s.registry!.listings[0], owners: s.registry!.listings.length }))
-  .sort((a, b) => b.top.downloads - a.top.downloads);
+/** Skill pages rebuilt from public ClawHub registry data, most-downloaded listing first (src/data/generated/checkedSkills.json). */
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -115,7 +111,7 @@ const Index = () => {
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-            {checkedSkills.map(({ skill, top, owners }) => (
+            {checkedSkills.map(({ top, owners, ...skill }) => (
               <Link key={skill.slug} to={skillPath(skill.categorySlug, skill.slug)} className="group glass rounded-xl p-5 card-hover block">
                 <div className="flex items-center justify-between mb-3 gap-2">
                   <Badge variant="secondary" className="text-[10px]">{skill.category}</Badge>

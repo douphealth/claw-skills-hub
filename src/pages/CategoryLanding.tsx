@@ -83,7 +83,7 @@ const CategoryLanding = () => {
         <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-glow opacity-[0.04] blur-[120px]" />
 
         <div className="relative z-10 container mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-8">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -95,7 +95,7 @@ const CategoryLanding = () => {
             </Breadcrumb>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary mb-3 block">{category.name}</span>
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
               Best <span className="text-gradient">{category.name}</span> Skills
@@ -108,7 +108,7 @@ const CategoryLanding = () => {
             </p>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="max-w-2xl mx-auto mb-10">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="max-w-2xl mx-auto mb-10">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input
@@ -138,7 +138,7 @@ const CategoryLanding = () => {
             {filtered.map((skill, i) => (
               <motion.div
                 key={skill.slug}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(i * 0.03, 0.3) }}
               >

@@ -14,7 +14,7 @@ import SEOHead from "@/components/SEOHead";
 import NewsletterSection from "@/components/NewsletterSection";
 import { getHubBySlug, getHubSkills, hubPath } from "@/data/intentHubs";
 import { faqJsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/utils/jsonLd";
-import type { Skill } from "@/data/skills";
+import { skills, type Skill } from "@/data/skills";
 import { skillPath } from "@/lib/routeUrls";
 
 // Named icons only: `import * as` pulled the whole icon library (~600 KB) into this page.
@@ -37,7 +37,7 @@ const SkillRow = ({ skill, index }: { skill: Skill; index: number }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.05 }}
@@ -105,7 +105,7 @@ const IntentHubPage = () => {
     );
   }
 
-  const hubSkills = getHubSkills(hub);
+  const hubSkills = getHubSkills(hub, skills);
   const faq = faqJsonLd(hub.faqs);
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
@@ -134,7 +134,7 @@ const IntentHubPage = () => {
       <section className="relative pt-28 pb-16 overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-20" />
         <div className="relative z-10 container mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-6">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -147,23 +147,23 @@ const IntentHubPage = () => {
           </motion.div>
 
           <div className="max-w-3xl">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 mb-4">
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                 <IconComp className="w-6 h-6 text-primary" />
               </div>
             </motion.div>
 
-            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-bold text-foreground mb-4">
+            <motion.h1 initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-bold text-foreground mb-4">
               {hub.h1}
             </motion.h1>
 
             {/* Direct answer (AEO-optimized) */}
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6" data-speakable>
+            <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6" data-speakable>
               {hub.directAnswer}
             </motion.p>
 
             {/* Key Facts */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="glass rounded-xl p-5 mb-6">
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="glass rounded-xl p-5 mb-6">
               <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
                 <Zap className="w-4 h-4 text-primary" /> Key Facts
               </h2>
@@ -178,7 +178,7 @@ const IntentHubPage = () => {
             </motion.div>
 
             {/* Best For */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="glass rounded-xl p-4 border-l-4 border-primary">
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="glass rounded-xl p-4 border-l-4 border-primary">
               <p className="text-sm"><span className="font-semibold text-foreground">Best for: </span><span className="text-muted-foreground">{hub.bestFor}</span></p>
             </motion.div>
           </div>

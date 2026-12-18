@@ -47,7 +47,7 @@ const TutorialsIndex = () => {
         <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-glow opacity-[0.04] blur-[120px]" />
 
         <div className="relative z-10 container mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-8">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -57,7 +57,7 @@ const TutorialsIndex = () => {
             </Breadcrumb>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary mb-3 block">Tutorials</span>
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
               Learn <span className="text-gradient">OpenClaw</span>
@@ -75,7 +75,7 @@ const TutorialsIndex = () => {
             {tutorials.map((tutorial, i) => (
               <motion.div
                 key={tutorial.slug}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
               >

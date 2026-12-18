@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Zap, FileText, BookOpen } from "lucide-react";
 import {
@@ -10,9 +9,10 @@ import {
   CommandItem,
   CommandSeparator,
 } from "@/components/ui/command";
-import { skills, categories } from "@/data/skills";
-import { articles } from "@/data/articles";
-import { tutorials } from "@/data/tutorials";
+import { categories } from "@/data/categories";
+import checkedSkills from "@/data/generated/checkedSkills.json";
+import articles from "@/data/generated/articleIndex.json";
+import tutorials from "@/data/generated/tutorialIndex.json";
 import { skillPath } from "@/lib/routeUrls";
 
 interface Props {
@@ -29,8 +29,8 @@ const CommandPaletteDialog = ({ open, setOpen }: Props) => {
     navigate(path);
   };
 
-  // Pre-compute top skills (first 30 for performance)
-  const topSkills = useMemo(() => skills.slice(0, 30), []);
+  // Only skills checked against ClawHub have an indexable page; the invented catalogue is not offered.
+  const topSkills = checkedSkills;
 
   return (
     

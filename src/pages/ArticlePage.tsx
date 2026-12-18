@@ -11,8 +11,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NewsletterSection from "@/components/NewsletterSection";
 import SEOHead from "@/components/SEOHead";
-import { getArticleBySlug, articles, type ArticleVideo } from "@/data/articles";
-import { getSkillBySlug } from "@/data/skills";
+import type { ArticleVideo } from "@/data/articles";
+import { readArticle } from "@/data/articleLoader";
+import articles from "@/data/generated/articleIndex.json";
+import checkedSkills from "@/data/generated/checkedSkills.json";
 import { articleJsonLd as makeArticleJsonLd, breadcrumbJsonLd, faqJsonLd, videoObjectJsonLd } from "@/utils/jsonLd";
 import { articleHeroImages, articleInfographics } from "@/data/articleImages";
 import RelatedContent from "@/components/RelatedContent";
@@ -29,6 +31,9 @@ const withTrailingSlash = (path: string): string => {
   return `${base}/${rest}`;
 };
 
+// Skills with an indexable page (checked against ClawHub), by slug.
+const checkedSkillBySlug = new Map(checkedSkills.map((s) => [s.slug, s]));
+
 const escapeHtml = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 /** Inline markup for article text: **bold**, `code`, [[anchor|/path]]. Guide articles are escaped first. */
 const formatInline = (t: string, escape: boolean) => (escape ? escapeHtml(t) : t)
@@ -37,7 +42,7 @@ const formatInline = (t: string, escape: boolean) => (escape ? escapeHtml(t) : t
   .replace(/\[\[(.*?)\|(.*?)\]\]/g, (_, text, path) => {
     // Only skills checked against ClawHub have an indexable page; links to the invented (noindex) ones become text.
     const skill = path.match(/^\/skills\/[^/]+\/([^/]+)\/?$/);
-    if (skill && !getSkillBySlug(skill[1])?.registry) return text;
+    if (skill && !checkedSkillBySlug.has(skill[1])) return text;
     return `<a href="${withTrailingSlash(path)}" data-internal="true" class="text-primary hover:underline font-medium transition-colors">${text}</a>`;
   });
 
@@ -62,7 +67,7 @@ const ArticlePage = () => {
   const { articleSlug } = useParams<{ articleSlug: string }>();
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const navigate = useNavigate();
-  const article = getArticleBySlug(articleSlug || "");
+  const article = readArticle(articleSlug || "");
 
   const handleCopy = (cmd: string, idx: number) => {
     navigator.clipboard.writeText(cmd);
@@ -155,7 +160,7 @@ const ArticlePage = () => {
         )}
 
         <div className="relative z-10 container mx-auto px-4 sm:px-6 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 sm:mb-8">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-6 sm:mb-8">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -167,7 +172,7 @@ const ArticlePage = () => {
             </Breadcrumb>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
             <Badge className="mb-3 sm:mb-4 bg-primary/10 text-primary border-primary/20">{article.tag}</Badge>
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 sm:mb-6 leading-tight">
               {article.title}
@@ -186,7 +191,7 @@ const ArticlePage = () => {
 
       <section className="pb-4">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             className="glass rounded-xl p-4 sm:p-6 border-l-4 border-primary"
           >
             <h2 className="text-sm font-bold text-primary uppercase tracking-wider mb-2">TL;DR — Key Takeaways</h2>
@@ -214,7 +219,7 @@ const ArticlePage = () => {
             );
             return (
               <div key={i}>
-                <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 sm:mb-12">
+                <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 sm:mb-12">
                   <h2 id={`section-${i}`} className="text-xl sm:text-2xl font-bold text-foreground mb-3 sm:mb-4">{section.heading}</h2>
                   <div className="text-sm sm:text-base text-muted-foreground leading-relaxed space-y-3 sm:space-y-4">
                     {section.content.split("\n\n").map((p, j) => {
@@ -236,7 +241,7 @@ const ArticlePage = () => {
           {article.guide && <section className="glass rounded-xl p-5 sm:p-7 mb-8" aria-labelledby="article-sources"><h2 id="article-sources" className="text-xl font-bold mb-3">Primary sources & editorial scope</h2><p className="text-sm text-muted-foreground mb-4">Written from documented capabilities and dated registry evidence. Examples are illustrative; we do not claim independent execution tests or safety certification.</p><ul className="space-y-2">{article.guide.sources.map(source => <li key={source.url}><a href={source.url} className="text-primary hover:underline">{source.label}</a></li>)}</ul></section>}
           {/* YouTube Videos */}
           {article.videos && article.videos.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 sm:mb-12">
+            <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 sm:mb-12">
               <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-4 sm:mb-6">📺 Watch: Related Videos</h2>
               <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
                 {article.videos.map((video) => (
@@ -263,7 +268,7 @@ const ArticlePage = () => {
             {article.skills.map((skill, i) => (
               <motion.div
                 key={skill.slug}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
@@ -296,8 +301,8 @@ const ArticlePage = () => {
                 <div className="mt-3 sm:mt-4 flex justify-end">
                   {(() => {
                     // Only skills checked against ClawHub have an indexable review page; the rest are noindex.
-                    const fullSkill = getSkillBySlug(skill.slug);
-                    if (!fullSkill?.registry) return null;
+                    const fullSkill = checkedSkillBySlug.get(skill.slug);
+                    if (!fullSkill) return null;
                     const href = skillPath(fullSkill.categorySlug, fullSkill.slug);
                     return (
                       <Link to={href} className="text-xs sm:text-sm text-primary hover:underline flex items-center gap-1">

@@ -1,21 +1,19 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import { LazyMotion, domAnimation } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { initGA, trackPageView } from "./lib/googleAnalytics";
-import { buildInfo } from "./lib/buildInfo";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
 
-// Eager load the landing page for fast first paint
-import Index from "./pages/Index";
 
 // Lazy load all other routes for code splitting
 // The assistant button is not needed for first paint.
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
+// Every route is its own chunk; the prerendered HTML preloads the chunk its page needs.
+const Index = lazy(() => import("./pages/Index"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const SkillsDirectory = lazy(() => import("./pages/SkillsDirectory"));
 const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
@@ -47,31 +45,19 @@ const queryClient = new QueryClient({
   },
 });
 
-const PageLoader = () => (
-  <div className="min-h-screen bg-background flex items-center justify-center">
-    <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-  </div>
-);
+// The crawler-ready HTML the server sent for this URL (captured in main.tsx before React mounts).
+// While the first route chunk loads, keep showing it instead of a blank spinner.
+const initialPath = typeof window !== "undefined" ? window.location.pathname : "";
+const PageLoader = () =>
+  window.__PRERENDERED__ && window.location.pathname === initialPath ? (
+    <div className="prerendered-content" dangerouslySetInnerHTML={{ __html: window.__PRERENDERED__ }} />
+  ) : (
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
 
 const App = () => {
-  // Initialize Google Analytics and log build info on app load
-  useEffect(() => {
-    initGA();
-    console.log(
-      `🚀 ClawSkills v${buildInfo.version} | Commit: ${buildInfo.commit.slice(0, 12)} | Built: ${buildInfo.time} | Env: ${buildInfo.env}`,
-    );
-  }, []);
-
-  // Track page changes
-  useEffect(() => {
-    const handleRouteChange = () => {
-      trackPageView(window.location.pathname);
-    };
-    
-    window.addEventListener('popstate', handleRouteChange);
-    return () => window.removeEventListener('popstate', handleRouteChange);
-  }, []);
-
   return (
     // `m` components + domAnimation instead of `motion`: same animations, ~20 KB less JS.
     <LazyMotion features={domAnimation}>

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { categories } from "@/data/skills";
+import { categories } from "@/data/categories";
 import logoIcon from "@/assets/logo-icon.png";
 import { buildInfo } from "@/lib/buildInfo";
 import { categoryPath } from "@/lib/routeUrls";

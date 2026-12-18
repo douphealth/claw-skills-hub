@@ -8,7 +8,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { articles } from "@/data/articles";
+import articles from "@/data/generated/articleIndex.json";
 import { articleHeroImages } from "@/data/articleImages";
 import { breadcrumbJsonLd, itemListJsonLd, collectionPageJsonLd } from "@/utils/jsonLd";
 
@@ -48,7 +48,7 @@ const ArticlesIndex = () => {
         <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-glow opacity-[0.04] blur-[100px]" />
 
         <div className="relative z-10 container mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-8">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
@@ -58,7 +58,7 @@ const ArticlesIndex = () => {
             </Breadcrumb>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary mb-3 block">Guides & Articles</span>
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
               Best Skills for <span className="text-gradient">Every Use Case</span>
@@ -76,7 +76,7 @@ const ArticlesIndex = () => {
             {articles.map((article, i) => (
               <motion.div
                 key={article.slug}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
               >
@@ -104,7 +104,7 @@ const ArticlesIndex = () => {
                     </p>
                     <div className="flex items-center gap-3 sm:gap-4 mt-3 sm:mt-4 text-[10px] sm:text-xs text-muted-foreground">
                       <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{article.readTime}</span>
-                      <span>{article.skills.length} skills reviewed</span>
+                      <span>{article.skillCount} skills reviewed</span>
                     </div>
                   </div>
                   <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors mt-1 shrink-0 hidden sm:block" />
