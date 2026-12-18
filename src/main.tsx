@@ -1,5 +1,6 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { loadRoute } from "./routes";
 import "./index.css";
 
 const CHUNK_RELOAD_FLAG = "__clawskills_chunk_reload__";
@@ -37,6 +38,16 @@ window.addEventListener("unhandledrejection", (event) => {
 window.sessionStorage.removeItem(CHUNK_RELOAD_FLAG);
 
 const root = document.getElementById("root")!;
-// Keep the prerendered page so the first <Suspense> fallback can show it (see PageLoader in App.tsx).
-window.__PRERENDERED__ = root.querySelector(".prerendered-content")?.innerHTML;
-createRoot(root).render(<App />);
+if (root.hasAttribute("data-ssr")) {
+  // The page was rendered by React at build time (scripts/ssr-inject.mjs) and is already on screen.
+  // Load the route's code and data and the animation features first (all modulepreloaded), so
+  // hydration reuses that DOM in one pass instead of suspending and rebuilding parts of it.
+  Promise.all([
+    loadRoute(window.location.pathname),
+    import("./lib/motionFeatures").then((m) => m.default, () => undefined),
+  ]).then(([, motionFeatures]) => hydrateRoot(root, <App motionFeatures={motionFeatures} />));
+} else {
+  // Keep the prerendered page so the first <Suspense> fallback can show it (see PageLoader in App.tsx).
+  window.__PRERENDERED__ = root.querySelector(".prerendered-content")?.innerHTML;
+  createRoot(root).render(<App />);
+}
