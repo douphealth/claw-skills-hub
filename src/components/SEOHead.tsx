@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { brandTitle } from "@/lib/brandTitle";
 
 interface SEOHeadProps {
   title: string;
@@ -15,6 +16,7 @@ interface SEOHeadProps {
 const SITE_URL = "https://openclaw-skillshub.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
+
 const SEOHead = ({
   title,
   description,
@@ -26,7 +28,7 @@ const SEOHead = ({
   jsonLd,
   noindex = false,
 }: SEOHeadProps) => {
-  const fullTitle = title.includes("ClawSkills") ? title : `${title} | ClawSkills`;
+  const fullTitle = brandTitle(title);
   const safeDesc = description.slice(0, 160);
 
   useEffect(() => {

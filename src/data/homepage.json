@@ -12,7 +12,7 @@
     },
     {
       "question": "How do I install an OpenClaw skill?",
-      "answer": "Install the ClawHub CLI with \"npm i -g clawhub\", then run \"clawhub install @owner/slug\". Name the owner: many slugs are published by more than one account, and a bare slug can fetch a different publisher's code than the one you read about. \"clawhub inspect @owner/slug\" shows a skill's files without installing it."
+      "answer": "Run \"openclaw skills install @owner/slug\" from OpenClaw (check it first with \"openclaw skills verify @owner/slug\"). Name the owner: many slugs are published by more than one account, and a bare slug can fetch a different publisher's code than the one you read about. \"clawhub inspect @owner/slug\" shows a skill's files without installing it."
     },
     {
       "question": "Are OpenClaw skills safe?",

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Terminal, Wrench, Shield, PenLine, Users, ArrowRight } from "lucide-react";
 import { tutorials } from "@/data/tutorials";

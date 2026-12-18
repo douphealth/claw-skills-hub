@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { X, Send, Loader2, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Msg, QUICK_ACTIONS } from "./chat/types";

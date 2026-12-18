@@ -1,11 +1,11 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   Brain, Search, Globe, Cloud, Monitor, ListChecks,
   Megaphone, Code2, BookOpen, HeartPulse, ArrowRight,
 } from "lucide-react";
 import { categories } from "@/data/skills";
-import categoriesBg from "@/assets/categories-bg.jpg";
+import categoriesBg from "@/assets/categories-bg.webp";
 import { categoryPath } from "@/lib/routeUrls";
 
 const iconMap: Record<string, React.ElementType> = {

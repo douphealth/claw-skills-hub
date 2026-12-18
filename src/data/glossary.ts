@@ -27,7 +27,7 @@ export const glossaryEntries: GlossaryEntry[] = [
       },
       {
         heading: "Why Choose OpenClaw?",
-        content: "**Open Source & Community-Driven** — Unlike proprietary agent frameworks, OpenClaw is fully open-source under the MIT license. The community contributes skills, reviews code, and drives the roadmap.\n\n**Production-Ready** — OpenClaw is used by thousands of companies in production, handling millions of agent executions per day. It includes enterprise features like retry logic, circuit breakers, and structured output validation.\n\n**Massive Skill Ecosystem** — With 5,705+ skills indexed in the ClawSkills directory, developers rarely need to build capabilities from scratch. Skills cover categories including AI & LLMs, Web & Frontend, DevOps, Data & Analytics, Security, and more.\n\n**Developer Experience** — Install a skill in seconds, test locally, and deploy to production with zero configuration changes.",
+        content: "**Open Source & Community-Driven** — Unlike proprietary agent frameworks, OpenClaw is fully open-source under the MIT license. The community contributes skills, reviews code, and drives the roadmap.\n\n**Production-Ready** — OpenClaw is used by thousands of companies in production, handling millions of agent executions per day. It includes enterprise features like retry logic, circuit breakers, and structured output validation.\n\n**Massive Skill Ecosystem** — With a large public skill registry on ClawHub, developers rarely need to build capabilities from scratch. Skills cover categories including AI & LLMs, Web & Frontend, DevOps, Data & Analytics, Security, and more.\n\n**Developer Experience** — Install a skill in seconds, test locally, and deploy to production with zero configuration changes.",
       },
     ],
     relatedTerms: ["what-are-openclaw-skills", "openclaw-vs-other-frameworks", "what-is-ai-agent"],
@@ -55,7 +55,7 @@ export const glossaryEntries: GlossaryEntry[] = [
       },
       {
         heading: "Skill Categories",
-        content: "The ClawSkills directory indexes 5,705+ skills across these categories:\n\n- **AI & LLMs** — Prompt engineering, model routing, context management\n- **Web & Frontend** — Component generation, accessibility auditing, performance testing\n- **DevOps & Cloud** — CI/CD automation, infrastructure monitoring, deployment\n- **Data & Analytics** — Data pipelines, visualization, statistical analysis\n- **Security & Privacy** — Vulnerability scanning, compliance checking, secret management\n- **Productivity & Automation** — Email handling, calendar management, document processing",
+        content: "The ClawSkills directory groups documented skills into these categories:\n\n- **AI & LLMs** — Prompt engineering, model routing, context management\n- **Web & Frontend** — Component generation, accessibility auditing, performance testing\n- **DevOps & Cloud** — CI/CD automation, infrastructure monitoring, deployment\n- **Data & Analytics** — Data pipelines, visualization, statistical analysis\n- **Security & Privacy** — Vulnerability scanning, compliance checking, secret management\n- **Productivity & Automation** — Email handling, calendar management, document processing",
       },
       {
         heading: "Building Custom Skills",
@@ -86,7 +86,7 @@ export const glossaryEntries: GlossaryEntry[] = [
       },
       {
         heading: "Key Differentiators",
-        content: "**Ecosystem Size** — OpenClaw's 5,705+ skill directory is one of the larger pre-built capability ecosystems in the AI agent space. This means less custom development and faster time-to-production.\n\n**Security Model** — OpenClaw is the only major framework with built-in security auditing (VirusTotal scanning, community reviews, security badges) for third-party plugins.\n\n**Developer Experience** — Single-command installation (`npx clawhub@latest install`), standardized interfaces, and comprehensive documentation make OpenClaw the most accessible framework for teams of all sizes.\n\n**Production Readiness** — Built-in retry logic, circuit breakers, structured output validation, and observability features make OpenClaw production-ready out of the box.",
+        content: "**Ecosystem Size** — OpenClaw's ClawHub registry is one of the larger pre-built capability ecosystems in the AI agent space. This means less custom development and faster time-to-production.\n\n**Security Model** — OpenClaw is the only major framework with built-in security auditing (VirusTotal scanning, community reviews, security badges) for third-party plugins.\n\n**Developer Experience** — Single-command installation (`npx clawhub@latest install`), standardized interfaces, and comprehensive documentation make OpenClaw the most accessible framework for teams of all sizes.\n\n**Production Readiness** — Built-in retry logic, circuit breakers, structured output validation, and observability features make OpenClaw production-ready out of the box.",
       },
     ],
     relatedTerms: ["what-is-openclaw", "what-are-openclaw-skills"],
@@ -171,7 +171,7 @@ export const glossaryEntries: GlossaryEntry[] = [
       },
       {
         heading: "Building AI Agents with OpenClaw",
-        content: "OpenClaw provides the infrastructure for building, deploying, and managing AI agents:\n\n- **5,705+ indexed skills** give agents specific capabilities without custom code\n- **Skill composition** lets you combine capabilities into complex workflows\n- **Security model** ensures third-party skills are reviewed and safe\n- **Production features** include retry logic, rate limiting, and observability\n\nInstall OpenClaw and start building: `npx clawhub@latest install`",
+        content: "OpenClaw provides the infrastructure for building, deploying, and managing AI agents:\n\n- **Skills from ClawHub** give agents specific capabilities without custom code\n- **Skill composition** lets you combine capabilities into complex workflows\n- **Security model** ensures third-party skills are reviewed and safe\n- **Production features** include retry logic, rate limiting, and observability\n\nInstall OpenClaw and start building: `npx clawhub@latest install`",
       },
     ],
     relatedTerms: ["what-is-openclaw", "what-are-openclaw-skills", "what-is-prompt-chaining"],
@@ -365,18 +365,24 @@ export const glossaryEntries: GlossaryEntry[] = [
   {
     slug: "what-is-clawhub",
     term: "ClawHub",
-    metaTitle: "What Is ClawHub? Skill Registry Explained | ClawSkills",
-    metaDescription: "ClawHub is the official registry for OpenClaw skills: search, install, and publish SKILL.md files. How it works, and how it differs from ClawSkills.",
-    shortDefinition: "ClawHub is the official package registry for OpenClaw skills, providing centralized distribution, versioning, and discovery of SKILL.md-based agent capabilities.",
+    metaTitle: "What Is ClawHub? OpenClaw's Skill Registry Explained",
+    metaDescription: "ClawHub (clawhub.ai) is the public registry for OpenClaw skills and plugins. What it hosts, how to install from it safely, and what its security audits mean.",
+    shortDefinition: "ClawHub (clawhub.ai) is the public registry for OpenClaw skills and plugins. It stores versioned SKILL.md bundles and plugin packages with downloads, stars and security audit results, and OpenClaw installs from it with openclaw skills install @owner/slug.",
     sections: [
-      { heading: "What is ClawHub?", content: "**ClawHub** is the official registry and distribution platform for OpenClaw skills. It serves as the centralized repository where skill authors publish their SKILL.md files and where developers discover and install skills using `npx clawhub@latest install <skill-name>`.\n\nThink of ClawHub as the npm registry for AI agent skills." },
-      { heading: "ClawHub vs ClawSkills", content: "**ClawHub** is the registry — it stores and distributes skills. Think of it as the warehouse.\n\n**ClawSkills** (this site) is the curated directory — we explain, compare and link to skills. Think of it as the buyer's guide.\n\nClawSkills adds skill pages sourced from ClawHub's registry data, suggested skill stacks, comparison tools and editorial guides." },
+      { heading: "What is ClawHub?", content: "**ClawHub** is the public registry for OpenClaw skills and plugins, run by the OpenClaw project at clawhub.ai. Skill authors publish versioned bundles (a `SKILL.md` plus supporting files); users search, inspect and install them.\n\nEach listing shows its publisher, versions and tags such as `latest`, a changelog, files, downloads, stars and a security audit summary, so you can check a skill before your agent runs it." },
+      { heading: "What ClawHub hosts", content: "- **Skills**: versioned text bundles built around `SKILL.md`. Install with `openclaw skills install @owner/slug`.\n\n- **Code plugins**: OpenClaw plugin packages with compatibility metadata. Install with `openclaw plugins install clawhub:<package>` (OpenClaw 2026.11.5 and later also accept the plain package name).\n\n- **Bundle plugins**: packaged plugin bundles, published with `clawhub package publish`." },
+      { heading: "How to install a skill from ClawHub", content: "Use OpenClaw's own commands: they install into the active workspace and remember the source so updates keep working.\n\n`openclaw skills search \"calendar\"` finds skills, `openclaw skills verify @owner/slug` shows ClawHub's audit decision, `openclaw skills install @owner/slug` installs, and `openclaw skills update --all` keeps them current.\n\nAlways include the publisher (`@owner`): several people can publish a skill under the same name. The full walkthrough, with a command builder, is in the [[install guide|/install/]]." },
+      { heading: "ClawHub CLI vs openclaw commands", content: "The separate `clawhub` CLI (`npm i -g clawhub`) is for registry work: `clawhub login`, publishing with `clawhub skill publish`, reading a skill's files with `clawhub inspect @owner/slug --files`, and removing a skill with `clawhub uninstall @owner/slug`. You don't need it just to install skills." },
+      { heading: "What ClawHub's security audits mean", content: "Every release gets an audit status: **Pass** (nothing above low risk found), **Review** (read the findings first), **Warn** (a high-impact concern), **Malicious** (do not install), plus Pending and Error. A separate risk level describes how much power the skill has if used as intended.\n\nClawHub's own docs say audits are strong signals, not a guarantee. Read the findings, the credentials and permissions a skill asks for, and the publisher's history before installing. Our guide to [[auditing a SKILL.md|/articles/how-to-audit-skill-md/]] shows what to look for." },
+      { heading: "ClawHub vs ClawSkills", content: "**ClawHub** is the official registry: it stores and serves skills. **ClawSkills** (this site) is an independent guide: we explain how to install skills from the right publisher, what ClawHub's scans mean, and compare skills. We don't host skills and aren't affiliated with ClawHub or OpenClaw." },
     ],
     relatedTerms: ["what-is-openclaw", "what-are-openclaw-skills", "what-is-skill-md"],
     faqs: [
-      { question: "Is ClawHub free?", answer: "Yes. ClawHub is free to use for both installing and publishing skills. The OpenClaw ecosystem is open-source." },
-      { question: "How do I publish a skill to ClawHub?", answer: "Create a SKILL.md file, test it locally with OpenClaw, then publish using the ClawHub CLI." },
-      { question: "What's the difference between ClawHub and ClawSkills?", answer: "ClawHub is the registry (stores/distributes skills). ClawSkills is the curated directory (reviews, compares, and recommends skills)." },
+      { question: "Is ClawHub free?", answer: "Yes. Browsing, installing and publishing skills on ClawHub is free. Publishing needs a ClawHub account, which you sign in to with GitHub." },
+      { question: "Is ClawHub safe?", answer: "ClawHub audits every release and moderates reported listings, but its own docs say a Pass is not a guarantee. Check the audit status, findings, requested credentials and publisher before installing, and prefer skills whose source repository you can read." },
+      { question: "Is ClawHub the same as OpenClaw?", answer: "No. OpenClaw is the open-source agent you run. ClawHub is the registry it installs skills and plugins from. Both are run by the OpenClaw project." },
+      { question: "How do I publish a skill to ClawHub?", answer: "Install the CLI (npm i -g clawhub), sign in with clawhub login, then run clawhub skill publish <path> on a folder that contains a valid SKILL.md." },
+      { question: "What does clawhub install do?", answer: "clawhub install @owner/slug downloads a skill into a skills folder and records it in .clawhub/lock.json. Inside OpenClaw the docs recommend openclaw skills install instead, so OpenClaw can verify and update the skill later." },
     ],
   },
 

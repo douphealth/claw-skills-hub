@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Clock, BookOpen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -21,7 +21,7 @@ const difficultyColor: Record<string, string> = {
 const TutorialsIndex = () => {
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Tutorials", url: "/tutorials" },
+    { name: "Tutorials", url: "/tutorials/" },
   ]);
 
   const listJsonLd = itemListJsonLd(

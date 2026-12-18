@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -7,13 +7,13 @@ import CommandPalette from "@/components/CommandPalette";
 import logoIcon from "@/assets/logo-icon.png";
 
 const navItems = [
-  { label: "Skills", href: "/skills" },
-  { label: "Install", href: "/install" },
-  { label: "Versions", href: "/versions" },
-  { label: "Articles", href: "/articles" },
-  { label: "Tutorials", href: "/tutorials" },
-  { label: "Glossary", href: "/glossary" },
-  { label: "Pro Bundle", href: "/pro-bundle", highlight: true },
+  { label: "Skills", href: "/skills/" },
+  { label: "Install", href: "/install/" },
+  { label: "Versions", href: "/versions/" },
+  { label: "Articles", href: "/articles/" },
+  { label: "Tutorials", href: "/tutorials/" },
+  { label: "Glossary", href: "/glossary/" },
+  { label: "Pro Bundle", href: "/pro-bundle/", highlight: true },
 ];
 
 const Navbar = () => {

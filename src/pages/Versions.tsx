@@ -1,320 +1,242 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { ExternalLink, Check, X, GitBranch, Download, Users, Package, Star, ChevronDown, ChevronUp, AlertTriangle, ArrowRight, Shield, Zap, Info } from "lucide-react";
+import { useEffect, useMemo, useState, Fragment } from "react";
+import { Link } from "react-router-dom";
+import { Copy, Check, ExternalLink, GitBranch, History, RefreshCw, Terminal, BookOpen } from "lucide-react";
+import {
+  Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { openclawVersions, featureLabels, type OpenClawVersion } from "@/data/versions";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { faqJsonLd } from "@/utils/jsonLd";
+import snapshot from "@/data/openclawReleases.json";
+import guide from "@/data/versionsGuide.json";
+import { breadcrumbJsonLd, faqJsonLd, webPageJsonLd } from "@/utils/jsonLd";
+import { releaseStats, releaseUrl } from "@/lib/releaseStats";
 
-const featureKeys = Object.keys(featureLabels) as (keyof OpenClawVersion["features"])[];
+type Release = (typeof snapshot.releases)[number];
 
-const riskColors: Record<string, string> = {
-  low: "bg-green-500/10 text-green-600 border-green-500/20",
-  medium: "bg-yellow-500/10 text-yellow-600 border-yellow-500/20",
-  high: "bg-red-500/10 text-red-600 border-red-500/20",
-};
+const Rich = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith("`") ? (
+        <code key={i} className="font-mono text-[0.9em] text-primary bg-primary/10 rounded px-1 py-0.5">{part.slice(1, -1)}</code>
+      ) : part.startsWith("**") ? (
+        <strong key={i} className="text-foreground">{part.slice(2, -2)}</strong>
+      ) : (
+        <Fragment key={i}>{part}</Fragment>
+      ),
+    )}
+  </>
+);
 
-const typeColors: Record<string, string> = {
-  stable: "bg-primary/10 text-primary border-primary/20",
-  beta: "bg-yellow-500/10 text-yellow-600 border-yellow-500/20",
-  "pre-release": "bg-muted text-muted-foreground border-border",
-};
+const fmtDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-const versionFaqs = [
-  { question: "How often does OpenClaw release new versions?", answer: "OpenClaw releases frequently — often multiple times per month. Stable releases come alongside beta/pre-release versions for early testing. Check the GitHub releases page for the latest." },
-  { question: "How do I upgrade to the latest version?", answer: "Run `npm install -g openclaw@latest` or `npx clawhub@latest install` to get the newest stable version. Always check the migration notes for breaking changes, especially when jumping multiple versions." },
-  { question: "What was the biggest breaking change recently?", answer: "Version 2026.3.22 was the most migration-heavy release, removing Chrome relay, legacy CLAWDBOT_*/MOLTBOT_* env vars, and the old .moltbot state directory. Run `npx clawhub@latest migrate` to update your config." },
-  { question: "Should I use beta versions in production?", answer: "No. Beta and pre-release versions are for staging and testing only. Always use stable releases (like 2026.3.24) for production environments." },
-  { question: "Where can I find the full changelog?", answer: "The complete changelog is on the OpenClaw GitHub repository at github.com/openclaw/openclaw/blob/main/CHANGELOG.md. Each release tag includes detailed notes and migration guides." },
-];
+interface LiveRelease { version: string; date: string; channel: "stable" | "beta" }
+const LIVE_KEY = "openclaw-releases-live";
+
+/** Ask GitHub for the newest releases so the page is never staler than one visit. */
+function useLiveReleases(): LiveRelease[] | null {
+  const [live, setLive] = useState<LiveRelease[] | null>(() => {
+    try {
+      const cached = sessionStorage.getItem(LIVE_KEY);
+      return cached ? (JSON.parse(cached) as LiveRelease[]) : null;
+    } catch {
+      return null;
+    }
+  });
+  useEffect(() => {
+    if (live) return;
+    const ctrl = new AbortController();
+    fetch("https://api.github.com/repos/openclaw/openclaw/releases?per_page=15", { signal: ctrl.signal, headers: { Accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((rows: { tag_name: string; published_at: string; prerelease: boolean; draft: boolean }[]) => {
+        const parsed = rows
+          .filter((r) => !r.draft && /^v\d{4}\.\d+\.\d+/.test(r.tag_name))
+          .map((r) => ({ version: r.tag_name.slice(1), date: r.published_at.slice(0, 10), channel: r.prerelease ? "beta" as const : "stable" as const }));
+        try { sessionStorage.setItem(LIVE_KEY, JSON.stringify(parsed)); } catch { /* private mode */ }
+        setLive(parsed);
+      })
+      .catch(() => { /* offline or rate-limited: the snapshot still stands */ });
+    return () => ctrl.abort();
+  }, [live]);
+  return live;
+}
 
 const Versions = () => {
-  const [expandedVersion, setExpandedVersion] = useState<string | null>(null);
-  const faq = faqJsonLd(versionFaqs);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const live = useLiveReleases();
+  const stats = useMemo(() => releaseStats(snapshot), []);
+
+  const latestStable = live?.find((r) => r.channel === "stable") ?? stats.latestStable;
+  const latestBeta = live?.find((r) => r.channel === "beta") ?? stats.latestBeta;
+  const known = useMemo(() => new Set(snapshot.releases.map((r) => r.version)), []);
+  const newestKnown = snapshot.releases[0]?.date ?? snapshot.fetched;
+  const newerThanSnapshot = live ? live.filter((r) => !known.has(r.version) && r.date >= newestKnown) : [];
+
+  const stable = snapshot.releases.filter((r) => r.channel === "stable");
+  const rows: Release[] = showAll ? stable : stable.slice(0, 20);
+
+  const copy = (cmd: string) => {
+    navigator.clipboard?.writeText(cmd);
+    setCopied(cmd);
+    setTimeout(() => setCopied(null), 2000);
+  };
+
+  const commands = guide.commands.map((c) => ({ ...c, cmd: c.cmd.replace("{stable}", latestStable.version) }));
+
+  const jsonLd = [
+    breadcrumbJsonLd([{ name: "Home", url: "/" }, { name: "OpenClaw versions", url: "/versions/" }]),
+    webPageJsonLd(guide.title, guide.description, "/versions/"),
+    ...(faqJsonLd(guide.faqs) ? [faqJsonLd(guide.faqs)!] : []),
+  ];
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead
-        title="OpenClaw Version Comparison — All Releases & Migration Guides"
-        description="Compare OpenClaw versions from 2026.2.21 to 2026.3.24. Feature comparison tables, risk levels, breaking changes, migration guides, and direct GitHub links for every release."
-        canonical="https://openclaw-skillshub.com/versions/"
-        jsonLd={faq ? [faq] : []}
-      />
+      <SEOHead title={guide.title} description={guide.description} canonical="https://openclaw-skillshub.com/versions/" jsonLd={jsonLd} />
       <Navbar />
 
-      <main className="pt-24 pb-16">
-        {/* Hero */}
-        <section className="container mx-auto px-4 sm:px-6 mb-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-3xl mx-auto">
-            <Badge variant="outline" className="mb-4 border-primary/40 text-primary">
-              <GitBranch className="w-3 h-3 mr-1" /> {openclawVersions.length} Releases Tracked
-            </Badge>
-            <h1 className="text-3xl sm:text-5xl font-bold text-foreground mb-4">
-              OpenClaw <span className="text-primary">Version Comparison</span>
-            </h1>
-            <p className="text-muted-foreground text-lg mb-6">
-              Compare every release, check migration risk, and find the right version for your setup.
-            </p>
-          </motion.div>
+      <section className="pt-28 pb-10">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem><BreadcrumbPage>OpenClaw versions</BreadcrumbPage></BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <h1 className="mt-8 text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">{guide.h1}</h1>
 
-          {/* Quick recommendation */}
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="max-w-2xl mx-auto">
-            <Card className="border-primary/30 bg-primary/5">
-              <CardContent className="p-4 flex items-start gap-3">
-                <Zap className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <div className="text-sm">
-                  <p className="font-semibold text-foreground mb-1">Recommended: v2026.3.24 (Stable)</p>
-                  <p className="text-muted-foreground">Latest stable with OpenAI-compatible gateway, container CLI, and all recent security fixes. Low migration risk if you're on 2026.3.23+.</p>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </section>
-
-        {/* Timeline Cards */}
-        <section className="container mx-auto px-4 sm:px-6 mb-16">
-          <div className="space-y-4 max-w-4xl mx-auto">
-            {openclawVersions.map((v, i) => (
-              <motion.div
-                key={v.version}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.06 }}
-              >
-                <Card className={`border ${v.isLatest ? "border-primary/50 shadow-lg shadow-primary/10" : "border-border"}`}>
-                  <CardHeader className="pb-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
-                          v{v.version}
-                        </CardTitle>
-                        <Badge variant="outline" className={`text-xs ${typeColors[v.type]}`}>{v.type}</Badge>
-                        <Badge variant="outline" className={`text-xs ${riskColors[v.riskLevel]}`}>
-                          <Shield className="w-3 h-3 mr-1" />{v.riskLevel} risk
-                        </Badge>
-                        {v.isLatest && <Badge className="bg-primary text-primary-foreground text-xs">Latest</Badge>}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-muted-foreground">{new Date(v.releaseDate).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
-                        <a href={v.githubUrl} target="_blank" rel="noopener noreferrer">
-                          <Button variant="outline" size="sm" className="gap-1 text-xs h-7">
-                            <ExternalLink className="w-3 h-3" /> GitHub
-                          </Button>
-                        </a>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    {/* Focus summary */}
-                    <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{v.mainFocus}</p>
-
-                    {/* Stats row */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
-                      {[
-                        { icon: Package, label: "skills", value: v.stats.skills.toLocaleString() },
-                        { icon: Star, label: "MCP servers", value: String(v.stats.mcpServers) },
-                        { icon: Users, label: "contributors", value: v.stats.contributors.toLocaleString() },
-                        { icon: Download, label: "downloads", value: v.stats.downloads },
-                      ].map(({ icon: Icon, label, value }) => (
-                        <div key={label} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                          <Icon className="w-3.5 h-3.5 text-primary" />
-                          <span><strong className="text-foreground">{value}</strong> {label}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Highlights */}
-                    <ul className="space-y-1 mb-3">
-                      {v.highlights.map((h, j) => (
-                        <li key={j} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <ArrowRight className="w-3 h-3 mt-1 text-primary shrink-0" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Breaking changes */}
-                    {v.breakingChanges && (
-                      <>
-                        <button
-                          onClick={() => setExpandedVersion(expandedVersion === v.version ? null : v.version)}
-                          className="flex items-center gap-1.5 text-sm font-medium text-destructive hover:underline mb-2"
-                        >
-                          <AlertTriangle className="w-3.5 h-3.5" />
-                          {v.breakingChanges.length} Breaking Change{v.breakingChanges.length > 1 ? "s" : ""}
-                          {expandedVersion === v.version ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                        </button>
-                        {expandedVersion === v.version && (
-                          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} className="mb-3 pl-4 border-l-2 border-destructive/30">
-                            <ul className="space-y-1">
-                              {v.breakingChanges.map((bc, k) => (
-                                <li key={k} className="text-sm text-muted-foreground">• {bc}</li>
-                              ))}
-                            </ul>
-                            {v.migrationNotes && (
-                              <p className="text-sm text-muted-foreground mt-2 bg-muted/50 rounded p-2">
-                                <strong>Migration:</strong> {v.migrationNotes}
-                              </p>
-                            )}
-                          </motion.div>
-                        )}
-                      </>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="grid sm:grid-cols-3 gap-3" aria-live="polite">
+            <div className="glass rounded-2xl p-5 border-l-4 border-primary">
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">Latest stable</p>
+              <a href={releaseUrl(latestStable.version)} target="_blank" rel="noopener noreferrer" className="text-2xl font-bold text-foreground font-mono hover:text-primary">{latestStable.version}</a>
+              <p className="text-xs text-muted-foreground mt-1">Released {fmtDate(latestStable.date)}</p>
+            </div>
+            <div className="glass rounded-2xl p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Latest beta</p>
+              <a href={releaseUrl(latestBeta.version)} target="_blank" rel="noopener noreferrer" className="text-lg font-bold text-foreground font-mono hover:text-primary break-all">{latestBeta.version}</a>
+              <p className="text-xs text-muted-foreground mt-1">Released {fmtDate(latestBeta.date)}</p>
+            </div>
+            <div className="glass rounded-2xl p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Release pace</p>
+              <p className="text-2xl font-bold text-foreground">{stats.stableLast30}</p>
+              <p className="text-xs text-muted-foreground mt-1">stable releases in the 30 days to {fmtDate(snapshot.fetched)}</p>
+            </div>
           </div>
-        </section>
+          <p className="mt-3 text-xs text-muted-foreground flex items-center gap-1.5">
+            <RefreshCw className="w-3 h-3" />
+            {live
+              ? newerThanSnapshot.length
+                ? `Checked GitHub just now: ${newerThanSnapshot.length} release(s) newer than our table below.`
+                : "Checked GitHub just now: up to date."
+              : `From GitHub releases, ${fmtDate(snapshot.fetched)}.`}{" "}
+            {snapshot.totals.releases} releases ({snapshot.totals.stable} stable) since {fmtDate(snapshot.totals.firstRelease)}.
+          </p>
+        </div>
+      </section>
 
-        {/* Feature Comparison Table */}
-        <section className="container mx-auto px-4 sm:px-6 mb-16">
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground text-center mb-8">
-            Feature <span className="text-primary">Comparison Matrix</span>
-          </h2>
-
-          <Tabs defaultValue="table" className="max-w-6xl mx-auto">
-            <TabsList className="mx-auto w-fit mb-6">
-              <TabsTrigger value="table">Table View</TabsTrigger>
-              <TabsTrigger value="timeline">Timeline View</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="table">
-              <div className="rounded-lg border border-border overflow-hidden">
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow className="bg-muted/50">
-                        <TableHead className="font-semibold text-foreground min-w-[160px] sticky left-0 bg-muted/50 z-10">Feature</TableHead>
-                        {openclawVersions.filter(v => v.type === "stable").map((v) => (
-                          <TableHead key={v.version} className="text-center font-semibold text-foreground min-w-[90px]">
-                            <div className="text-xs">v{v.version}</div>
-                            <div className="text-[10px] font-normal text-muted-foreground">{v.codename}</div>
-                          </TableHead>
-                        ))}
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {featureKeys.map((fk) => (
-                        <TableRow key={fk}>
-                          <TableCell className="font-medium text-foreground text-sm sticky left-0 bg-background z-10">{featureLabels[fk]}</TableCell>
-                          {openclawVersions.filter(v => v.type === "stable").map((v) => (
-                            <TableCell key={v.version} className="text-center">
-                              {v.features[fk] ? (
-                                <Check className="w-4 h-4 text-primary mx-auto" />
-                              ) : (
-                                <X className="w-4 h-4 text-muted-foreground/30 mx-auto" />
-                              )}
-                            </TableCell>
-                          ))}
-                        </TableRow>
-                      ))}
-                      <TableRow className="bg-muted/30">
-                        <TableCell className="font-medium text-foreground text-sm sticky left-0 bg-muted/30 z-10">Risk Level</TableCell>
-                        {openclawVersions.filter(v => v.type === "stable").map((v) => (
-                          <TableCell key={v.version} className="text-center">
-                            <Badge variant="outline" className={`text-[10px] ${riskColors[v.riskLevel]}`}>{v.riskLevel}</Badge>
-                          </TableCell>
-                        ))}
-                      </TableRow>
-                      <TableRow className="bg-muted/30">
-                        <TableCell className="font-medium text-foreground text-sm sticky left-0 bg-muted/30 z-10">Total Skills</TableCell>
-                        {openclawVersions.filter(v => v.type === "stable").map((v) => (
-                          <TableCell key={v.version} className="text-center font-semibold text-foreground text-sm">
-                            {v.stats.skills.toLocaleString()}
-                          </TableCell>
-                        ))}
-                      </TableRow>
-                    </TableBody>
-                  </Table>
-                </div>
-              </div>
-              <p className="text-xs text-muted-foreground text-center mt-3 flex items-center justify-center gap-1">
-                <Info className="w-3 h-3" /> Showing stable releases only. Scroll horizontally on mobile.
-              </p>
-            </TabsContent>
-
-            <TabsContent value="timeline">
-              <div className="relative pl-8 border-l-2 border-primary/20 space-y-8 max-w-3xl mx-auto">
-                {openclawVersions.map((v, i) => (
-                  <motion.div
-                    key={v.version}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.05 }}
-                    className="relative"
-                  >
-                    <div className={`absolute -left-[calc(1rem+5px)] w-3 h-3 rounded-full border-2 ${v.isLatest ? "bg-primary border-primary" : v.type === "stable" ? "bg-background border-primary/40" : "bg-background border-muted-foreground/30"}`} />
-                    <div className="flex flex-wrap items-baseline gap-2 mb-1">
-                      <span className="font-bold text-foreground text-lg">v{v.version}</span>
-                      <Badge variant="outline" className={`text-xs ${typeColors[v.type]}`}>{v.type}</Badge>
-                      <span className="text-sm text-muted-foreground">{new Date(v.releaseDate).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 mb-1">
-                      {featureKeys.filter((fk) => {
-                        const prev = openclawVersions[i + 1];
-                        return v.features[fk] && (!prev || !prev.features[fk]);
-                      }).map((fk) => (
-                        <Badge key={fk} className="bg-primary/10 text-primary text-xs border-primary/20">+ {featureLabels[fk]}</Badge>
-                      ))}
-                    </div>
-                    <p className="text-sm text-muted-foreground">{v.highlights[0]}</p>
-                  </motion.div>
+      <section className="pb-12" aria-labelledby="numbers">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 id="numbers" className="text-2xl font-bold text-foreground mb-3 flex items-center gap-2"><GitBranch className="w-5 h-5 text-primary" /> How OpenClaw version numbers work</h2>
+          <p className="text-muted-foreground leading-relaxed mb-6"><Rich text={guide.versioning} /></p>
+          <div className="overflow-x-auto glass rounded-xl">
+            <table className="w-full text-sm">
+              <caption className="text-left text-xs text-muted-foreground p-3">{guide.channels.caption}</caption>
+              <thead><tr className="border-b border-border">{guide.channels.headers.map((h) => <th key={h} scope="col" className="text-left p-3 font-semibold text-foreground">{h}</th>)}</tr></thead>
+              <tbody>
+                {guide.channels.rows.map((r) => (
+                  <tr key={r[0]} className="border-b border-border/50 last:border-0 align-top">
+                    <th scope="row" className="text-left p-3 font-mono text-primary">{r[0]}</th>
+                    <td className="p-3 text-muted-foreground">{r[1]}</td>
+                    <td className="p-3"><code className="font-mono text-xs text-foreground">{r[2]}</code></td>
+                  </tr>
                 ))}
-              </div>
-            </TabsContent>
-          </Tabs>
-        </section>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-        {/* Upgrade Path */}
-        <section className="container mx-auto px-4 sm:px-6 max-w-3xl mb-16">
-          <h2 className="text-2xl font-bold text-foreground text-center mb-6">
-            Upgrade <span className="text-primary">Decision Guide</span>
-          </h2>
-          <div className="space-y-4">
-            {[
-              { from: "2026.3.23", to: "2026.3.24", risk: "Low", note: "Safe upgrade. Adds OpenAI gateway and container CLI. No breaking changes." },
-              { from: "2026.3.22", to: "2026.3.24", risk: "Low–Medium", note: "Review CSP header changes from 2026.3.23. Clear auth cache after upgrade." },
-              { from: "2026.3.11 or older", to: "2026.3.24", risk: "High", note: "Must run `npx clawhub@latest migrate`. Remove all legacy CLAWDBOT_*/MOLTBOT_* env vars. Update plugins to SDK v2. Test thoroughly in staging first." },
-            ].map((path) => (
-              <Card key={path.from} className="border-border">
-                <CardContent className="p-4">
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <Badge variant="outline" className="text-xs">v{path.from}</Badge>
-                    <ArrowRight className="w-4 h-4 text-primary" />
-                    <Badge className="bg-primary text-primary-foreground text-xs">v{path.to}</Badge>
-                    <Badge variant="outline" className={`text-xs ml-auto ${path.risk.includes("High") ? riskColors.high : path.risk.includes("Medium") ? riskColors.medium : riskColors.low}`}>
-                      {path.risk} risk
-                    </Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">{path.note}</p>
-                </CardContent>
-              </Card>
+      <section className="pb-12" aria-labelledby="commands">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 id="commands" className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2"><Terminal className="w-5 h-5 text-primary" /> Check, update or pin your version</h2>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {commands.map((c) => (
+              <div key={c.task}>
+                <p className="text-xs font-semibold text-muted-foreground mb-1.5">{c.task}</p>
+                <div className="flex items-center gap-2 rounded-lg bg-background/70 border border-border p-3">
+                  <code className="font-mono text-xs sm:text-sm text-foreground flex-1 overflow-x-auto whitespace-nowrap">{c.cmd}</code>
+                  <button onClick={() => copy(c.cmd)} aria-label={`Copy command: ${c.cmd}`} className="text-muted-foreground hover:text-foreground shrink-0">
+                    {copied === c.cmd ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
             ))}
           </div>
-        </section>
+          <p className="text-sm text-muted-foreground mt-4">
+            <code className="font-mono text-primary">openclaw update</code> prepares the new version beside the running one and rolls back automatically if the new Gateway can't start. New install? Start with the <Link to="/articles/openclaw-setup-guide-2026/" className="text-primary hover:underline">setup guide</Link>.
+          </p>
+        </div>
+      </section>
 
-        {/* FAQ */}
-        <section className="container mx-auto px-4 sm:px-6 max-w-3xl mb-16">
-          <h2 className="text-2xl font-bold text-foreground text-center mb-6">Frequently Asked Questions</h2>
-          <Accordion type="single" collapsible className="w-full">
-            {versionFaqs.map((faq, i) => (
-              <AccordionItem key={i} value={`faq-${i}`}>
-                <AccordionTrigger className="text-left text-foreground text-sm">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-sm">{faq.answer}</AccordionContent>
-              </AccordionItem>
+      <section className="pb-12" aria-labelledby="history">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 id="history" className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2"><History className="w-5 h-5 text-primary" /> Stable release history</h2>
+          <div className="overflow-x-auto glass rounded-xl">
+            <table className="w-full text-sm">
+              <caption className="text-left text-xs text-muted-foreground p-3">Stable OpenClaw releases, newest first. Counts are from each release's notes on GitHub; older notes did not list them.</caption>
+              <thead>
+                <tr className="border-b border-border">
+                  {["Version", "Released", "Commits", "Pull requests", "Contributors", "Notes"].map((h) => <th key={h} scope="col" className="text-left p-3 font-semibold text-foreground whitespace-nowrap">{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.version} className="border-b border-border/50 last:border-0">
+                    <th scope="row" className="text-left p-3 font-mono text-foreground whitespace-nowrap">{r.version}</th>
+                    <td className="p-3 text-muted-foreground whitespace-nowrap">{fmtDate(r.date)}</td>
+                    <td className="p-3 text-muted-foreground">{r.commits?.toLocaleString("en-US") ?? "—"}</td>
+                    <td className="p-3 text-muted-foreground">{r.pullRequests?.toLocaleString("en-US") ?? "—"}</td>
+                    <td className="p-3 text-muted-foreground">{r.contributors ?? "—"}</td>
+                    <td className="p-3 whitespace-nowrap">
+                      <a href={r.hasDocsNotes ? `https://docs.openclaw.ai/releases/${r.version}` : releaseUrl(r.version)} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
+                        {r.hasDocsNotes ? "Release notes" : "GitHub"} <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {!showAll && stable.length > rows.length && (
+            <button onClick={() => setShowAll(true)} className="mt-4 text-sm text-primary hover:underline">
+              Show all {stable.length} stable releases
+            </button>
+          )}
+        </div>
+      </section>
+
+      <section className="pb-14" aria-labelledby="faq">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 id="faq" className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2"><BookOpen className="w-5 h-5 text-primary" /> Questions</h2>
+          <div className="space-y-3">
+            {guide.faqs.map((f) => (
+              <div key={f.question} className="glass rounded-xl p-4 sm:p-5">
+                <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2">{f.question}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{f.answer}</p>
+              </div>
             ))}
-          </Accordion>
-        </section>
-      </main>
+          </div>
+          <div className="mt-8 text-xs text-muted-foreground">
+            <p className="font-semibold mb-1">Sources</p>
+            <ul className="space-y-1">
+              {guide.sources.map((s) => (
+                <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary inline-flex items-center gap-1">{s.label} <ExternalLink className="w-3 h-3" /></a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>

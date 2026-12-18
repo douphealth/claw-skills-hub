@@ -1,43 +1,43 @@
-import whatAreSkillsHero from "@/assets/articles/what-are-openclaw-skills-hero.jpg";
-import installSkillsHero from "@/assets/articles/install-openclaw-skills-hero.jpg";
-import securityAuditHero from "@/assets/articles/security-audit-hero.jpg";
-import skillsVsPluginsHero from "@/assets/articles/skills-vs-plugins-vs-mcp-hero.jpg";
-import bestSkills2026Hero from "@/assets/articles/best-skills-2026-hero.jpg";
-import nemoClawHero from "@/assets/articles/nemoclaw-vs-openclaw-hero.jpg";
+import whatAreSkillsHero from "@/assets/articles/what-are-openclaw-skills-hero.webp";
+import installSkillsHero from "@/assets/articles/install-openclaw-skills-hero.webp";
+import securityAuditHero from "@/assets/articles/security-audit-hero.webp";
+import skillsVsPluginsHero from "@/assets/articles/skills-vs-plugins-vs-mcp-hero.webp";
+import bestSkills2026Hero from "@/assets/articles/best-skills-2026-hero.webp";
+import nemoClawHero from "@/assets/articles/nemoclaw-vs-openclaw-hero.webp";
 
 // New unique hero images for every article category
-import bestAiLlmHero from "@/assets/articles/best-ai-llm-hero.jpg";
-import bestSearchResearchHero from "@/assets/articles/best-search-research-hero.jpg";
-import bestWebFrontendHero from "@/assets/articles/best-web-frontend-hero.jpg";
-import bestDevopsCloudHero from "@/assets/articles/best-devops-cloud-hero.jpg";
-import bestBrowserAutomationHero from "@/assets/articles/best-browser-automation-hero.jpg";
-import bestProductivityHero from "@/assets/articles/best-productivity-hero.jpg";
-import bestMarketingSalesHero from "@/assets/articles/best-marketing-sales-hero.jpg";
-import bestCodingAgentsHero from "@/assets/articles/best-coding-agents-hero.jpg";
-import bestNotesPkmHero from "@/assets/articles/best-notes-pkm-hero.jpg";
-import bestHealthFitnessHero from "@/assets/articles/best-health-fitness-hero.jpg";
-import multiAgentHero from "@/assets/articles/multi-agent-orchestration-hero.jpg";
-import bestContentCreatorsHero from "@/assets/articles/best-content-creators-hero.jpg";
-import gettingStartedHero from "@/assets/articles/getting-started-hero.jpg";
-import bestFoundersHero from "@/assets/articles/best-founders-hero.jpg";
-import howToCreateSkillsHero from "@/assets/articles/how-to-create-skills-hero.jpg";
-import gmailSkillHero from "@/assets/articles/gmail-skill-hero.jpg";
-import slackSkillHero from "@/assets/articles/slack-skill-hero.jpg";
-import mcpVsSkillsHero from "@/assets/articles/mcp-vs-skills-hero.jpg";
-import alternativesHero from "@/assets/articles/alternatives-hero.jpg";
+import bestAiLlmHero from "@/assets/articles/best-ai-llm-hero.webp";
+import bestSearchResearchHero from "@/assets/articles/best-search-research-hero.webp";
+import bestWebFrontendHero from "@/assets/articles/best-web-frontend-hero.webp";
+import bestDevopsCloudHero from "@/assets/articles/best-devops-cloud-hero.webp";
+import bestBrowserAutomationHero from "@/assets/articles/best-browser-automation-hero.webp";
+import bestProductivityHero from "@/assets/articles/best-productivity-hero.webp";
+import bestMarketingSalesHero from "@/assets/articles/best-marketing-sales-hero.webp";
+import bestCodingAgentsHero from "@/assets/articles/best-coding-agents-hero.webp";
+import bestNotesPkmHero from "@/assets/articles/best-notes-pkm-hero.webp";
+import bestHealthFitnessHero from "@/assets/articles/best-health-fitness-hero.webp";
+import multiAgentHero from "@/assets/articles/multi-agent-orchestration-hero.webp";
+import bestContentCreatorsHero from "@/assets/articles/best-content-creators-hero.webp";
+import gettingStartedHero from "@/assets/articles/getting-started-hero.webp";
+import bestFoundersHero from "@/assets/articles/best-founders-hero.webp";
+import howToCreateSkillsHero from "@/assets/articles/how-to-create-skills-hero.webp";
+import gmailSkillHero from "@/assets/articles/gmail-skill-hero.webp";
+import slackSkillHero from "@/assets/articles/slack-skill-hero.webp";
+import mcpVsSkillsHero from "@/assets/articles/mcp-vs-skills-hero.webp";
+import alternativesHero from "@/assets/articles/alternatives-hero.webp";
 
 // Comparison article heroes
-import hermesVsOpenclawHero from "@/assets/articles/hermes-vs-openclaw-hero.jpg";
-import paperclipVsOpenclawHero from "@/assets/articles/paperclip-vs-openclaw-hero.jpg";
+import hermesVsOpenclawHero from "@/assets/articles/hermes-vs-openclaw-hero.webp";
+import paperclipVsOpenclawHero from "@/assets/articles/paperclip-vs-openclaw-hero.webp";
 
 // Infographics
-import aiPipelineArchitecture from "@/assets/infographics/ai-pipeline-architecture.jpg";
-import securityAuditChecklist from "@/assets/infographics/security-audit-checklist.jpg";
-import costOptimization from "@/assets/infographics/cost-optimization.jpg";
-import researchWorkflow from "@/assets/infographics/research-workflow.jpg";
-import skillTrustLevels from "@/assets/infographics/skill-trust-levels.jpg";
-import hermesVsOpenclawComparison from "@/assets/infographics/hermes-vs-openclaw-comparison.jpg";
-import paperclipVsOpenclawComparison from "@/assets/infographics/paperclip-vs-openclaw-comparison.jpg";
+import aiPipelineArchitecture from "@/assets/infographics/ai-pipeline-architecture.webp";
+import securityAuditChecklist from "@/assets/infographics/security-audit-checklist.webp";
+import costOptimization from "@/assets/infographics/cost-optimization.webp";
+import researchWorkflow from "@/assets/infographics/research-workflow.webp";
+import skillTrustLevels from "@/assets/infographics/skill-trust-levels.webp";
+import hermesVsOpenclawComparison from "@/assets/infographics/hermes-vs-openclaw-comparison.webp";
+import paperclipVsOpenclawComparison from "@/assets/infographics/paperclip-vs-openclaw-comparison.webp";
 
 export const articleHeroImages: Record<string, string> = {
   // Original articles

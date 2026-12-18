@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight, Terminal, Sparkles, Copy, Check, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-bg.webp";
 import stats from "@/data/proBundleStats.json";
 
-const INSTALL_CLI = "npm i -g clawhub";
+const INSTALL_CLI = "openclaw skills install @owner/slug";
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 const HeroSection = () => {
@@ -57,7 +57,7 @@ const HeroSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.65 }}
+          transition={{ delay: 0.2 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-12 px-4"
         >
           <Link to="/skills/" className="w-full sm:w-auto">
@@ -81,26 +81,26 @@ const HeroSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
+          transition={{ delay: 0.3 }}
           className="glass rounded-xl p-3 sm:p-4 max-w-xl mx-auto group cursor-pointer hover:border-primary/30 transition-colors"
           onClick={handleCopy}
         >
           <div className="flex items-center gap-3">
             <Terminal className="w-4 h-4 text-primary shrink-0" />
             <code className="font-mono text-xs sm:text-sm text-muted-foreground flex-1 text-left overflow-x-auto">
-              <span className="text-primary">npm</span> i -g <span className="text-foreground">clawhub</span>
+              <span className="text-primary">openclaw</span> skills install <span className="text-foreground">@owner/slug</span>
             </code>
-            <button className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
+            <button type="button" aria-label="Copy the install command" className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
               {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />}
             </button>
           </div>
-          <p className="text-[10px] text-muted-foreground/60 mt-1.5 text-center sm:hidden">Tap to copy</p>
+          <p className="text-[10px] text-muted-foreground/70 mt-1.5 text-center">Name the publisher: several people can share a skill name. <Link to="/install/" className="underline hover:text-primary" onClick={(e) => e.stopPropagation()}>Step-by-step</Link></p>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
+          transition={{ delay: 0.35 }}
           className="mt-12 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-3xl mx-auto"
         >
           {[

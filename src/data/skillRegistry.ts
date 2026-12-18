@@ -13,7 +13,7 @@
 import type { Skill } from "./skills";
 
 export interface RegistryListing {
-  /** ClawHub owner handle; install with `clawhub install @owner/slug`. */
+  /** ClawHub owner handle; install with `openclaw skills install @owner/slug`. */
   owner: string;
   displayName: string;
   version: string;
@@ -50,7 +50,7 @@ export interface RegistryProfile {
 export const REGISTRY_CHECKED = "2026-11-25";
 
 export const clawhubUrl = (owner: string, slug: string) => `https://clawhub.ai/${owner}/skills/${slug}`;
-export const installCommand = (owner: string, slug: string) => `clawhub install @${owner}/${slug}`;
+export const installCommand = (owner: string, slug: string) => `openclaw skills install @${owner}/${slug}`;
 
 const installFaq = (slug: string, owners: string[]) => ({
   question: `How do I install ${slug} from ClawHub?`,

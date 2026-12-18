@@ -174,7 +174,7 @@ const ProBundle = () => {
         ogImage={`${SITE_URL}/og-image.png`}
         jsonLd={[
           productJsonLd(available === true),
-          breadcrumbJsonLd([{ name: "Home", url: "/" }, { name: PRODUCT_NAME, url: "/pro-bundle" }]),
+          breadcrumbJsonLd([{ name: "Home", url: "/" }, { name: PRODUCT_NAME, url: "/pro-bundle/" }]),
           faqJsonLd(faqs),
         ]}
       />

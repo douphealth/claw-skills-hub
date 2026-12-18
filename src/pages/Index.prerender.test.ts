@@ -13,6 +13,10 @@ const renderRoute = (route = "") => {
     copyFileSync(".prerender-data.json", join(fixture, ".prerender-data.json"));
     copyFileSync("src/data/proBundleStats.json", join(fixture, "src/data/proBundleStats.json"));
     copyFileSync("src/data/homepage.json", join(fixture, "src/data/homepage.json"));
+    copyFileSync("src/data/latestRelease.json", join(fixture, "src/data/latestRelease.json"));
+    copyFileSync("src/data/installGuide.json", join(fixture, "src/data/installGuide.json"));
+    copyFileSync("src/data/openclawReleases.json", join(fixture, "src/data/openclawReleases.json"));
+    copyFileSync("src/data/versionsGuide.json", join(fixture, "src/data/versionsGuide.json"));
     copyFileSync("index.html", join(fixture, "dist/index.html"));
     execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 15000 });
     return readFileSync(join(fixture, "dist", route, "index.html"), "utf8");
@@ -53,7 +57,7 @@ it("prerenders /methodology/ as sources-and-limits, with the Trust Score formula
   expect(html).toContain("<title>How ClawSkills Checks OpenClaw Skills — Sources and Limits</title>");
   expect(html).toContain('<link rel="canonical" href="https://openclaw-skillshub.com/methodology/"');
   expect(html).toContain("The Trust Score has been retired");
-  expect(html).toContain("clawhub install @owner/slug");
+  expect(html).toContain("openclaw skills install @owner/slug");
   for (const gone of ["normalised against a 60-point maximum", "Trust Score Methodology", "aggregateRating", "ratingValue", "5,705"]) {
     expect(html).not.toContain(gone);
   }

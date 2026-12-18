@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Star, Shield, ShieldCheck, ShieldAlert, ArrowRight, Search, GitCompare } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -51,8 +51,8 @@ const SkillCompare = () => {
 
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Skills", url: "/skills" },
-    { name: "Compare", url: "/skills/compare" },
+    { name: "Skills", url: "/skills/" },
+    { name: "Compare", url: "/skills/compare/" },
   ]);
 
   const title = skillA && skillB

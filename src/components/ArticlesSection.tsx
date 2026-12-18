@@ -1,11 +1,29 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Clock, TrendingUp, ArrowRight } from "lucide-react";
 import { articles } from "@/data/articles";
 import { articleHeroImages } from "@/data/articleImages";
 
+/** Guides readers find most from search (GSC, Sep–Dec 2026), shown first. */
+const HOMEPAGE_ARTICLES = [
+  "best-openclaw-skills-2026",
+  "openclaw-skills-vs-plugins-vs-mcp",
+  "how-to-audit-skill-md",
+  "best-openclaw-skills-for-developers",
+  "best-coding-agent-skills-openclaw",
+  "openclaw-setup-guide-2026",
+  "openclaw-gmail-skill",
+  "paperclip-vs-openclaw",
+  "best-web-frontend-skills-openclaw",
+];
+
+const picked = HOMEPAGE_ARTICLES.map((slug) => articles.find((a) => a.slug === slug)).filter(
+  (a): a is (typeof articles)[number] => Boolean(a),
+);
+const homepageArticles = picked.length >= 5 ? picked : articles.slice(0, 9);
+
 const ArticlesSection = () => {
-  const [featured, ...rest] = articles;
+  const [featured, ...rest] = homepageArticles;
   const heroImg = articleHeroImages[featured.slug];
 
   return (
@@ -18,9 +36,9 @@ const ArticlesSection = () => {
           className="text-center mb-10 sm:mb-16"
         >
           <span className="text-xs font-semibold uppercase tracking-widest text-primary mb-3 block">Guides & Articles</span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4">Best Skills for Every Use Case</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4">Guides people read most</h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto">
-            In-depth reviews and curated lists to help you find exactly what you need.
+            Setup, security and skill picks, checked against the official OpenClaw and ClawHub docs.
           </p>
         </motion.div>
 
@@ -97,7 +115,7 @@ const ArticlesSection = () => {
 
         <div className="text-center mt-8 sm:mt-10">
           <Link to="/articles/" className="text-sm text-primary hover:underline inline-flex items-center gap-1">
-            View all articles <ArrowRight className="w-3.5 h-3.5" />
+            View all {articles.length} articles <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>

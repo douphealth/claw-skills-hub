@@ -17,6 +17,10 @@ it("prerenders guide articles with takeaways, tables, FAQ questions and only res
     copyFileSync(".prerender-data.json", join(fixture, ".prerender-data.json"));
     copyFileSync("src/data/proBundleStats.json", join(fixture, "src/data/proBundleStats.json"));
     copyFileSync("src/data/homepage.json", join(fixture, "src/data/homepage.json"));
+    copyFileSync("src/data/latestRelease.json", join(fixture, "src/data/latestRelease.json"));
+    copyFileSync("src/data/installGuide.json", join(fixture, "src/data/installGuide.json"));
+    copyFileSync("src/data/openclawReleases.json", join(fixture, "src/data/openclawReleases.json"));
+    copyFileSync("src/data/versionsGuide.json", join(fixture, "src/data/versionsGuide.json"));
     copyFileSync("index.html", join(fixture, "dist/index.html"));
     execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 15000, env: { ...process.env, PRO_BUNDLE_LIVE: "" } });
     const guides = (JSON.parse(readFileSync(".prerender-data.json", "utf8")) as { articles: Article[] }).articles.filter(a => a.guide);

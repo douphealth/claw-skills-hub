@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Download, FileText, FileJson, FileCode, File, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Skill } from "@/data/skills";

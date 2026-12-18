@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Clock, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -15,7 +15,7 @@ import { breadcrumbJsonLd, itemListJsonLd, collectionPageJsonLd } from "@/utils/
 const ArticlesIndex = () => {
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Articles", url: "/articles" },
+    { name: "Articles", url: "/articles/" },
   ]);
 
   const listJsonLd = itemListJsonLd(
@@ -29,7 +29,7 @@ const ArticlesIndex = () => {
   const pageJsonLd = collectionPageJsonLd(
     "OpenClaw Skills Articles & Reviews",
     "In-depth curated lists, reviews, and comparisons to help you find the right OpenClaw skills for AI, DevOps, productivity, and more.",
-    "/articles",
+    "/articles/",
     articles.length
   );
 

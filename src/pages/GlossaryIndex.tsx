@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { BookOpen, ArrowRight } from "lucide-react";
 import {
   Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator,
@@ -13,7 +13,7 @@ import { breadcrumbJsonLd } from "@/utils/jsonLd";
 const GlossaryIndex = () => {
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Glossary", url: "/glossary" },
+    { name: "Glossary", url: "/glossary/" },
   ]);
 
   return (
