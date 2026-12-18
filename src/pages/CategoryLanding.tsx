@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Search, Star, Shield, ShieldCheck, ShieldAlert, ArrowRight } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Input } from "@/components/ui/input";
@@ -51,7 +51,7 @@ const CategoryLanding = () => {
 
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Skills", url: "/skills" },
+    { name: "Skills", url: "/skills/" },
     { name: category.name, url: categoryPath(category.slug) },
   ]);
 

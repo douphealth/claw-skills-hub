@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { BookOpen, ArrowRight } from "lucide-react";
 import {
   Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator,
@@ -32,7 +32,7 @@ const GlossaryPage = () => {
   const fJsonLd = faqJsonLd(entry.faqs);
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Glossary", url: "/glossary" },
+    { name: "Glossary", url: "/glossary/" },
     { name: entry.term, url: `/glossary/${entry.slug}` },
   ]);
   const dtJsonLd = definedTermJsonLd(entry.term, entry.shortDefinition, `/glossary/${entry.slug}`);
@@ -92,9 +92,11 @@ const GlossaryPage = () => {
                 {section.content.split("\n\n").map((p, j) => (
                   <p key={j} dangerouslySetInnerHTML={{
                     __html: p
+                      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                      .replace(/^- /, "• ")
                       .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
                       .replace(/`(.*?)`/g, '<code class="font-mono text-sm text-primary bg-primary/10 px-1.5 py-0.5 rounded">$1</code>')
-                      .replace(/- \*\*(.*?)\*\*/g, '• <strong class="text-foreground">$1</strong>')
+                      .replace(/\[\[([^|\]]+)\|(\/[^\]]*)\]\]/g, '<a href="$2" class="text-primary hover:underline">$1</a>')
                   }} />
                 ))}
               </div>

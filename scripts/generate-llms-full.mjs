@@ -65,21 +65,22 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('- Name: ClawSkills');
   lines.push(`- URL: ${BASE_URL}`);
   lines.push('- Purpose: Independent guides to OpenClaw skills: owner-specific install commands, ClawHub security scans explained, tutorials');
-  lines.push('- Install a skill: `npm i -g clawhub`, then `clawhub install @owner/slug` (several publishers can share a slug, so name the owner)');
+  lines.push('- Install a skill: `openclaw skills install @owner/slug` (several publishers can share a slug, so name the owner)');
   lines.push('- Independent and unaffiliated with OpenClaw.');
   lines.push('');
   lines.push('## Quick Facts');
-  lines.push('- Framework: OpenClaw (open-source, MIT license, 150K+ GitHub stars)');
-  lines.push('- Supported OS: macOS, Linux, Windows WSL');
+  lines.push('- Framework: OpenClaw (open-source, MIT license, 390K+ GitHub stars as of December 2026; date-based releases such as 2026.12.14)');
+  lines.push('- Supported OS: macOS, Linux, Windows (PowerShell installer or WSL2). Node 24.16+ or 26.1+ for npm installs.');
   lines.push('- Supported LLMs: OpenAI, Anthropic, Google, Mistral, Cohere, Ollama');
   lines.push('- Status labels: Verified, Community, Unreviewed (as recorded in each skill\'s data)');
   lines.push('');
-  lines.push('## Install Guide (4 steps)');
-  lines.push('1. Install Node.js and npm.');
-  lines.push('2. Run `npm i -g clawhub` (or `pnpm add -g clawhub`), then `clawhub --help` to check it works.');
-  lines.push('3. Look at a skill before installing: `clawhub inspect @owner/slug`.');
-  lines.push('4. Install it: `clawhub install @owner/slug` — e.g. `clawhub install @ivangdavila/pdf-generator`. It is extracted into `skills/<slug>` under your working directory.');
-  lines.push('Source: ClawHub CLI docs, https://github.com/openclaw/clawhub/blob/main/docs/cli.md');
+  lines.push('## Install Guide (5 steps)');
+  lines.push('1. Install OpenClaw: `curl -fsSL https://openclaw.ai/install.sh | bash` (macOS/Linux/WSL2) or `iwr -useb https://openclaw.ai/install.ps1 | iex` (Windows PowerShell), then `openclaw onboard --install-daemon`.');
+  lines.push('2. Find a skill: `openclaw skills search "pdf"`. Note the publisher: several can share a slug.');
+  lines.push('3. Read its files: `clawhub inspect @owner/slug --files` (ClawHub CLI: `npm i -g clawhub`).');
+  lines.push('4. Check ClawHub\'s scan: `openclaw skills verify @owner/slug`.');
+  lines.push('5. Install it: `openclaw skills install @owner/slug` — e.g. `openclaw skills install @ivangdavila/pdf-generator`. It goes into the active workspace `skills/` folder (`--global` for the shared folder). Confirm with `openclaw skills check`.');
+  lines.push('Sources: https://docs.openclaw.ai/cli/skills and https://github.com/openclaw/clawhub/blob/main/docs/quickstart.md');
   lines.push('Troubleshooting: if you get "clawhub: command not found", run it via `npx clawhub@latest` instead of the global binary, or add npm\'s global bin folder to your PATH. On Windows, use PowerShell or Windows WSL with Node.js v18+.');
   lines.push('');
   lines.push('## How skill data is checked');
@@ -99,7 +100,7 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
       lines.push(`### ${s.name} (slug: ${s.slug})`);
       lines.push(`- **Description**: ${s.description}`);
       for (const l of s.registry.listings) {
-        lines.push(`- **@${l.owner}** — ${l.displayName} v${l.version}; ${l.downloads.toLocaleString('en-US')} downloads, ${l.installs.toLocaleString('en-US')} installs (ClawHub, ${s.registry.checked}). Install: \`clawhub install @${l.owner}/${s.slug}\`. Needs: ${l.requires.join('; ')}.`);
+        lines.push(`- **@${l.owner}** — ${l.displayName} v${l.version}; ${l.downloads.toLocaleString('en-US')} downloads, ${l.installs.toLocaleString('en-US')} installs (ClawHub, ${s.registry.checked}). Install: \`openclaw skills install @${l.owner}/${s.slug}\`. Needs: ${l.requires.join('; ')}.`);
       }
       lines.push(`- **URL**: ${BASE_URL}/skills/${s.categorySlug}/${s.slug}/`);
       lines.push('');

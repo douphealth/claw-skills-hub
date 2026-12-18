@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Terminal, Shield, ShieldCheck, ShieldAlert, Star, Clock, User, ArrowRight, Copy, Check, Monitor, Wrench, GitBranch, Cpu, Download, Zap, Target, AlertTriangle, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -64,7 +64,7 @@ const SkillDetail = () => {
   const sJsonLd = skillJsonLd(skill);
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Skills", url: "/skills" },
+    { name: "Skills", url: "/skills/" },
     ...(category ? [{ name: category.name, url: categoryPath(category.slug) }] : []),
     { name: skill.name, url: currentSkillPath },
   ]);
@@ -74,7 +74,7 @@ const SkillDetail = () => {
 
   const relatedLinks = [
     { title: `Browse all ${skill.category} skills`, url: categoryPath(skill.categorySlug), description: `See all skills in the ${skill.category} category` },
-    { title: "Install Center", url: "/install", description: "Platform-specific setup guides for OpenClaw" },
+    { title: "Install Center", url: "/install/", description: "Platform-specific setup guides for OpenClaw" },
     { title: "How we check skills", url: "/methodology/", description: "Where skill data on this site comes from, and its limits" },
     ...related.slice(0, 3).map((r) => ({
       title: `${r.name} (Alternative)`,

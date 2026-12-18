@@ -1,26 +1,27 @@
 # OpenClaw Complete Skill Catalog & Knowledge Base
-> Last updated: 2026-12-10
+> Last updated: 2026-12-18
 > Skill profiles checked against the ClawHub registry: 10 | Categories: 10 | Articles: 46 | Tutorials: 5 | Glossary terms: 20
 
 ## Site Information
 - Name: ClawSkills
 - URL: https://openclaw-skillshub.com
 - Purpose: Independent guides to OpenClaw skills: owner-specific install commands, ClawHub security scans explained, tutorials
-- Install a skill: `npm i -g clawhub`, then `clawhub install @owner/slug` (several publishers can share a slug, so name the owner)
+- Install a skill: `openclaw skills install @owner/slug` (several publishers can share a slug, so name the owner)
 - Independent and unaffiliated with OpenClaw.
 
 ## Quick Facts
-- Framework: OpenClaw (open-source, MIT license, 150K+ GitHub stars)
-- Supported OS: macOS, Linux, Windows WSL
+- Framework: OpenClaw (open-source, MIT license, 390K+ GitHub stars as of December 2026; date-based releases such as 2026.12.14)
+- Supported OS: macOS, Linux, Windows (PowerShell installer or WSL2). Node 24.16+ or 26.1+ for npm installs.
 - Supported LLMs: OpenAI, Anthropic, Google, Mistral, Cohere, Ollama
 - Status labels: Verified, Community, Unreviewed (as recorded in each skill's data)
 
-## Install Guide (4 steps)
-1. Install Node.js and npm.
-2. Run `npm i -g clawhub` (or `pnpm add -g clawhub`), then `clawhub --help` to check it works.
-3. Look at a skill before installing: `clawhub inspect @owner/slug`.
-4. Install it: `clawhub install @owner/slug` — e.g. `clawhub install @ivangdavila/pdf-generator`. It is extracted into `skills/<slug>` under your working directory.
-Source: ClawHub CLI docs, https://github.com/openclaw/clawhub/blob/main/docs/cli.md
+## Install Guide (5 steps)
+1. Install OpenClaw: `curl -fsSL https://openclaw.ai/install.sh | bash` (macOS/Linux/WSL2) or `iwr -useb https://openclaw.ai/install.ps1 | iex` (Windows PowerShell), then `openclaw onboard --install-daemon`.
+2. Find a skill: `openclaw skills search "pdf"`. Note the publisher: several can share a slug.
+3. Read its files: `clawhub inspect @owner/slug --files` (ClawHub CLI: `npm i -g clawhub`).
+4. Check ClawHub's scan: `openclaw skills verify @owner/slug`.
+5. Install it: `openclaw skills install @owner/slug` — e.g. `openclaw skills install @ivangdavila/pdf-generator`. It goes into the active workspace `skills/` folder (`--global` for the shared folder). Confirm with `openclaw skills check`.
+Sources: https://docs.openclaw.ai/cli/skills and https://github.com/openclaw/clawhub/blob/main/docs/quickstart.md
 Troubleshooting: if you get "clawhub: command not found", run it via `npx clawhub@latest` instead of the global binary, or add npm's global bin folder to your PATH. On Windows, use PowerShell or Windows WSL with Node.js v18+.
 
 ## How skill data is checked
@@ -35,12 +36,12 @@ Skills for integrating large language models, prompt engineering, and AI-powered
 
 ### LLM Router (slug: llm-router)
 - **Description**: The llm-router skill on ClawHub (@baofeng-tech) routes model calls through AIsa's API, with a focus on Chinese models such as Qwen. Needs python3 and an AISA_API_KEY.
-- **@baofeng-tech** — LLM Router v1.0.0; 1,047 downloads, 18 installs (ClawHub, 2026-11-25). Install: `clawhub install @baofeng-tech/llm-router`. Needs: python3; An AISA_API_KEY for AIsa's hosted API.
+- **@baofeng-tech** — LLM Router v1.0.0; 1,047 downloads, 18 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @baofeng-tech/llm-router`. Needs: python3; An AISA_API_KEY for AIsa's hosted API.
 - **URL**: https://openclaw-skillshub.com/skills/ai-llms/llm-router/
 
 ### Vision Analyzer (slug: vision-analyzer)
 - **Description**: The vision-analyzer skill on ClawHub (@kawummuwe-stack) describes images with the Kimi K2.5 model on Ollama Cloud. Needs python3 and an OLLAMA_API_KEY.
-- **@kawummuwe-stack** — Vision Analyzer v1.0.1; 1,053 downloads, 19 installs (ClawHub, 2026-11-25). Install: `clawhub install @kawummuwe-stack/vision-analyzer`. Needs: python3; An Ollama API key in OLLAMA_API_KEY.
+- **@kawummuwe-stack** — Vision Analyzer v1.0.1; 1,053 downloads, 19 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @kawummuwe-stack/vision-analyzer`. Needs: python3; An Ollama API key in OLLAMA_API_KEY.
 - **URL**: https://openclaw-skillshub.com/skills/ai-llms/vision-analyzer/
 
 ## Search & Research (253 skills)
@@ -48,15 +49,15 @@ Deep research, web scraping, academic search, and knowledge synthesis skills.
 
 ### Deep Research (slug: deep-research)
 - **Description**: Two deep-research skills on ClawHub: @9438190's seven-stage report workflow (Chinese) and @samber's cited, multi-source research skill (English, 11 research types).
-- **@9438190** — Deep Research v1.0.0; 2,613 downloads, 13 installs (ClawHub, 2026-11-25). Install: `clawhub install @9438190/deep-research`. Needs: Web search and page-fetch tools available to your agent.
-- **@samber** — deep-research v1.2.0; 819 downloads, 5 installs (ClawHub, 2026-11-25). Install: `clawhub install @samber/deep-research`. Needs: Internet access (web search and page fetching); curl; pandoc and md-to-pdf only for the optional PDF export.
+- **@9438190** — Deep Research v1.0.0; 2,613 downloads, 13 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @9438190/deep-research`. Needs: Web search and page-fetch tools available to your agent.
+- **@samber** — deep-research v1.2.0; 819 downloads, 5 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @samber/deep-research`. Needs: Internet access (web search and page fetching); curl; pandoc and md-to-pdf only for the optional PDF export.
 - **URL**: https://openclaw-skillshub.com/skills/search-research/deep-research/
 
 ### Knowledge Graph (slug: knowledge-graph)
 - **Description**: Three ClawHub skills use the knowledge-graph slug. @safatinaztepe's (257 installs) keeps agent memory as JSON facts with a Python script; @paudyyin's adds OWL reasoning and SPARQL.
-- **@safatinaztepe** — Knowledge Graph v1.0.0; 7,837 downloads, 257 installs (ClawHub, 2026-11-25). Install: `clawhub install @safatinaztepe/knowledge-graph`. Needs: python3.
-- **@paudyyin** — knowledge-graph v1.0.0; 548 downloads, 0 installs (ClawHub, 2026-11-25). Install: `clawhub install @paudyyin/knowledge-graph`. Needs: python3.
-- **@thcjp** — 图谱 v1.0.1; 537 downloads, 1 installs (ClawHub, 2026-11-25). Install: `clawhub install @thcjp/knowledge-graph`. Needs: An API key in an environment variable named API_KEY (the service is not named).
+- **@safatinaztepe** — Knowledge Graph v1.0.0; 7,837 downloads, 257 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @safatinaztepe/knowledge-graph`. Needs: python3.
+- **@paudyyin** — knowledge-graph v1.0.0; 548 downloads, 0 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @paudyyin/knowledge-graph`. Needs: python3.
+- **@thcjp** — 图谱 v1.0.1; 537 downloads, 1 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @thcjp/knowledge-graph`. Needs: An API key in an environment variable named API_KEY (the service is not named).
 - **URL**: https://openclaw-skillshub.com/skills/search-research/knowledge-graph/
 
 ## Web & Frontend Dev (202 skills)
@@ -67,12 +68,12 @@ Infrastructure management, CI/CD, container orchestration, and cloud provider sk
 
 ### Vercel Deploy (slug: vercel-deploy)
 - **Description**: The vercel-deploy skill on ClawHub (@alexbloch-ia) diagnoses Vercel deploys that fail quietly: BLOCKED prod, vercel.json errors, static-export 404s and the 4.5 MB limit.
-- **@alexbloch-ia** — Vercel Deploy — BLOCKED, failed & 404 deploys, 4.5 MB limit v1.0.1; 389 downloads, 0 installs (ClawHub, 2026-11-25). Install: `clawhub install @alexbloch-ia/vercel-deploy`. Needs: The vercel CLI, curl and python3; A VERCEL_TOKEN scoped to one team, passed as an environment variable.
+- **@alexbloch-ia** — Vercel Deploy — BLOCKED, failed & 404 deploys, 4.5 MB limit v1.0.1; 389 downloads, 0 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @alexbloch-ia/vercel-deploy`. Needs: The vercel CLI, curl and python3; A VERCEL_TOKEN scoped to one team, passed as an environment variable.
 - **URL**: https://openclaw-skillshub.com/skills/devops-cloud/vercel-deploy/
 
 ### Data Pipeline (slug: data-pipeline)
 - **Description**: The data-pipeline skill on ClawHub (@pagoda111king) is a JavaScript library for chaining filter, map, group, sort and dedup stages over in-memory data, with retries and metrics.
-- **@pagoda111king** — Data Pipeline v1.1.0; 1,223 downloads, 23 installs (ClawHub, 2026-11-25). Install: `clawhub install @pagoda111king/data-pipeline`. Needs: Node.js.
+- **@pagoda111king** — Data Pipeline v1.1.0; 1,223 downloads, 23 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @pagoda111king/data-pipeline`. Needs: Node.js.
 - **URL**: https://openclaw-skillshub.com/skills/devops-cloud/data-pipeline/
 
 ## Browser & Automation (139 skills)
@@ -80,7 +81,7 @@ Browser control, web scraping, form filling, and UI testing automation.
 
 ### PDF Generator (slug: pdf-generator)
 - **Description**: ClawHub's most-downloaded pdf-generator skill (@ivangdavila): guidance for making PDFs from Markdown, HTML, data or code with pandoc, WeasyPrint, ReportLab or fpdf2.
-- **@ivangdavila** — Pdf Generator v1.0.1; 14,071 downloads, 417 installs (ClawHub, 2026-11-25). Install: `clawhub install @ivangdavila/pdf-generator`. Needs: No API keys or binaries declared; Whichever PDF library you choose (for example pandoc or WeasyPrint) installed where your agent runs code; Declared for Linux, macOS and Windows.
+- **@ivangdavila** — Pdf Generator v1.0.1; 14,071 downloads, 417 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @ivangdavila/pdf-generator`. Needs: No API keys or binaries declared; Whichever PDF library you choose (for example pandoc or WeasyPrint) installed where your agent runs code; Declared for Linux, macOS and Windows.
 - **URL**: https://openclaw-skillshub.com/skills/browser-automation/pdf-generator/
 
 ## Productivity & Tasks (135 skills)
@@ -91,7 +92,7 @@ Email campaigns, social media management, analytics, and sales pipeline skills.
 
 ### Social Media Manager (slug: social-media-manager)
 - **Description**: The social-media-manager skill on ClawHub (@tryan310) drafts and schedules posts to TikTok, Instagram, X, LinkedIn and more through the Postiz API. Needs a Postiz API key.
-- **@tryan310** — Social Media Manager v1.1.0; 3,305 downloads, 84 installs (ClawHub, 2026-11-25). Install: `clawhub install @tryan310/social-media-manager`. Needs: A Postiz account with your social profiles connected; A Postiz API key; Access to an image-generation model for visuals.
+- **@tryan310** — Social Media Manager v1.1.0; 3,305 downloads, 84 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @tryan310/social-media-manager`. Needs: A Postiz account with your social profiles connected; A Postiz API key; Access to an image-generation model for visuals.
 - **URL**: https://openclaw-skillshub.com/skills/marketing-sales/social-media-manager/
 
 ## Coding Agents & IDEs (133 skills)
@@ -99,8 +100,8 @@ Code generation, refactoring, IDE integrations, and developer tooling skills.
 
 ### GitHub Manager (slug: github-manager)
 - **Description**: Two ClawHub skills use the github-manager slug: @shiiyyo's AutoGitHub (repo, PR and deploy commands) and @thcjp's batch issue/PR manager. Both are documented in Chinese.
-- **@shiiyyo** — AutoGitHub v1.0.0; 1,487 downloads, 40 installs (ClawHub, 2026-11-25). Install: `clawhub install @shiiyyo/github-manager`. Needs: A GitHub personal access token with repo scope; Your GitHub username.
-- **@thcjp** — github-manager v1.0.0; 218 downloads, 0 installs (ClawHub, 2026-11-25). Install: `clawhub install @thcjp/github-manager`. Needs: The GitHub CLI (`gh`) signed in to your account.
+- **@shiiyyo** — AutoGitHub v1.0.0; 1,487 downloads, 40 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @shiiyyo/github-manager`. Needs: A GitHub personal access token with repo scope; Your GitHub username.
+- **@thcjp** — github-manager v1.0.0; 218 downloads, 0 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @thcjp/github-manager`. Needs: The GitHub CLI (`gh`) signed in to your account.
 - **URL**: https://openclaw-skillshub.com/skills/coding-agents/github-manager/
 
 ## Notes & PKM (100 skills)
@@ -108,7 +109,7 @@ Personal knowledge management, note-taking apps, and second brain tools.
 
 ### Logseq Bridge (slug: logseq-bridge)
 - **Description**: The logseq-bridge skill on ClawHub (@ham-5on, v2.0.0) lets an agent read and write your Logseq journals and pages as local Markdown files, with no plugin or API.
-- **@ham-5on** — Logseq Bridge v2.0.0; 926 downloads, 14 installs (ClawHub, 2026-11-25). Install: `clawhub install @ham-5on/logseq-bridge`. Needs: Logseq installed and opened at least once; Read/write access to your graph folder, set in an LQ environment variable.
+- **@ham-5on** — Logseq Bridge v2.0.0; 926 downloads, 14 installs (ClawHub, 2026-11-25). Install: `openclaw skills install @ham-5on/logseq-bridge`. Needs: Logseq installed and opened at least once; Read/write access to your graph folder, set in an LQ environment variable.
 - **URL**: https://openclaw-skillshub.com/skills/notes-pkm/logseq-bridge/
 
 ## Health & Fitness (55 skills)
@@ -123,18 +124,18 @@ Health tracking, workout planning, nutrition analysis, and wellness automation.
 - [6 Best Browser & Automation Skills for OpenClaw in 2026](https://openclaw-skillshub.com/articles/best-browser-automation-skills-openclaw): Automate web tasks with OpenClaw. Browser control, form filling, screenshots, PDF generation, email automation, and E2E testing.
 - [9 Best Productivity & Task Management Skills for OpenClaw in 2026](https://openclaw-skillshub.com/articles/best-productivity-skills-openclaw): Notion, Linear, Todoist, Slack, Calendar, WhatsApp, and more. The best OpenClaw productivity skills for teams and individuals.
 - [6 Best Marketing & Sales Skills for OpenClaw in 2026](https://openclaw-skillshub.com/articles/best-marketing-sales-skills-openclaw): Analytics, social media, SEO, email campaigns, lead scoring, and CRM. The best OpenClaw skills for marketing and sales teams.
-- [6 Best Coding Agent & IDE Skills for OpenClaw in 2026](https://openclaw-skillshub.com/articles/best-coding-agent-skills-openclaw): GitHub management, AI code review, refactoring, debugging, test generation, and documentation. The best OpenClaw skills for developers.
+- [OpenClaw coding-agent Skill: Enable It, Connect Claude Code, Codex or OpenCode, and 6 Safe Workflows](https://openclaw-skillshub.com/articles/best-coding-agent-skills-openclaw): Enable OpenClaw's bundled coding-agent skill with one config line, connect Claude Code, Codex or OpenCode, and delegate six coding workflows safely.
 - [5 Best Notes & PKM Skills for OpenClaw in 2026](https://openclaw-skillshub.com/articles/best-notes-pkm-skills-openclaw): Obsidian, Roam, Logseq, Zettelkasten, and bookmark management. The best OpenClaw skills for personal knowledge management.
 - [OpenClaw Personal Trainer: 4 Health & Fitness Skills](https://openclaw-skillshub.com/articles/best-health-fitness-skills-openclaw): Build a progressive overload tracker and AI workout workflow with four OpenClaw health and fitness skills for training, nutrition, sleep, and recovery.
 - [How to Build Multi-Agent AI Systems with OpenClaw](https://openclaw-skillshub.com/articles/multi-agent-orchestration-guide): Learn to build multi-agent AI systems with OpenClaw. Coordinate specialist agents, manage handoffs, and run parallel workstreams.
 - [Best OpenClaw Skills for Content Creators in 2026](https://openclaw-skillshub.com/articles/best-skills-content-creators): Content writing, SEO, social media, research, and analytics. The best OpenClaw skills for bloggers, YouTubers, and content teams.
-- [Enterprise Security Checklist for OpenClaw Skills](https://openclaw-skillshub.com/articles/security-audit-checklist-openclaw-skills): 5-point security audit checklist for evaluating OpenClaw skills. Verify permissions, data handling, and compliance before installing.
+- [OpenClaw Security Audit Checklist: 8 Production Controls and the Commands to Check Them](https://openclaw-skillshub.com/articles/security-audit-checklist-openclaw-skills): An 8-control OpenClaw security checklist for teams, with what openclaw security audit --deep and --fix check, what they miss, and a rollback plan.
 - [Getting Started with OpenClaw Skills: A Beginner's Guide](https://openclaw-skillshub.com/articles/getting-started-openclaw-skills-beginner): New to OpenClaw? Start here. Learn how to install, configure, and use skills with step-by-step examples for common workflows.
 - [OpenClaw Skills Security: Are OpenClaw Skills Safe to Install?](https://openclaw-skillshub.com/articles/openclaw-skills-security): Are OpenClaw skills safe? Learn how to audit permissions, verify skill safety, and install OpenClaw skills securely. Complete security guide with actionable checklist.
 - [How to Create OpenClaw Skills: Complete Guide with Examples](https://openclaw-skillshub.com/articles/how-to-create-openclaw-skills): Learn how to create custom OpenClaw skills from scratch. Includes SKILL.md syntax, permission declarations, examples, templates, and publishing to the skill registry.
-- [Best OpenClaw Skills for Developers: Code, Deploy, Automate](https://openclaw-skillshub.com/articles/best-openclaw-skills-for-developers): The best OpenClaw skills for developers: code review, GitHub automation, CI/CD, testing, debugging, and deployment — curated for dev workflows.
+- [Best OpenClaw Skills for Developers: 7 Workflows That Actually Ship Code](https://openclaw-skillshub.com/articles/best-openclaw-skills-for-developers): The OpenClaw skills to set up first as a developer: code review, regression tests, test-audit, GitHub triage, CI and deploy diagnosis, with acceptance tests.
 - [Best OpenClaw Skills for Founders: Automate Sales, Ops & Growth](https://openclaw-skillshub.com/articles/best-openclaw-skills-for-founders): The best OpenClaw skills for startup founders and indie hackers. Automate email outreach, sales pipelines, content creation, research, and operations.
-- [OpenClaw Gmail Skill: AI Email Automation for Gmail](https://openclaw-skillshub.com/articles/openclaw-gmail-skill): Automate Gmail with OpenClaw. Draft replies, sort inbox, schedule sends, extract data from emails, and build email workflows with the Gmail Connector skill.
+- [OpenClaw Gmail Integration: Pub/Sub Setup, a Restricted Reader, and Safe Inbox Triage](https://openclaw-skillshub.com/articles/openclaw-gmail-skill): Connect Gmail to OpenClaw with Pub/Sub, gcloud and gog. Set up the documented restricted reader first, then triage and draft replies without send access.
 - [OpenClaw Slack Skill: AI-Powered Team Communication](https://openclaw-skillshub.com/articles/openclaw-slack-skill): Build AI-powered Slack bots with OpenClaw. Channel summaries, smart notifications, automated standup reports, and team workflow automation.
 - [OpenClaw MCP vs Skills: When to Use Each (Complete Comparison)](https://openclaw-skillshub.com/articles/openclaw-mcp-vs-skills): What's the difference between OpenClaw MCP servers and skills? Complete comparison of architecture, use cases, security, and when to use MCP vs skills.
 - [OpenClaw Skills Examples: 20+ Real-World Use Cases](https://openclaw-skillshub.com/articles/openclaw-skills-examples): See OpenClaw skills in action. 20+ real-world examples across AI automation, research, development, marketing, and productivity workflows.
@@ -146,21 +147,21 @@ Health tracking, workout planning, nutrition analysis, and wellness automation.
 - [OpenClaw Tools vs Skills: What Actually Makes the Agent Work?](https://openclaw-skillshub.com/articles/openclaw-tools-vs-skills): Understand the difference between OpenClaw tools, skills, permissions, and the Model Context Protocol (MCP). Visual architecture guide with diagrams, examples, and best practices.
 - [How to Choose the Best OpenClaw Skills for Coding, Research, Email, and Automation](https://openclaw-skillshub.com/articles/how-to-choose-openclaw-skills): Stop guessing which OpenClaw skills to install. Decision trees and curated skill stacks for developers, researchers, content creators, and business automation — with install commands.
 - [OpenClaw Security Guide: Safe Permissions, Sandboxing, and VPS Best Practices](https://openclaw-skillshub.com/articles/openclaw-security-guide): Complete security guide for OpenClaw. Docker sandboxing configs, permission templates, VPS hardening steps, and a pre-installation security checklist. Protect your data from malicious skills.
-- [OpenClaw Setup Guide for 2026: From Install to Productive Daily Use](https://openclaw-skillshub.com/articles/openclaw-setup-guide-2026): Complete setup guide for OpenClaw in 2026. Three installation methods, model configuration, memory setup, skill activation, Telegram integration, cron jobs, and troubleshooting. From zero to productive in under 30 minutes.
+- [OpenClaw Setup Guide 2026: Install, Onboard and Verify Your First Agent (Mac, Linux, Windows)](https://openclaw-skillshub.com/articles/openclaw-setup-guide-2026): Install OpenClaw on macOS, Linux, WSL2 or Windows with the official installer, run onboarding, verify the Gateway on port 18789 and pass a safe first test.
 - [Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops](https://openclaw-skillshub.com/articles/best-openclaw-skills-by-use-case): Curated OpenClaw skill bundles for 8 use cases: coding, content creation, research, email automation, DevOps, browser automation, sales, and knowledge management. Each bundle includes install commands and workflow guides.
-- [What Are OpenClaw Skills? How They Work, Where They Live, and How to Use Them Safely (2026)](https://openclaw-skillshub.com/articles/what-are-openclaw-skills): OpenClaw skills are modular SKILL.md files that extend your AI agent with new capabilities. Learn what skills are, how ClawHub works, and how to install them safely on macOS, Windows, and Linux.
+- [What Are OpenClaw Skills? SKILL.md, Load Order, ClawHub and Your First Skill](https://openclaw-skillshub.com/articles/what-are-openclaw-skills): OpenClaw skills are folders with a SKILL.md that teach an agent a procedure. Learn the format, 7-level load order, token cost and safe ClawHub installs.
 - [How to Install OpenClaw Skills on macOS, Windows, and Linux (2026)](https://openclaw-skillshub.com/articles/how-to-install-openclaw-skills): Step-by-step guide to installing OpenClaw skills on macOS, Windows WSL, and Linux. Exact commands, path examples, permissions fixes, and troubleshooting for common errors.
 - [What Is ClawHub? How the OpenClaw Skills Registry Works (2026)](https://openclaw-skillshub.com/articles/what-is-clawhub): ClawHub is the official registry for OpenClaw skills. Learn how to search, install, update, publish, and review skills — and what ClawSkills adds on top.
-- [OpenClaw Skills vs Plugins vs MCP Servers: What to Use and When (2026)](https://openclaw-skillshub.com/articles/openclaw-skills-vs-plugins-vs-mcp): Clear comparison of OpenClaw skills (SKILL.md), plugins (executable code), and MCP servers (Model Context Protocol). Decision table with real examples showing when to use each approach.
-- [OpenClaw Security Guide: How to Audit a SKILL.md Before You Install It (2026)](https://openclaw-skillshub.com/articles/how-to-audit-skill-md): Step-by-step guide to auditing OpenClaw SKILL.md files for security risks. Inspect permissions, domains, install commands, file paths, secrets usage, and prompt injection vectors before installing any skill.
-- [Best OpenClaw Skills in 2026: 25 Safe, High-Impact Picks by Category](https://openclaw-skillshub.com/articles/best-openclaw-skills-2026): The definitive 2026 roundup: 25 OpenClaw skills ranked by safety, impact, maintenance, and setup complexity. Curated across AI, coding, DevOps, productivity, research, and marketing categories.
+- [OpenClaw Skills vs Plugins vs MCP: Which Extension Should You Use?](https://openclaw-skillshub.com/articles/openclaw-skills-vs-plugins-vs-mcp): Skills teach procedures, plugins extend the OpenClaw runtime, MCP servers expose tools over a standard protocol. Side-by-side table and decision rules.
+- [How to Audit a SKILL.md Before Installing It (and What the OpenClaw test-audit Skill Is)](https://openclaw-skillshub.com/articles/how-to-audit-skill-md): What OpenClaw's official test-audit skill does, how to spot copies, and a 6-step SKILL.md audit with clawhub inspect and openclaw security audit.
+- [Best OpenClaw Skills in 2026: 10 Picks by Use Case (and How to Vet Any List)](https://openclaw-skillshub.com/articles/best-openclaw-skills-2026): 10 OpenClaw skill picks by use case, each with a prerequisite and a 5-minute test, plus how to use awesome-openclaw-skills without installing malware.
 - [How to Write a SKILL.md: Template, Examples, and 12 Mistakes to Avoid (2026)](https://openclaw-skillshub.com/articles/how-to-write-skill-md): Complete guide to writing OpenClaw SKILL.md files. Official template, minimal valid example, bad vs better examples, and 12 mistakes that cause skills to fail or get rejected from ClawHub.
 - [Best OpenClaw Skills for Coding, DevOps, and Git Workflows (2026)](https://openclaw-skillshub.com/articles/best-openclaw-skills-coding-devops): Curated roundup of the best OpenClaw skills for developers: code review, test generation, debugging, PR automation, Docker, Kubernetes, CI/CD, and Git workflow automation.
 - [Best OpenClaw Skills for Marketing, SEO, Research, and Content Automation (2026)](https://openclaw-skillshub.com/articles/best-openclaw-skills-marketing-seo): Curated roundup of OpenClaw skills for keyword research, SERP analysis, content writing, internal linking, social media, and publishing automation. Includes workflow examples and safety guardrails.
 - [OpenClaw Skill Not Loading? 15 Fixes for Paths, Precedence, and Config Errors (2026)](https://openclaw-skillshub.com/articles/openclaw-skill-not-loading-fixes): OpenClaw skill not loading? Troubleshoot workspace vs shared paths, precedence conflicts, missing binaries, config gating, refresh issues, and 10 more common problems with copy-paste fixes.
 - [Does NemoClaw Replace OpenClaw? Full 2026 Breakdown (NVIDIA vs OpenAI)](https://openclaw-skillshub.com/articles/does-nemoclaw-replace-openclaw): NemoClaw does not replace OpenClaw — it extends it with enterprise-grade security, GPU acceleration, and compliance guardrails. Read the full fact-checked breakdown of NVIDIA NemoClaw vs OpenClaw.
 - [Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?](https://openclaw-skillshub.com/articles/hermes-agent-vs-openclaw): Hermes Agent by NousResearch vs OpenClaw compared head-to-head. Self-improving memory vs 5,700+ skills ecosystem. Find out which AI agent fits your workflow in this detailed 2026 comparison.
-- [Paperclip vs OpenClaw: Agent Orchestration vs Personal AI Assistant (2026)](https://openclaw-skillshub.com/articles/paperclip-vs-openclaw): Paperclip orchestrates AI agent teams with org charts, budgets, and governance. OpenClaw powers the individual agents. When to use each, or both together.
+- [Paperclip vs OpenClaw: Differences, When to Use Each, and How to Connect Them](https://openclaw-skillshub.com/articles/paperclip-vs-openclaw): Paperclip coordinates AI agent teams; OpenClaw is the runtime that does the work. Compare them and connect both with the openclaw_gateway adapter.
 - [OpenClaw Provider APIs: How to Choose Ollama Cloud, Anthropic, OpenRouter, and xAI](https://openclaw-skillshub.com/articles/openclaw-provider-apis-guide): Compare OpenClaw provider choices without guessing: verify authentication, model IDs, routing, limits, privacy, cost, and failure behavior for Ollama, Anthropic, OpenRouter, and xAI.
 
 ---
@@ -192,7 +193,7 @@ Health tracking, workout planning, nutrition analysis, and wellness automation.
 - **Tool Calling**: Tool calling (also called function calling) is the ability of an LLM to invoke external functions, APIs, or system commands as part of its reasoning and response generation. → https://openclaw-skillshub.com/glossary/what-is-tool-calling
 - **Agent Memory**: Agent memory is the ability of an AI agent to store, retrieve, and use information from past interactions, enabling contextual awareness and learning over time. → https://openclaw-skillshub.com/glossary/what-is-agent-memory
 - **LLM Orchestration**: LLM orchestration is the coordination of multiple language model calls, tool invocations, and control flow decisions into coherent multi-step AI agent workflows. → https://openclaw-skillshub.com/glossary/what-is-llm-orchestration
-- **ClawHub**: ClawHub is the official package registry for OpenClaw skills, providing centralized distribution, versioning, and discovery of SKILL.md-based agent capabilities. → https://openclaw-skillshub.com/glossary/what-is-clawhub
+- **ClawHub**: ClawHub (clawhub.ai) is the public registry for OpenClaw skills and plugins. It stores versioned SKILL.md bundles and plugin packages with downloads, stars and security audit results, and OpenClaw installs from it with openclaw skills install @owner/slug. → https://openclaw-skillshub.com/glossary/what-is-clawhub
 - **OpenClaw Permissions**: OpenClaw permissions are declarations in SKILL.md files that specify which system resources (filesystem, network, environment variables) a skill is allowed to access. → https://openclaw-skillshub.com/glossary/what-is-openclaw-permissions
 - **Multi-Agent System**: A multi-agent system is an AI architecture where multiple specialized agents collaborate, delegate tasks, and communicate to solve problems beyond a single agent's capability. → https://openclaw-skillshub.com/glossary/what-is-multi-agent-system
 - **Context Window**: The context window is the maximum number of tokens that a language model can process in a single interaction, including both input and output. → https://openclaw-skillshub.com/glossary/what-is-context-window

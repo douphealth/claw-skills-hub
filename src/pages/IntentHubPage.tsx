@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Terminal, Copy, Check, Star, ArrowRight, ShieldCheck, Shield, ShieldAlert, Zap, Clock } from "lucide-react";
-import * as LucideIcons from "lucide-react";
+import { BookOpen, Brain, Cloud, Globe, GraduationCap, HeartPulse, ListChecks, Megaphone, Monitor, Search } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +16,11 @@ import { getHubBySlug, getHubSkills } from "@/data/intentHubs";
 import { faqJsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/utils/jsonLd";
 import type { Skill } from "@/data/skills";
 import { skillPath } from "@/lib/routeUrls";
+
+// Named icons only: `import * as` pulled the whole icon library (~600 KB) into this page.
+const HUB_ICONS: Record<string, typeof Zap> = {
+  BookOpen, Brain, Cloud, Globe, GraduationCap, HeartPulse, ListChecks, Megaphone, Monitor, Search, ShieldCheck, Zap,
+};
 
 const secIcons = { verified: ShieldCheck, community: Shield, unreviewed: ShieldAlert };
 const secColors = { verified: "text-green-400", community: "text-yellow-400", unreviewed: "text-red-400" };
@@ -102,7 +107,7 @@ const IntentHubPage = () => {
   const faq = faqJsonLd(hub.faqs);
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Skills", url: "/skills" },
+    { name: "Skills", url: "/skills/" },
     { name: hub.title, url: `/use-cases/${hub.slug}` },
   ]);
   const itemList = itemListJsonLd(
@@ -110,7 +115,7 @@ const IntentHubPage = () => {
   );
   const jsonLd = [breadcrumbs, ...(hubSkills.length ? [itemList] : []), ...(faq ? [faq] : [])];
 
-  const IconComp = (LucideIcons as unknown as Record<string, typeof Zap>)[hub.icon] || Zap;
+  const IconComp = HUB_ICONS[hub.icon] || Zap;
 
   return (
     <div className="min-h-screen bg-background">

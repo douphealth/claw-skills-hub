@@ -1,13 +1,14 @@
+import { lazy } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ShieldCheck, ArrowRight, Zap, Code2, ListChecks, Search, Megaphone, GraduationCap, Terminal, FileText, Layers, Wrench, Download } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import CategoriesSection from "@/components/CategoriesSection";
-import ArticlesSection from "@/components/ArticlesSection";
 import TutorialsSection from "@/components/TutorialsSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import Footer from "@/components/Footer";
+import LazySection from "@/components/LazySection";
 import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
 import { websiteJsonLd, organizationJsonLd, faqJsonLd, collectionPageJsonLd } from "@/utils/jsonLd";
@@ -16,8 +17,12 @@ import { intentHubs } from "@/data/intentHubs";
 import { REGISTRY_CHECKED } from "@/data/skillRegistry";
 import { skillPath } from "@/lib/routeUrls";
 import homepage from "@/data/homepage.json";
+import latestRelease from "@/data/latestRelease.json";
 
 const homepageFaqs = homepage.faqs;
+
+// The article list pulls in every article body, so it loads only as the reader scrolls near it.
+const ArticlesSection = lazy(() => import("@/components/ArticlesSection"));
 
 const useCaseIcons: Record<string, React.ElementType> = {
   "best-openclaw-skills-for-coding": Code2,
@@ -61,6 +66,21 @@ const Index = () => {
       <SEOHead title={homepage.title} description={homepage.description} canonical="https://openclaw-skillshub.com/" jsonLd={jsonLd} />
       <Navbar />
       <HeroSection />
+
+      {/* Latest OpenClaw release: fresh, verifiable, links to the full history */}
+      <div className="container mx-auto px-4 sm:px-6 mt-4 relative z-10">
+        <Link
+          to="/versions/"
+          className="glass rounded-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground hover:border-primary/40 transition-colors"
+        >
+          <span className="inline-flex items-center gap-2 text-foreground font-medium">
+            <span className="relative flex w-2 h-2"><span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 animate-ping" /><span className="relative inline-flex w-2 h-2 rounded-full bg-primary" /></span>
+            Latest OpenClaw: <code className="font-mono text-primary">{latestRelease.stable.version}</code>
+          </span>
+          <span>{latestRelease.stableLast30} stable releases in the last 30 days</span>
+          <span className="inline-flex items-center gap-1 text-primary">Version history <ArrowRight className="w-3.5 h-3.5" /></span>
+        </Link>
+      </div>
 
       {/* Start here: the site's most-used guides */}
       <section className="py-20 relative" aria-labelledby="start-here">
@@ -139,7 +159,7 @@ const Index = () => {
       </section>
 
       <CategoriesSection />
-      <ArticlesSection />
+      <LazySection component={ArticlesSection} minHeight={1500} />
       <TutorialsSection />
 
       {/* FAQ */}

@@ -1,5 +1,5 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowLeft, Clock, Star, Terminal, Copy, Check, ArrowRight, Calendar, RefreshCw } from "lucide-react";
 import { useState, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -97,7 +97,7 @@ const ArticlePage = () => {
   const aJsonLd = makeArticleJsonLd(article);
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Articles", url: "/articles" },
+    { name: "Articles", url: "/articles/" },
     { name: article.title, url: `/articles/${article.slug}` },
   ]);
 
@@ -296,7 +296,7 @@ const ArticlePage = () => {
                     const fullSkill = getSkillBySlug(skill.slug);
                     const href = fullSkill
                       ? skillPath(fullSkill.categorySlug, fullSkill.slug)
-                      : `/skills`;
+                      : `/skills/`;
                     return (
                       <Link to={href} className="text-xs sm:text-sm text-primary hover:underline flex items-center gap-1">
                         Full skill review <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
@@ -312,9 +312,9 @@ const ArticlePage = () => {
           <RelatedContent
             title="Continue Reading"
             links={[
-              { title: "Installation Command Center", url: "/install", description: "Get copy-paste install commands for every skill on macOS, Linux, and Windows" },
+              { title: "Installation Command Center", url: "/install/", description: "Get copy-paste install commands for every skill on macOS, Linux, and Windows" },
               ...otherArticles.slice(0, 3).map(a => ({ title: a.title, url: `/articles/${a.slug}`, description: a.heroDescription })),
-              { title: "Browse All Skills", url: "/skills", description: "Search and filter 5,705+ indexed OpenClaw skills" },
+              { title: "Browse All Skills", url: "/skills/", description: "Documented skill pages with owner-specific install commands" },
             ]}
           />
         </div>

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Database, Terminal, ShieldAlert, Ban, AlertTriangle, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -64,14 +64,14 @@ const faqs = [
   {
     question: "How do I check a skill myself before installing it?",
     answer:
-      "Install with the publisher named (clawhub install @owner/slug), read its ClawHub page for the scan results and requirements, and check what keys, binaries or network access its SKILL.md asks for. The install guide walks through it step by step.",
+      "Install with the publisher named (openclaw skills install @owner/slug), read its ClawHub page for the scan results and requirements, and check what keys, binaries or network access its SKILL.md asks for. The install guide walks through it step by step.",
   },
 ];
 
 const Methodology = () => {
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "How we check skills", url: "/methodology" },
+    { name: "How we check skills", url: "/methodology/" },
   ]);
   const faq = faqJsonLd(faqs);
   const jsonLd = [breadcrumbs, ...(faq ? [faq] : [])];

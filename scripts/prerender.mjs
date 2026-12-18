@@ -25,6 +25,19 @@ const BASE_URL = 'https://openclaw-skillshub.com';
 // Homepage title, description and FAQs: single source shared with src/pages/Index.tsx.
 const HOMEPAGE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'homepage.json'), 'utf8'));
 const HOMEPAGE_FAQS = HOMEPAGE.faqs;
+const LATEST = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'latestRelease.json'), 'utf8'));
+// Mirrors HOMEPAGE_ARTICLES in src/components/ArticlesSection.tsx (top guides by GSC clicks/impressions).
+const POPULAR_GUIDES = [
+  ['/articles/best-openclaw-skills-2026/', 'Best OpenClaw skills in 2026'],
+  ['/articles/openclaw-skills-vs-plugins-vs-mcp/', 'OpenClaw skills vs plugins vs MCP'],
+  ['/articles/how-to-audit-skill-md/', 'OpenClaw test-audit skill and SKILL.md audit checklist'],
+  ['/articles/best-openclaw-skills-for-developers/', 'Best OpenClaw skills for developers'],
+  ['/articles/best-coding-agent-skills-openclaw/', 'Best coding agent skills for OpenClaw'],
+  ['/articles/openclaw-setup-guide-2026/', 'OpenClaw setup guide 2026'],
+  ['/articles/openclaw-gmail-skill/', 'OpenClaw Gmail integration'],
+  ['/articles/paperclip-vs-openclaw/', 'Paperclip vs OpenClaw'],
+  ['/versions/', 'OpenClaw versions and release history'],
+];
 const PRO_STATS = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'proBundleStats.json'), 'utf8'));
 
 // Port of extractFaqsFromArticle in src/pages/ArticlePage.tsx — keep in sync.
@@ -59,7 +72,7 @@ function getTemplate() {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmtN = (n) => n.toLocaleString('en-US');
 const clawhubUrl = (owner, slug) => `https://clawhub.ai/${owner}/skills/${slug}`;
-const installCmd = (owner, slug) => `clawhub install @${owner}/${slug}`;
+const installCmd = (owner, slug) => `openclaw skills install @${owner}/${slug}`;
 
 function registrySkillPage(skill, category) {
   const { listings, checked } = skill.registry;
@@ -112,9 +125,17 @@ function registrySkillPage(skill, category) {
       + `<p>Figures and descriptions come from the public ClawHub registry and each listing's SKILL.md, checked on ${esc(checked)}. We have not installed, run or audited these skills, and this page carries no rating of ours.</p>`
       + `<h2>${multi ? `The ${listings.length} ${esc(skill.slug)} skills on ClawHub` : `${esc(primary.displayName)} on ClawHub`}</h2>${listingHtml}`
       + `<h2>What people use it for</h2><ul>${skill.useCases.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>`
-      + `<h2>How to install ${esc(skill.slug)}</h2><ol><li>Install the ClawHub CLI: <code>npm i -g clawhub</code></li><li>Look at the files first: <code>clawhub inspect @${esc(primary.owner)}/${esc(skill.slug)}</code></li><li>Install: <code>${esc(installCmd(primary.owner, skill.slug))}</code></li></ol>`
+      + `<h2>How to install ${esc(skill.slug)}</h2><ol><li>Read the files first (ClawHub CLI, <code>npm i -g clawhub</code>): <code>clawhub inspect @${esc(primary.owner)}/${esc(skill.slug)} --files</code></li><li>Check ClawHub's scan: <code>openclaw skills verify @${esc(primary.owner)}/${esc(skill.slug)}</code></li><li>Install: <code>${esc(installCmd(primary.owner, skill.slug))}</code></li><li>Confirm it loads: <code>openclaw skills check</code></li></ol>`
       + (faqs.length ? `<h2>Frequently asked questions</h2>${faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}` : ''),
   };
+}
+
+// Google shows ~60 characters of a title. Add the brand only when it still fits,
+// so the words people search for are never cut off. Keep in step with SEOHead.tsx.
+const BRAND_SUFFIX = ' | ClawSkills';
+function brandTitle(title) {
+  const base = title.replace(/\s*\|\s*ClawSkills\s*$/, '').trim();
+  return (base + BRAND_SUFFIX).length <= 60 ? base + BRAND_SUFFIX : base;
 }
 
 function injectMeta(html, { title, description, canonical, type = 'website', jsonLd, bodyContent, robots }) {
@@ -122,9 +143,7 @@ function injectMeta(html, { title, description, canonical, type = 'website', jso
     html = html.replace(/<meta name="robots" content="[^"]*"/, `<meta name="robots" content="${robots}"`);
   }
   // Home page title is specified verbatim and must not gain a brand suffix.
-  const fullTitle = (title === HOMEPAGE.title || title.includes('ClawSkills'))
-    ? title
-    : `${title} | ClawSkills`;
+  const fullTitle = title === HOMEPAGE.title ? title : brandTitle(title);
   const safeDesc = description.slice(0, 160);
   const ogImage = `${BASE_URL}/og-image.png`;
 
@@ -315,9 +334,12 @@ async function main() {
     ],
     bodyContent: `<h1>Discover, Install &amp; Audit OpenClaw Skills Before You Ship</h1>
 <p>ClawSkills (OpenClaw Skills Hub) is an independent guide to OpenClaw skills published on <a href="https://clawhub.ai/">ClawHub</a>, the public skill registry. We explain how to install a skill from the right publisher, how to read ClawHub's security scans, and how to build your own. We are not affiliated with ClawHub or the OpenClaw project and do not host skills.</p>
-<p>Install the ClawHub CLI with <code>npm i -g clawhub</code>, then install a skill by owner: <code>clawhub install @owner/slug</code>.</p>
+<p>Install a skill from inside OpenClaw by naming its publisher: <code>openclaw skills install @owner/slug</code>. Check it first with <code>openclaw skills verify @owner/slug</code>. Step-by-step: <a href="/install/">how to install OpenClaw skills</a>.</p>
 <h2>What ClawHub's own data shows</h2>
 <p>In a ${esc(PRO_STATS.snapshot)} snapshot of the ${fmtN(PRO_STATS.skills)} most-downloaded ClawHub skills: ${fmtN(PRO_STATS.sharedSlugSkills)} shared their name with another publisher (the slug <code>${esc(PRO_STATS.mostPublishersSlug)}</code> had ${PRO_STATS.mostPublishers}); ${fmtN(PRO_STATS.scannerDoNotInstall)} had at least one ClawHub scanner rate the latest version critical or "do not install"; ${fmtN(PRO_STATS.okToEvaluate)} passed every check (clean scan, no critical finding, a unique name and real installs). <a href="/pro-bundle/">The OpenClaw Skill Safety Kit ($7.99)</a> runs these checks from the command line; the <a href="/install/">install guide</a> is free.</p>
+<p>Latest OpenClaw release: <a href="/versions/">${esc(LATEST.stable.version)}</a> (${esc(LATEST.stable.date)}); ${LATEST.stableLast30} stable releases in the 30 days to ${esc(LATEST.fetched)}.</p>
+<h2>Popular guides</h2>
+<ul>${POPULAR_GUIDES.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}</ul>
 <h2>Start here</h2>
 <ul>${startHere.map(([href, t, d]) => `<li><a href="${href}">${esc(t)}</a>: ${esc(d)}</li>`).join('')}</ul>
 <h2>Skill pages checked against ClawHub</h2>
@@ -343,7 +365,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   // --- Skills Directory ---
   writeRoute('/skills', injectMeta(template, {
     title: 'OpenClaw Skills Directory — Documented Skill Guides & Catalog Overview',
-    description: 'Browse documented OpenClaw skill profiles with install commands, ratings, and trust signals. The wider OpenClaw ecosystem catalogs 5,705+ skills across 10 categories.',
+    description: 'Browse documented OpenClaw skill profiles with install commands, ratings, and trust signals. ClawHub hosts the full public catalogue.',
     canonical: `${BASE_URL}/skills/`,
     jsonLd: {
       "@context": "https://schema.org",
@@ -357,7 +379,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
         url: `${BASE_URL}/skills/${s.categorySlug}/${s.slug}/`
       }))
     },
-    bodyContent: `<h1>OpenClaw Skills Directory — Documented Skill Guides</h1><p>Browse documented OpenClaw skill profiles across ${categories.length} categories, with install commands, ratings, and trust signals. The wider OpenClaw ecosystem catalogs 5,705+ skills.</p><ul>${skills.slice(0, 100).map(s => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${s.name}</a> — ${s.description}</li>`).join('')}</ul>`  }));
+    bodyContent: `<h1>OpenClaw Skills Directory — Documented Skill Guides</h1><p>Browse documented OpenClaw skill profiles across ${categories.length} categories, with install commands, ratings, and trust signals. ClawHub hosts the full public catalogue.</p><ul>${skills.slice(0, 100).map(s => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${s.name}</a> — ${s.description}</li>`).join('')}</ul>`  }));
   count++;
 
   // --- Category Pages ---
@@ -597,7 +619,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   // --- Individual Glossary Pages ---
   for (const entry of glossaryEntries) {
     const sectionContent = entry.sections.map(s =>
-      `<h2>${s.heading}</h2><p>${s.content.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`
+      `<h2>${esc(s.heading)}</h2>${s.content.split('\n\n').map((para) => `<p>${esc(para).replace(/^- /, '• ').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[\[([^|\]]+)\|(\/[^\]]*)\]\]/g, '<a href="$2">$1</a>')}</p>`).join('')}`
     ).join('');
     const faqContent = entry.faqs?.length
       ? `<h2>FAQ</h2>${entry.faqs.map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`).join('')}`
@@ -684,7 +706,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
     const mFaq = [
       ['What happened to the Trust Score?', 'It was retired in December 2026. Half of its six dimensions were derived from a directory label rather than measured, and the labels, ratings and update dates it used could not be traced to ClawHub or any other source. A number built on untraceable inputs looked more precise than it was, so we stopped showing it.'],
       ['Does ClawSkills audit or test skills?', "No. We report ClawHub's own registry data and scan results, and we read each skill's SKILL.md to describe what it does and what it needs. We don't run the skills or review their code line by line."],
-      ['How do I check a skill myself before installing it?', 'Install with the publisher named (clawhub install @owner/slug), read its ClawHub page for the scan results and requirements, and check what keys, binaries or network access its SKILL.md asks for. The install guide walks through it step by step.'],
+      ['How do I check a skill myself before installing it?', 'Install with the publisher named (openclaw skills install @owner/slug), read its ClawHub page for the scan results and requirements, and check what keys, binaries or network access its SKILL.md asks for. The install guide walks through it step by step.'],
     ];
     writeRoute('/methodology', injectMeta(template, {
       title: 'How ClawSkills Checks OpenClaw Skills — Sources and Limits',
@@ -703,7 +725,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       }],
       bodyContent: `<h1>How we check OpenClaw skills</h1><p>ClawSkills is an independent guide, not affiliated with ClawHub or OpenClaw. Skill pages rebuilt from ClawHub show only ClawHub's public registry data and what the skill's own SKILL.md says.</p>`
         + `<h2>Registry data comes from ClawHub, not from us</h2><p>Each skill page we keep indexed is rebuilt from ClawHub's public API: publisher, version, downloads, installs, stars, licence, first-listed date and ClawHub's own moderation verdict, with the date the data was fetched. We don't add ratings, reviews or scores of our own.</p>`
-        + `<h2>Install commands name the publisher</h2><p>${st.sharedSlugSkills} of the ${st.skills.toLocaleString('en-US')} most-downloaded ClawHub skills shared a name with another publisher's skill on ${esc(st.snapshot)}, so we show the owner-qualified form: <code>clawhub install @owner/slug</code>.</p>`
+        + `<h2>Install commands name the publisher</h2><p>${st.sharedSlugSkills} of the ${st.skills.toLocaleString('en-US')} most-downloaded ClawHub skills shared a name with another publisher's skill on ${esc(st.snapshot)}, so we show the owner-qualified form: <code>openclaw skills install @owner/slug</code>.</p>`
         + `<h2>Security results are ClawHub's scans, reported as-is</h2><p>A flag is a reason to read the skill's code and requirements before installing; a clean result isn't a guarantee.</p>`
         + `<h2>What we don't do</h2><p>We haven't installed, run or audited these skills, and we don't certify any of them as safe. Skill pages whose details we couldn't trace to ClawHub are kept out of search results until they're rebuilt the same way.</p>`
         + `<h2>The Trust Score has been retired</h2><p>Earlier versions of this site gave every skill a 0–100 Trust Score. Its inputs couldn't be traced to ClawHub or any other source, so we no longer show it. Some older directory listings still show star ratings from the same data; treat them as legacy labels, not reviews.</p>`
@@ -784,44 +806,84 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   count++;
 
   // Installation Center
-  writeRoute('/install', injectMeta(template, {
-    title: 'ClawHub Install Guide — How to Install OpenClaw Skills (npx clawhub install) | ClawSkills',
-    description: 'How to install OpenClaw skills with the ClawHub CLI: npx clawhub@latest install commands for macOS, Linux and Windows WSL — plus fixes for clawhub command not found.',
-    canonical: `${BASE_URL}/install/`,
-    jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: "OpenClaw Installation Center",
-        description: "Install commands for OpenClaw and 5,705+ indexed skills.",
-        url: `${BASE_URL}/install`
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        name: "How to Install OpenClaw",
-        description: "Step-by-step guide to install OpenClaw and skills on macOS, Linux, and Windows WSL.",
-        totalTime: "PT5M",
-        step: [
-          { "@type": "HowToStep", position: 1, name: "Install Node.js", text: "Install Node.js v18+ using your package manager." },
-          { "@type": "HowToStep", position: 2, name: "Install OpenClaw CLI", text: "Run npm install -g clawhub@latest" },
-          { "@type": "HowToStep", position: 3, name: "Initialize project", text: "Run clawhub init my-project" },
-          { "@type": "HowToStep", position: 4, name: "Install skills", text: "Run npx clawhub@latest install <skill-name>" }
-        ]
-      }
-    ],
-    bodyContent: `<h1>ClawHub Install Guide: How to Install OpenClaw Skills</h1><p><strong>Direct answer:</strong> the fastest way to install an OpenClaw skill is <code>npx clawhub@latest install &lt;skill-name&gt;</code>. ClawHub is the official registry; the <code>clawhub install</code> command downloads a skill's SKILL.md into your project.</p><h2>Quick start: clawhub install in 4 steps</h2><ol><li>Install Node.js v18 or newer.</li><li>Run <code>npm install -g clawhub@latest</code>.</li><li>Run <code>clawhub init my-project</code>.</li><li>Run <code>npx clawhub@latest install &lt;skill-name&gt;</code> — e.g. <code>npx clawhub@latest install gpt-prompt-chainer</code>.</li></ol><h2>Troubleshooting: clawhub command not found</h2><ul><li>If you get "clawhub: command not found", run it with <code>npx clawhub@latest</code> instead of the global binary, or add npm's global bin folder to your PATH.</li><li>On Windows, use PowerShell or Windows WSL with Node.js v18+.</li></ul><p>Browse all 5,705+ indexed skills in the <a href="/skills/">OpenClaw skills directory</a>.</p>`
-  }));
-  count++;
+  // Install guide: same source as src/pages/InstallCenter.tsx (src/data/installGuide.json).
+  {
+    const g = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'installGuide.json'), 'utf8'));
+    const rich = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    const fill = (cmd) => cmd.replace('{query}', 'calendar').replace('{ref}', '@owner/slug').replace('{version}', '').replace('{scope}', '');
+    const docSkills = skills.filter((s) => s.registry)
+      .map((s) => ({ s, top: s.registry.listings[0], owners: s.registry.listings.length }))
+      .sort((x, y) => y.top.downloads - x.top.downloads);
+    const body = `<h1>${esc(g.h1)}</h1>`
+      + `<p><strong>Short answer:</strong> ${rich(g.answer)}</p>`
+      + `<p>Checked against the official OpenClaw and ClawHub docs on ${esc(g.checked)}. Independent guide, not affiliated with OpenClaw or ClawHub.</p>`
+      + `<h2>Install a skill safely in five commands</h2><ol>${g.skillSteps.map((st) => `<li><strong>${esc(st.title)}:</strong> <code>${esc(fill(st.cmd))}</code>. ${esc(st.note || '')}</li>`).join('')}</ol>`
+      + `<h2>No OpenClaw yet? Install it first</h2>${g.platforms.map((pl) => `<h3>${esc(pl.label)}</h3><ol>${pl.steps.map((st) => `<li>${esc(st.title)}: <code>${esc(st.cmd)}</code>${st.note ? ` ${esc(st.note)}` : ''}</li>`).join('')}</ol>`).join('')}`
+      + `<p>Full walkthrough: <a href="/articles/openclaw-setup-guide-2026/">OpenClaw setup guide</a>.</p>`
+      + `<h2>openclaw skills or clawhub?</h2><table><caption>${esc(g.which.caption)}</caption><thead><tr>${g.which.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${g.which.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`
+      + `<h2>Update, list and remove skills</h2><ul>${g.lifecycle.map((l) => `<li>${esc(l.task)}: <code>${esc(l.cmd)}</code></li>`).join('')}</ul>`
+      + `<h2>Common install errors and fixes</h2>${g.troubleshooting.map((t) => `<h3>${esc(t.problem)}</h3><p>${esc(t.fix)}</p>`).join('')}`
+      + `<p>Still stuck? See <a href="/articles/openclaw-skill-not-loading-fixes/">skill not loading: fixes</a>.</p>`
+      + `<h2>Install commands for documented skills</h2><p>Most-downloaded publisher on ClawHub for each name; check the skill page for the others.</p><ul>${docSkills.map(({ s, top, owners }) => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${esc(s.name)}</a>: <code>${esc(installCmd(top.owner, s.slug))}</code> (${top.downloads.toLocaleString('en-US')} downloads${owners > 1 ? `, ${owners} publishers` : ''})</li>`).join('')}</ul>`
+      + `<h2>Questions</h2>${g.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}`
+      + `<h2>Related guides</h2><ul><li><a href="/articles/how-to-audit-skill-md/">How to audit a SKILL.md before installing</a></li><li><a href="/glossary/what-is-clawhub/">What is ClawHub?</a></li><li><a href="/tutorials/openclaw-skill-security-checklist/">Skill security checklist</a></li><li><a href="/articles/openclaw-skills-vs-plugins-vs-mcp/">Skills vs plugins vs MCP</a></li></ul>`
+      + `<h2>Sources</h2><ul>${g.sources.map((src) => `<li><a href="${esc(src.url)}">${esc(src.label)}</a></li>`).join('')}</ul>`;
+    writeRoute('/install', injectMeta(template, {
+      title: g.title,
+      description: g.description,
+      canonical: `${BASE_URL}/install/`,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "WebPage", name: g.title, description: g.description, url: `${BASE_URL}/install/`, dateModified: g.checked },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Install guide", item: `${BASE_URL}/install/` },
+        ] },
+        { "@context": "https://schema.org", "@type": "HowTo", name: "How to install an OpenClaw skill from ClawHub", totalTime: "PT5M",
+          step: g.skillSteps.map((st, i) => ({ "@type": "HowToStep", position: i + 1, name: st.title, text: `${fill(st.cmd)}${st.note ? ` (${st.note})` : ''}` })) },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
+      ],
+      bodyContent: body,
+    }));
+    count++;
+  }
 
-  // Versions page
-  writeRoute('/versions', injectMeta(template, {
-    title: 'OpenClaw Version History — Compare All Releases & Features | ClawSkills',
-    description: 'Complete OpenClaw version history with feature comparison tables, release highlights, GitHub links, and migration guides.',
-    canonical: `${BASE_URL}/versions/`,
-    bodyContent: `<h1>OpenClaw Version History</h1><p>Track every OpenClaw release from v0.25 to the latest v0.30. Compare features, view breaking changes, and access GitHub release pages.</p>`
-  }));
-  count++;
+  // Versions page: same sources as src/pages/Versions.tsx.
+  {
+    const rel = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'openclawReleases.json'), 'utf8'));
+    const g = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'versionsGuide.json'), 'utf8'));
+    const rich = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    const stable = rel.releases.filter((r) => r.channel === 'stable');
+    const beta = rel.releases.find((r) => r.channel === 'beta') || stable[0];
+    const cutoff = new Date(`${rel.fetched}T00:00:00Z`); cutoff.setUTCDate(cutoff.getUTCDate() - 30);
+    const last30 = stable.filter((r) => r.date > cutoff.toISOString().slice(0, 10)).length;
+    const url = (v) => `https://github.com/openclaw/openclaw/releases/tag/v${v}`;
+    const latest = stable[0];
+    const body = `<h1>${esc(g.h1)}</h1>`
+      + `<p><strong>Latest stable OpenClaw version: <a href="${url(latest.version)}">${esc(latest.version)}</a></strong>, released ${esc(latest.date)}${latest.contributors ? ` (${latest.commits} commits, ${latest.pullRequests} pull requests, ${latest.contributors} contributors)` : ''}. Latest beta: <a href="${url(beta.version)}">${esc(beta.version)}</a> (${esc(beta.date)}). ${last30} stable releases shipped in the 30 days to ${esc(rel.fetched)}; ${rel.totals.releases} releases (${rel.totals.stable} stable) since ${esc(rel.totals.firstRelease)}. Source: GitHub releases, checked ${esc(rel.fetched)}.</p>`
+      + `<h2>How OpenClaw version numbers work</h2><p>${rich(g.versioning)}</p>`
+      + `<table><caption>${esc(g.channels.caption)}</caption><thead><tr>${g.channels.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${g.channels.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`).join('')}</tbody></table>`
+      + `<h2>Check, update or pin your version</h2><ul>${g.commands.map((c) => `<li>${esc(c.task)}: <code>${esc(c.cmd.replace('{stable}', latest.version))}</code></li>`).join('')}</ul>`
+      + `<p>New install? Start with the <a href="/articles/openclaw-setup-guide-2026/">OpenClaw setup guide</a>; to add skills see <a href="/install/">how to install OpenClaw skills</a>.</p>`
+      + `<h2>Stable release history</h2><table><caption>Stable OpenClaw releases, newest first (GitHub release notes)</caption><thead><tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col">Commits</th><th scope="col">Pull requests</th><th scope="col">Contributors</th></tr></thead><tbody>${stable.slice(0, 40).map((r) => `<tr><th scope="row"><a href="${url(r.version)}">${esc(r.version)}</a></th><td>${esc(r.date)}</td><td>${r.commits ?? '—'}</td><td>${r.pullRequests ?? '—'}</td><td>${r.contributors ?? '—'}</td></tr>`).join('')}</tbody></table>`
+      + `<h2>Questions</h2>${g.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}`
+      + `<h2>Sources</h2><ul>${g.sources.map((src) => `<li><a href="${esc(src.url)}">${esc(src.label)}</a></li>`).join('')}</ul>`;
+    writeRoute('/versions', injectMeta(template, {
+      title: g.title,
+      description: g.description,
+      canonical: `${BASE_URL}/versions/`,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "WebPage", name: g.title, description: g.description, url: `${BASE_URL}/versions/`, dateModified: rel.fetched },
+        { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "OpenClaw", applicationCategory: "DeveloperApplication", operatingSystem: "macOS, Linux, Windows", softwareVersion: latest.version, license: "https://opensource.org/licenses/MIT", url: "https://openclaw.ai/", downloadUrl: `https://www.npmjs.com/package/openclaw/v/${latest.version}`, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "OpenClaw versions", item: `${BASE_URL}/versions/` },
+        ] },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
+      ],
+      bodyContent: body,
+    }));
+    count++;
+  }
 
   // Cloudflare Pages serves this document with HTTP 404 for unknown paths.
   // Known routes above remain prerendered and continue to return HTTP 200.

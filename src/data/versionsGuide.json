@@ -1,0 +1,38 @@
+{
+  "title": "OpenClaw Versions: Latest Release & Version History",
+  "description": "Latest OpenClaw version, every stable release with dates and contributor counts from GitHub, how version numbers work, and how to check, update or pin a version.",
+  "h1": "OpenClaw versions and release history",
+  "versioning": "OpenClaw uses calendar versions: **year.month.number**, for example `2026.12.14`. The last number counts releases within that month's line and can pass 31 (`2026.11.33`), so it is not a day of the month. Betas carry a suffix such as `2026.12.15-beta.3`.",
+  "channels": {
+    "caption": "OpenClaw release channels (docs.openclaw.ai, December 2026)",
+    "headers": ["Channel", "What you get", "Switch to it"],
+    "rows": [
+      ["stable", "npm tag latest. Recommended for most users.", "openclaw update --channel stable"],
+      ["extended-stable", "A trailing, supported monthly line. Package installs only; never applied automatically.", "openclaw update --channel extended-stable"],
+      ["beta", "Newest build before promotion to stable. An older beta never replaces a newer stable.", "openclaw update --channel beta"],
+      ["dev", "Moving head of main from Git. Not for production gateways.", "openclaw update --channel dev"]
+    ]
+  },
+  "commands": [
+    { "task": "Check your version", "cmd": "openclaw --version" },
+    { "task": "See update status and history", "cmd": "openclaw update status" },
+    { "task": "Preview an update", "cmd": "openclaw update --dry-run" },
+    { "task": "Update to the newest release on your channel", "cmd": "openclaw update" },
+    { "task": "Install one exact version with npm", "cmd": "npm install -g openclaw@{stable} --allow-scripts=openclaw" },
+    { "task": "Health check after updating", "cmd": "openclaw doctor" }
+  ],
+  "faqs": [
+    { "question": "What is the latest version of OpenClaw?", "answer": "The latest stable release is shown at the top of this page, taken from GitHub releases and npm's latest tag; the page checks GitHub again when you open it. Run openclaw --version to see the version you have." },
+    { "question": "How do OpenClaw version numbers work?", "answer": "They are calendar versions in the form year.month.number, such as 2026.12.14. The last number counts releases within the month's line and can go past 31, so it is not a date. Beta builds add a suffix like -beta.3." },
+    { "question": "How often is OpenClaw released?", "answer": "Very often: the counts on this page come straight from GitHub releases. Most weeks see several stable releases, each listing its commits, pull requests and contributors in the release notes." },
+    { "question": "How do I update OpenClaw?", "answer": "Run openclaw update. It prepares the new version beside the running one, checks it, starts a trial and rolls back automatically if the new Gateway cannot start. Use openclaw update --dry-run to preview and openclaw update status to see history." },
+    { "question": "Should I use the stable or beta channel?", "answer": "Stable, unless you are testing. Beta builds are vetted there before being promoted to stable without a version bump; dev follows the main branch and the docs say not to run it for production gateways." },
+    { "question": "How do I install a specific OpenClaw version?", "answer": "With npm: npm install -g openclaw@<version> --allow-scripts=openclaw, then run openclaw update so the running Gateway switches over. Pinning an older version means missing security fixes, so move forward when you can." }
+  ],
+  "sources": [
+    { "label": "GitHub: openclaw/openclaw releases", "url": "https://github.com/openclaw/openclaw/releases" },
+    { "label": "OpenClaw docs: release channels", "url": "https://docs.openclaw.ai/install/development-channels" },
+    { "label": "OpenClaw docs: updating", "url": "https://docs.openclaw.ai/install/updating" },
+    { "label": "npm: openclaw package", "url": "https://www.npmjs.com/package/openclaw" }
+  ]
+}

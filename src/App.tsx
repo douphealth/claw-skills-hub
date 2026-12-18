@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { LazyMotion, domAnimation } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,12 +9,13 @@ import { initGA, trackPageView } from "./lib/googleAnalytics";
 import { buildInfo } from "./lib/buildInfo";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
-import ChatWidget from "@/components/ChatWidget";
 
 // Eager load the landing page for fast first paint
 import Index from "./pages/Index";
 
 // Lazy load all other routes for code splitting
+// The assistant button is not needed for first paint.
+const ChatWidget = lazy(() => import("@/components/ChatWidget"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const SkillsDirectory = lazy(() => import("./pages/SkillsDirectory"));
 const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
@@ -71,6 +73,8 @@ const App = () => {
   }, []);
 
   return (
+    // `m` components + domAnimation instead of `motion`: same animations, ~20 KB less JS.
+    <LazyMotion features={domAnimation}>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
@@ -104,11 +108,14 @@ const App = () => {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
-            <ChatWidget />
+            <Suspense fallback={null}>
+              <ChatWidget />
+            </Suspense>
           </BrowserRouter>
         </ErrorBoundary>
       </TooltipProvider>
     </QueryClientProvider>
+    </LazyMotion>
   );
 };
 

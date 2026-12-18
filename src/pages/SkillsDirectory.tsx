@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Search, Star, Shield, ShieldCheck, ShieldAlert, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -36,7 +36,7 @@ const SkillsDirectory = () => {
 
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Skills Directory", url: "/skills" },
+    { name: "Skills Directory", url: "/skills/" },
   ]);
 
   const listJsonLd = itemListJsonLd(
@@ -51,7 +51,7 @@ const SkillsDirectory = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="OpenClaw Skill Guides — Documented Skills & Ecosystem Catalog"
-        description="Browse documented OpenClaw skill guides with install commands, ratings, and trust signals. The wider OpenClaw ecosystem catalogs 5,705+ skills."
+        description="Browse documented OpenClaw skill guides with install commands, ratings, and trust signals. ClawHub hosts the full public catalogue."
         canonical="https://openclaw-skillshub.com/skills/"
         jsonLd={[bJsonLd, listJsonLd]}
       />
@@ -78,7 +78,7 @@ const SkillsDirectory = () => {
               Explore <span className="text-gradient">OpenClaw Skill Guides</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Browse documented skill profiles with install commands, ratings, and trust signals. The wider OpenClaw ecosystem catalogs 5,705+ skills.
+              Browse documented skill profiles with install commands, ratings, and trust signals. ClawHub hosts the full public catalogue.
             </p>
           </motion.div>
 

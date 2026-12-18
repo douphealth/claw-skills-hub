@@ -1,290 +1,330 @@
-import { useState, useCallback, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useCallback, useMemo, Fragment } from "react";
+import { m as motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  Terminal, Copy, Check, Search, Shield, Star,
-  Apple, Monitor as MonitorIcon, HardDrive, ChevronDown, ChevronUp,
-  ArrowRight, Sparkles, Download, Zap, BookOpen,
+  Terminal, Copy, Check, ShieldCheck, ChevronDown, ArrowRight, Download, Wrench, BookOpen, Package, ExternalLink,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import {
-  Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink,
-  BreadcrumbPage, BreadcrumbSeparator,
+  Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { skills, categories, type Skill } from "@/data/skills";
+import { skills } from "@/data/skills";
+import { installCommand } from "@/data/skillRegistry";
+import guide from "@/data/installGuide.json";
 import { breadcrumbJsonLd, webPageJsonLd, faqJsonLd } from "@/utils/jsonLd";
-import installHero from "@/assets/install-center-hero.jpg";
+import installHero from "@/assets/install-center-hero.webp";
 import { skillPath } from "@/lib/routeUrls";
 
-type Platform = "macos" | "linux" | "windows";
+/** Renders `code` and **bold** inside guide text. */
+const Rich = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith("`") ? (
+        <code key={i} className="font-mono text-[0.9em] text-primary bg-primary/10 rounded px-1 py-0.5">{part.slice(1, -1)}</code>
+      ) : part.startsWith("**") ? (
+        <strong key={i} className="text-foreground"><Rich text={part.slice(2, -2)} /></strong>
+      ) : (
+        <Fragment key={i}>{part}</Fragment>
+      ),
+    )}
+  </>
+);
 
-const platforms: { id: Platform; label: string; icon: React.ElementType }[] = [
-  { id: "macos", label: "macOS", icon: Apple },
-  { id: "linux", label: "Linux", icon: HardDrive },
-  { id: "windows", label: "Windows WSL", icon: MonitorIcon },
-];
+const CommandLine = ({ cmd, copied, onCopy }: { cmd: string; copied: boolean; onCopy: (cmd: string) => void }) => (
+  <div className="flex items-center gap-2 rounded-lg bg-background/70 border border-border p-3">
+    <Terminal className="w-4 h-4 text-primary shrink-0 hidden sm:block" aria-hidden="true" />
+    <code className="font-mono text-xs sm:text-sm text-foreground flex-1 overflow-x-auto whitespace-nowrap">{cmd}</code>
+    <button
+      onClick={() => onCopy(cmd)}
+      className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
+      aria-label={`Copy command: ${cmd}`}
+    >
+      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+    </button>
+  </div>
+);
 
-function getPlatformInstallSteps(platform: Platform) {
-  const common = [
-    { title: "Install Node.js (v18+)", cmd: platform === "macos" ? "brew install node" : platform === "linux" ? "curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - && sudo apt-get install -y nodejs" : "wsl --install && curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - && sudo apt-get install -y nodejs", note: platform === "windows" ? "Run this in PowerShell as Administrator, then open WSL" : undefined },
-    { title: "Verify installation", cmd: "node --version && npm --version", note: "Should show v18+ and v9+" },
-    { title: "Install OpenClaw CLI", cmd: "npm install -g clawhub@latest", note: "Installs the OpenClaw command-line tool globally" },
-    { title: "Verify OpenClaw", cmd: "clawhub --version", note: "Confirms OpenClaw CLI is ready" },
-    { title: "Initialize your project", cmd: "clawhub init my-project && cd my-project", note: "Creates a new project with default configuration" },
-    { title: "Install your first skill", cmd: "npx clawhub@latest install gpt-prompt-chainer", note: "Installs the #1 most popular skill" },
-  ];
-  return common;
-}
+const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/i;
 
-const installFaqs = [
-  { question: "How do I install OpenClaw on macOS?", answer: "Install Node.js via Homebrew (brew install node), then run npm install -g clawhub@latest. Verify with clawhub --version. You can then install any skill with npx clawhub@latest install <skill-name>." },
-  { question: "How do I install OpenClaw on Windows?", answer: "OpenClaw requires WSL (Windows Subsystem for Linux). Run wsl --install in PowerShell as Administrator, then install Node.js inside WSL. Finally, run npm install -g clawhub@latest to install the CLI." },
-  { question: "How do I install a specific OpenClaw skill?", answer: "Use the command npx clawhub@latest install <skill-slug>. For example: npx clawhub@latest install gpt-prompt-chainer. You can find skill slugs in the Skills Directory." },
-  { question: "Can I install multiple OpenClaw skills at once?", answer: "Yes! Use npx clawhub@latest install skill-1 skill-2 skill-3 to install multiple skills in a single command. All dependencies are resolved automatically." },
-  { question: "How do I update OpenClaw skills?", answer: "Run npx clawhub@latest update to update all installed skills, or npx clawhub@latest update <skill-name> to update a specific skill to its latest version." },
-  { question: "How do I uninstall an OpenClaw skill?", answer: "Run npx clawhub@latest uninstall <skill-name> to remove a skill. This cleanly removes the SKILL.md file and any associated configuration." },
-];
+const documentedSkills = skills
+  .filter((s) => s.registry)
+  .map((s) => ({ skill: s, top: s.registry!.listings[0], owners: s.registry!.listings.length }))
+  .sort((a, b) => b.top.downloads - a.top.downloads);
 
 const InstallCenter = () => {
-  const [platform, setPlatform] = useState<Platform>("macos");
-  const [search, setSearch] = useState("");
+  const [platform, setPlatform] = useState(guide.platforms[0].id);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
-  const [expandedSkill, setExpandedSkill] = useState<string | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [owner, setOwner] = useState("openclaw");
+  const [slug, setSlug] = useState("demo");
+  const [version, setVersion] = useState("");
+  const [global, setGlobal] = useState(false);
 
   const handleCopy = useCallback((cmd: string) => {
-    navigator.clipboard.writeText(cmd);
+    navigator.clipboard?.writeText(cmd);
     setCopiedCmd(cmd);
     setTimeout(() => setCopiedCmd(null), 2000);
   }, []);
 
-  const filtered = useMemo(() => {
-    let result = skills;
-    if (activeCategory) result = result.filter(s => s.categorySlug === activeCategory);
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      result = result.filter(s => s.name.toLowerCase().includes(q) || s.slug.includes(q) || s.description.toLowerCase().includes(q));
-    }
-    return result;
-  }, [search, activeCategory]);
+  const builtSteps = useMemo(() => {
+    const o = owner.replace(/^@/, "").trim();
+    const s = slug.trim();
+    const valid = SLUG_RE.test(o) && SLUG_RE.test(s);
+    const ref = valid ? `@${o}/${s}` : "@owner/slug";
+    const v = version.trim() && /^[\w.-]+$/.test(version.trim()) ? ` --version ${version.trim()}` : "";
+    return guide.skillSteps.map((step) => ({
+      ...step,
+      cmd: step.cmd
+        .replace("{query}", valid ? s.replace(/-/g, " ") : "calendar")
+        .replace("{ref}", ref)
+        .replace("{version}", v)
+        .replace("{scope}", global ? " --global" : ""),
+    }));
+  }, [owner, slug, version, global]);
 
-  const steps = getPlatformInstallSteps(platform);
+  const steps = guide.platforms.find((p) => p.id === platform)?.steps ?? guide.platforms[0].steps;
 
-  const bJsonLd = breadcrumbJsonLd([
-    { name: "Home", url: "/" },
-    { name: "Installation Center", url: "/install" },
-  ]);
-  const pJsonLd = webPageJsonLd(
-    "OpenClaw Installation Center",
-    "Install commands for OpenClaw and 5,705+ indexed skills. Step-by-step guides for macOS, Linux, and Windows WSL.",
-    "/install"
-  );
-  const fJson = faqJsonLd(installFaqs);
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Home", url: "/" },
+      { name: "Install guide", url: "/install/" },
+    ]),
+    webPageJsonLd(guide.title, guide.description, "/install/"),
+    ...(faqJsonLd(guide.faqs) ? [faqJsonLd(guide.faqs)!] : []),
+  ];
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead
-        title="Installation Center — OpenClaw Setup & Skill Install Commands"
-        description="Install commands for OpenClaw and 5,705+ indexed skills. Step-by-step guides for macOS, Linux, and Windows WSL with one-click copy."
-        canonical="https://openclaw-skillshub.com/install/"
-        jsonLd={[bJsonLd, pJsonLd, ...(fJson ? [fJson] : [])]}
-      />
+      <SEOHead title={guide.title} description={guide.description} canonical="https://openclaw-skillshub.com/install/" jsonLd={jsonLd} />
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative pt-28 pb-20 overflow-hidden">
+      <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={installHero} alt="OpenClaw installation command center" className="w-full h-full object-cover opacity-20" loading="eager" />
+          <img src={installHero} alt="" aria-hidden="true" className="w-full h-full object-cover opacity-20" loading="eager" fetchPriority="high" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
         </div>
         <div className="relative z-10 container mx-auto px-4 sm:px-6 max-w-5xl">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem><BreadcrumbPage>Installation Center</BreadcrumbPage></BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-8">
-            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span className="text-xs font-medium text-muted-foreground">Enterprise-Grade Commands</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 leading-tight">
-              Installation <span className="text-gradient">Command Center</span>
-            </h1>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              Copy-paste ready commands for every platform. Set up OpenClaw and install any of 5,705+ indexed skills in seconds.
-            </p>
-          </motion.div>
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem><BreadcrumbPage>Install guide</BreadcrumbPage></BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <h1 className="mt-8 text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-5 leading-tight">{guide.h1}</h1>
+          <div className="glass rounded-2xl p-5 sm:p-6 border-l-4 border-primary max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">Short answer</p>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed"><Rich text={guide.answer} /></p>
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">
+            Checked against the official OpenClaw and ClawHub docs on {guide.checked}. Independent guide, not affiliated with OpenClaw or ClawHub.
+          </p>
         </div>
       </section>
 
-      {/* Platform Setup */}
-      <section className="pb-16">
+      {/* Command builder */}
+      <section className="pb-14" aria-labelledby="builder">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-2xl font-bold text-foreground mb-2 flex items-center gap-2">
-              <Download className="w-5 h-5 text-primary" /> Quick Start Setup
-            </h2>
-            <p className="text-muted-foreground mb-6 text-sm sm:text-base">Choose your platform and follow the steps to get OpenClaw running.</p>
-
-            {/* Platform tabs */}
-            <div className="flex flex-wrap gap-2 mb-8">
-              {platforms.map((p) => {
-                const Icon = p.icon;
-                return (
-                  <button
-                    key={p.id}
-                    onClick={() => setPlatform(p.id)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                      platform === p.id
-                        ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                        : "glass text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    {p.label}
-                  </button>
-                );
-              })}
+          <h2 id="builder" className="text-2xl font-bold text-foreground mb-2 flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-primary" /> Install a skill safely: your commands
+          </h2>
+          <p className="text-muted-foreground mb-5 text-sm sm:text-base">
+            Type the publisher and skill name from its ClawHub page. The five commands below update as you type.
+          </p>
+          <div className="glass rounded-2xl p-4 sm:p-6">
+            <div className="grid sm:grid-cols-4 gap-3 mb-5">
+              <label className="text-xs text-muted-foreground">Publisher (owner)
+                <input value={owner} onChange={(e) => setOwner(e.target.value)} className="mt-1 w-full h-10 rounded-lg bg-secondary border border-border px-3 text-sm text-foreground font-mono" spellCheck={false} />
+              </label>
+              <label className="text-xs text-muted-foreground">Skill (slug)
+                <input value={slug} onChange={(e) => setSlug(e.target.value)} className="mt-1 w-full h-10 rounded-lg bg-secondary border border-border px-3 text-sm text-foreground font-mono" spellCheck={false} />
+              </label>
+              <label className="text-xs text-muted-foreground">Version (optional)
+                <input value={version} onChange={(e) => setVersion(e.target.value)} placeholder="latest" className="mt-1 w-full h-10 rounded-lg bg-secondary border border-border px-3 text-sm text-foreground font-mono" spellCheck={false} />
+              </label>
+              <label className="text-xs text-muted-foreground flex items-end gap-2 pb-2.5 cursor-pointer">
+                <input type="checkbox" checked={global} onChange={(e) => setGlobal(e.target.checked)} className="accent-[hsl(var(--primary))] w-4 h-4" />
+                Install for every agent (--global)
+              </label>
             </div>
-
-            {/* Steps */}
-            <div className="space-y-4">
-              {steps.map((step, i) => (
-                <motion.div
-                  key={`${platform}-${i}`}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="glass rounded-xl p-4 sm:p-5"
-                >
-                  <div className="flex items-start gap-3 sm:gap-4">
-                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5">
-                      {i + 1}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-sm font-semibold text-foreground mb-2">{step.title}</h3>
-                      <div className="flex items-center gap-2 glass rounded-lg p-3 group">
-                        <Terminal className="w-4 h-4 text-primary shrink-0 hidden sm:block" />
-                        <code className="font-mono text-xs sm:text-sm text-muted-foreground flex-1 overflow-x-auto whitespace-nowrap">{step.cmd}</code>
-                        <button onClick={() => handleCopy(step.cmd)} className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
-                          {copiedCmd === step.cmd ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
-                        </button>
-                      </div>
-                      {step.note && <p className="text-xs text-muted-foreground mt-2">{step.note}</p>}
-                    </div>
+            <ol className="space-y-4">
+              {builtSteps.map((step, i) => (
+                <li key={step.title} className="flex gap-3">
+                  <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5">{i + 1}</span>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-sm font-semibold text-foreground mb-2">{step.title}</h3>
+                    <CommandLine cmd={step.cmd} copied={copiedCmd === step.cmd} onCopy={handleCopy} />
+                    {step.note && <p className="text-xs text-muted-foreground mt-2">{step.note}</p>}
                   </div>
-                </motion.div>
+                </li>
               ))}
-            </div>
-          </motion.div>
+            </ol>
+          </div>
         </div>
       </section>
 
-      {/* Skill Installer */}
-      <section className="pb-16">
+      {/* Install OpenClaw */}
+      <section className="pb-14" aria-labelledby="setup">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-2xl font-bold text-foreground mb-2 flex items-center gap-2">
-              <Zap className="w-5 h-5 text-primary" /> Install Any Skill
-            </h2>
-            <p className="text-muted-foreground mb-6 text-sm sm:text-base">Search and get instant install commands for all 5,705+ indexed skills.</p>
-
-            {/* Search */}
-            <div className="relative mb-4">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                placeholder="Search skills by name..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-10 bg-secondary border-border h-11 text-foreground"
-              />
-            </div>
-
-            {/* Category filter */}
-            <div className="flex flex-wrap gap-2 mb-6">
+          <h2 id="setup" className="text-2xl font-bold text-foreground mb-2 flex items-center gap-2">
+            <Download className="w-5 h-5 text-primary" /> No OpenClaw yet? Install it first
+          </h2>
+          <p className="text-muted-foreground mb-5 text-sm sm:text-base">
+            Official commands. The full walkthrough is in the <Link to="/articles/openclaw-setup-guide-2026/" className="text-primary hover:underline">OpenClaw setup guide</Link>.
+          </p>
+          <div className="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Platform">
+            {guide.platforms.map((p) => (
               <button
-                onClick={() => setActiveCategory(null)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${!activeCategory ? "bg-primary text-primary-foreground" : "glass text-muted-foreground hover:text-foreground"}`}
+                key={p.id}
+                role="tab"
+                aria-selected={platform === p.id}
+                onClick={() => setPlatform(p.id)}
+                className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${platform === p.id ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" : "glass text-muted-foreground hover:text-foreground"}`}
               >
-                All
+                {p.label}
               </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat.slug}
-                  onClick={() => setActiveCategory(activeCategory === cat.slug ? null : cat.slug)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${activeCategory === cat.slug ? "bg-primary text-primary-foreground" : "glass text-muted-foreground hover:text-foreground"}`}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-
-            {/* Results count */}
-            <p className="text-xs text-muted-foreground mb-4">{filtered.length} skills found</p>
-
-            {/* Skill list */}
-            <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1">
-              {filtered.slice(0, 50).map((skill) => (
-                <SkillInstallCard
-                  key={skill.slug}
-                  skill={skill}
-                  expanded={expandedSkill === skill.slug}
-                  onToggle={() => setExpandedSkill(expandedSkill === skill.slug ? null : skill.slug)}
-                  onCopy={handleCopy}
-                  copiedCmd={copiedCmd}
-                />
-              ))}
-              {filtered.length > 50 && (
-                <p className="text-center text-sm text-muted-foreground py-4">
-                  Showing 50 of {filtered.length} skills. Narrow your search to find more.
-                </p>
-              )}
-              {filtered.length === 0 && (
-                <div className="text-center py-12">
-                  <p className="text-muted-foreground">No skills found. Try a different search.</p>
+            ))}
+          </div>
+          <ol className="space-y-4">
+            {steps.map((step, i) => (
+              <motion.li key={`${platform}-${i}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-xl p-4 sm:p-5 flex gap-3">
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5">{i + 1}</span>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-sm font-semibold text-foreground mb-2">{step.title}</h3>
+                  <CommandLine cmd={step.cmd} copied={copiedCmd === step.cmd} onCopy={handleCopy} />
+                  {"note" in step && step.note && <p className="text-xs text-muted-foreground mt-2">{step.note}</p>}
                 </div>
-              )}
-            </div>
-          </motion.div>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Which command + lifecycle */}
+      <section className="pb-14" aria-labelledby="which">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 id="which" className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
+            <Package className="w-5 h-5 text-primary" /> openclaw skills or clawhub?
+          </h2>
+          <div className="overflow-x-auto glass rounded-xl">
+            <table className="w-full text-sm">
+              <caption className="text-left text-xs text-muted-foreground p-3">{guide.which.caption}</caption>
+              <thead>
+                <tr className="border-b border-border">
+                  {guide.which.headers.map((h) => <th key={h} scope="col" className="text-left p-3 font-semibold text-foreground">{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {guide.which.rows.map((row) => (
+                  <tr key={row[0]} className="border-b border-border/50 last:border-0 align-top">
+                    <th scope="row" className="text-left p-3 font-medium text-foreground">{row[0]}</th>
+                    <td className="p-3"><code className="font-mono text-xs text-primary">{row[1]}</code></td>
+                    <td className="p-3 text-muted-foreground">{row[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="text-lg font-semibold text-foreground mt-8 mb-3">Update, list and remove skills</h3>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {guide.lifecycle.map((item) => (
+              <div key={item.task}>
+                <p className="text-xs font-semibold text-muted-foreground mb-1.5">{item.task}</p>
+                <CommandLine cmd={item.cmd} copied={copiedCmd === item.cmd} onCopy={handleCopy} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Troubleshooting */}
+      <section className="pb-14" aria-labelledby="fixes">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 id="fixes" className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
+            <Wrench className="w-5 h-5 text-primary" /> Common install errors and fixes
+          </h2>
+          <div className="space-y-3">
+            {guide.troubleshooting.map((t) => (
+              <details key={t.problem} className="glass rounded-xl group">
+                <summary className="p-4 cursor-pointer list-none flex items-center justify-between text-sm font-semibold text-foreground hover:text-primary transition-colors">
+                  <code className="font-mono">{t.problem}</code>
+                  <ChevronDown className="w-4 h-4 text-muted-foreground group-open:rotate-180 transition-transform shrink-0 ml-2" />
+                </summary>
+                <p className="px-4 pb-4 text-sm text-muted-foreground leading-relaxed">{t.fix}</p>
+              </details>
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground mt-4">
+            Still stuck? See <Link to="/articles/openclaw-skill-not-loading-fixes/" className="text-primary hover:underline">skill not loading: fixes</Link>.
+          </p>
+        </div>
+      </section>
+
+      {/* Documented skills */}
+      <section className="pb-14" aria-labelledby="documented">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 id="documented" className="text-2xl font-bold text-foreground mb-2">Install commands for documented skills</h2>
+          <p className="text-muted-foreground mb-5 text-sm">Most-downloaded publisher on ClawHub for each name. Check the skill page for the other publishers before you pick one.</p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {documentedSkills.map(({ skill, top, owners }) => {
+              const cmd = installCommand(top.owner, skill.slug);
+              return (
+                <div key={skill.slug} className="glass rounded-xl p-4">
+                  <div className="flex items-baseline justify-between gap-2 mb-2">
+                    <Link to={skillPath(skill.categorySlug, skill.slug)} className="text-sm font-semibold text-foreground hover:text-primary">{skill.name}</Link>
+                    <span className="text-[11px] text-muted-foreground shrink-0">
+                      {top.downloads.toLocaleString("en-US")} downloads{owners > 1 ? ` · ${owners} publishers` : ""}
+                    </span>
+                  </div>
+                  <CommandLine cmd={cmd} copied={copiedCmd === cmd} onCopy={handleCopy} />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="pb-16">
+      <section className="pb-14" aria-labelledby="faq">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-          <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-primary" /> Installation FAQ
+          <h2 id="faq" className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-primary" /> Questions
           </h2>
-          <div className="space-y-4">
-            {installFaqs.map((faq, i) => (
-              <motion.details
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="glass rounded-xl group"
-              >
-                <summary className="p-5 cursor-pointer list-none flex items-center justify-between text-sm font-semibold text-foreground hover:text-primary transition-colors">
-                  {faq.question}
-                  <ChevronDown className="w-4 h-4 text-muted-foreground group-open:rotate-180 transition-transform shrink-0 ml-2" />
-                </summary>
-                <div className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
-                  {faq.answer}
-                </div>
-              </motion.details>
+          <div className="space-y-3">
+            {guide.faqs.map((faq) => (
+              <div key={faq.question} className="glass rounded-xl p-4 sm:p-5">
+                <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2">{faq.question}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+              </div>
             ))}
+          </div>
+
+          <div className="mt-8 grid sm:grid-cols-2 gap-3">
+            {[
+              { to: "/articles/how-to-audit-skill-md/", label: "How to audit a SKILL.md before installing" },
+              { to: "/glossary/what-is-clawhub/", label: "What is ClawHub?" },
+              { to: "/tutorials/openclaw-skill-security-checklist/", label: "Skill security checklist" },
+              { to: "/articles/openclaw-skills-vs-plugins-vs-mcp/", label: "Skills vs plugins vs MCP" },
+            ].map((l) => (
+              <Link key={l.to} to={l.to} className="glass rounded-xl p-4 text-sm text-foreground hover:text-primary flex items-center justify-between">
+                {l.label} <ArrowRight className="w-4 h-4" />
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-8 text-xs text-muted-foreground">
+            <p className="font-semibold mb-1">Sources</p>
+            <ul className="space-y-1">
+              {guide.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary inline-flex items-center gap-1">
+                    {s.label} <ExternalLink className="w-3 h-3" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -293,84 +333,5 @@ const InstallCenter = () => {
     </div>
   );
 };
-
-function SkillInstallCard({
-  skill,
-  expanded,
-  onToggle,
-  onCopy,
-  copiedCmd,
-}: {
-  skill: Skill;
-  expanded: boolean;
-  onToggle: () => void;
-  onCopy: (cmd: string) => void;
-  copiedCmd: string | null;
-}) {
-  const installCmd = `npx clawhub@latest install ${skill.slug}`;
-  const verifyCmd = `clawhub list --installed | grep ${skill.slug}`;
-  const uninstallCmd = `npx clawhub@latest uninstall ${skill.slug}`;
-
-  return (
-    <div className="glass rounded-xl overflow-hidden">
-      <button onClick={onToggle} className="w-full p-4 flex items-center gap-3 text-left hover:bg-secondary/30 transition-colors">
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="text-sm font-semibold text-foreground">{skill.name}</h3>
-            <Badge variant="outline" className="text-[10px] border-border text-muted-foreground">{skill.category}</Badge>
-            {skill.securityStatus === "verified" && (
-              <Shield className="w-3.5 h-3.5 text-green-400" />
-            )}
-          </div>
-          <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{skill.description}</p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1 text-yellow-400">
-            <Star className="w-3 h-3 fill-current" />
-            <span className="text-xs">{skill.rating}</span>
-          </div>
-          {expanded ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
-        </div>
-      </button>
-
-      <AnimatePresence>
-        {expanded && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden"
-          >
-            <div className="px-4 pb-4 space-y-3 border-t border-border pt-3">
-              {[
-                { label: "Install", cmd: installCmd },
-                { label: "Verify", cmd: verifyCmd },
-                { label: "Uninstall", cmd: uninstallCmd },
-              ].map((item) => (
-                <div key={item.label}>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-primary mb-1 block">{item.label}</span>
-                  <div className="flex items-center gap-2 glass rounded-lg p-2.5">
-                    <Terminal className="w-3.5 h-3.5 text-primary shrink-0 hidden sm:block" />
-                    <code className="font-mono text-xs text-muted-foreground flex-1 overflow-x-auto whitespace-nowrap">{item.cmd}</code>
-                    <button onClick={() => onCopy(item.cmd)} className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
-                      {copiedCmd === item.cmd ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
-                    </button>
-                  </div>
-                </div>
-              ))}
-              <Link
-                to={skillPath(skill.categorySlug, skill.slug)}
-                className="inline-flex items-center gap-1 text-xs text-primary hover:underline mt-1"
-              >
-                Full skill details <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 export default InstallCenter;

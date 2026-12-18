@@ -1,0 +1,83 @@
+{
+  "checked": "2026-12-18",
+  "sources": [
+    { "label": "OpenClaw docs: openclaw skills CLI", "url": "https://docs.openclaw.ai/cli/skills" },
+    { "label": "ClawHub docs: quickstart", "url": "https://github.com/openclaw/clawhub/blob/main/docs/quickstart.md" },
+    { "label": "ClawHub docs: CLI reference", "url": "https://github.com/openclaw/clawhub/blob/main/docs/cli.md" },
+    { "label": "ClawHub docs: troubleshooting", "url": "https://github.com/openclaw/clawhub/blob/main/docs/troubleshooting.md" }
+  ],
+  "title": "How to Install OpenClaw Skills from ClawHub (2026)",
+  "description": "Install OpenClaw skills with openclaw skills install @owner/slug: search, verify, install, update and remove, plus fixes for clawhub command not found and 429 errors.",
+  "h1": "How to install OpenClaw skills from ClawHub",
+  "answer": "Install a skill from inside OpenClaw with **`openclaw skills install @owner/slug`**. Always include the publisher: several people can publish a skill under the same name. Run `openclaw skills verify @owner/slug` first to see ClawHub's scan results. The separate `clawhub` CLI (`npm i -g clawhub`) is for publishing, inspecting files and removing skills.",
+  "platforms": [
+    {
+      "id": "macos",
+      "label": "macOS / Linux",
+      "steps": [
+        { "title": "Install OpenClaw (official installer)", "cmd": "curl -fsSL https://openclaw.ai/install.sh | bash", "note": "Read the script first if your policy requires it. It installs Node if needed and starts onboarding." },
+        { "title": "Finish setup and start the Gateway", "cmd": "openclaw onboard --install-daemon" },
+        { "title": "Check it works", "cmd": "openclaw --version && openclaw doctor" }
+      ]
+    },
+    {
+      "id": "windows",
+      "label": "Windows",
+      "steps": [
+        { "title": "Install OpenClaw (PowerShell)", "cmd": "iwr -useb https://openclaw.ai/install.ps1 | iex", "note": "Or run the macOS/Linux installer inside WSL2." },
+        { "title": "Finish setup and start the Gateway", "cmd": "openclaw onboard --install-daemon" },
+        { "title": "Check it works", "cmd": "openclaw --version; openclaw doctor" }
+      ]
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "steps": [
+        { "title": "Install with npm (Node 24.16+ or 26.1+)", "cmd": "npm install -g openclaw@latest --allow-scripts=openclaw", "note": "The docs recommend Node 26." },
+        { "title": "Finish setup and start the Gateway", "cmd": "openclaw onboard --install-daemon" },
+        { "title": "Check it works", "cmd": "openclaw --version && openclaw doctor" }
+      ]
+    }
+  ],
+  "skillSteps": [
+    { "title": "Find the skill", "cmd": "openclaw skills search \"{query}\"", "note": "Note the publisher (@owner). The same slug can belong to several people." },
+    { "title": "Read its files before installing", "cmd": "clawhub inspect {ref} --files", "note": "Needs the ClawHub CLI: npm i -g clawhub. Read SKILL.md and any scripts." },
+    { "title": "Check ClawHub's scan results", "cmd": "openclaw skills verify {ref}{version}", "note": "Add --card for a readable summary. It exits with an error when ClawHub's decision is fail." },
+    { "title": "Install it", "cmd": "openclaw skills install {ref}{version}{scope}", "note": "Goes into the active workspace's skills/ folder; --global uses the shared managed folder." },
+    { "title": "Confirm the agent can use it", "cmd": "openclaw skills check", "note": "Lists which installed skills are ready and visible to the agent." }
+  ],
+  "lifecycle": [
+    { "task": "Update one skill", "cmd": "openclaw skills update @owner/slug" },
+    { "task": "Update every tracked skill", "cmd": "openclaw skills update --all" },
+    { "task": "List installed skills", "cmd": "openclaw skills list" },
+    { "task": "Remove a skill", "cmd": "clawhub uninstall @owner/slug" },
+    { "task": "Freeze a skill at its current version", "cmd": "clawhub pin slug --reason \"reviewed\"" }
+  ],
+  "which": {
+    "caption": "openclaw skills or clawhub? Which command to use (official docs, December 2026)",
+    "headers": ["Task", "Use", "Why"],
+    "rows": [
+      ["Install, update, verify a skill", "openclaw skills …", "Installs into the agent's workspace and records the source so updates keep working"],
+      ["Read a skill's files without installing", "clawhub inspect @owner/slug --files", "Shows SKILL.md and scripts straight from the registry"],
+      ["Remove a ClawHub skill", "clawhub uninstall @owner/slug", "OpenClaw's docs point to the ClawHub CLI for removal"],
+      ["Publish or manage your own skills", "clawhub login, clawhub skill publish", "Publishing needs a signed-in ClawHub account"],
+      ["Install a plugin (not a skill)", "openclaw plugins install @publisher/package", "Plugins are packages; skills are SKILL.md folders"]
+    ]
+  },
+  "troubleshooting": [
+    { "problem": "clawhub: command not found", "fix": "The ClawHub CLI is separate from OpenClaw. Install it with npm i -g clawhub (or pnpm add -g clawhub). If it is installed but not found, npm's global bin folder is missing from PATH: run npm config get prefix and add its bin folder to PATH. For a one-off command, npx clawhub@latest works too." },
+    { "problem": "Rate limit exceeded (429)", "fix": "ClawHub limits anonymous requests per IP, so a shared office or VPN address can hit it quickly. Wait for the Retry-After time in the response and sign in with clawhub login where you can." },
+    { "problem": "Installed, but the agent doesn't use the skill", "fix": "Run openclaw skills check to see whether it is ready and visible to that agent. A missing binary, environment variable or config key keeps a skill from loading. See the skill-not-loading fixes guide." },
+    { "problem": "Install stops with a policy warning", "fix": "Your security.installPolicy flagged the skill. Read the findings it prints; type the skill name to continue, or pass --acknowledge-install-policy-warning in scripts. Nothing overrides a block." },
+    { "problem": "update refuses because of local changes", "fix": "Your files no longer match a published version. Keep your edits and skip the update, or overwrite them with clawhub update @owner/slug --force." },
+    { "problem": "Which publisher is the real one?", "fix": "Compare publishers on the skill's ClawHub page: downloads, scan results and whether the source repository matches. Our documented skill pages list every publisher of a name side by side." }
+  ],
+  "faqs": [
+    { "question": "What is the command to install an OpenClaw skill?", "answer": "openclaw skills install @owner/slug, for example openclaw skills install @openclaw/demo. Add --version to pin a release or --global to install for every agent. Using the owner prefix matters because several publishers can share one skill name." },
+    { "question": "Do I need the clawhub CLI to install skills?", "answer": "No. OpenClaw installs ClawHub skills itself with openclaw skills install. Install the clawhub CLI (npm i -g clawhub) when you want to read a skill's files before installing, remove a skill, or publish your own." },
+    { "question": "Is clawhub install @owner/slug still valid?", "answer": "Yes. The ClawHub CLI can install a skill into a folder with clawhub install @owner/slug. Inside OpenClaw, the docs recommend openclaw skills install so OpenClaw records where the skill came from and can verify and update it later." },
+    { "question": "Where are OpenClaw skills installed?", "answer": "In the active workspace's skills/ folder by default. --global puts the skill in the shared managed skills folder, and --agent <id> targets one configured agent's workspace." },
+    { "question": "How do I check a skill is safe before installing it?", "answer": "Read its files with clawhub inspect @owner/slug --files, run openclaw skills verify @owner/slug to see ClawHub's scan decision, and check which keys, binaries and network access SKILL.md asks for. A clean scan lowers the risk; it does not prove the skill is safe." },
+    { "question": "How do I update or remove OpenClaw skills?", "answer": "Update one with openclaw skills update @owner/slug or all with openclaw skills update --all. Remove one with clawhub uninstall @owner/slug, which asks for confirmation before deleting the folder." }
+  ]
+}
