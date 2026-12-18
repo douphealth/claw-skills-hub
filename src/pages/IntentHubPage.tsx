@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { m as motion } from "framer-motion";
 import { Terminal, Copy, Check, Star, ArrowRight, ShieldCheck, Shield, ShieldAlert, Zap, Clock } from "lucide-react";
 import { BookOpen, Brain, Cloud, Globe, GraduationCap, HeartPulse, ListChecks, Megaphone, Monitor, Search } from "lucide-react";
@@ -12,7 +12,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import NewsletterSection from "@/components/NewsletterSection";
-import { getHubBySlug, getHubSkills } from "@/data/intentHubs";
+import { getHubBySlug, getHubSkills, hubPath } from "@/data/intentHubs";
 import { faqJsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/utils/jsonLd";
 import type { Skill } from "@/data/skills";
 import { skillPath } from "@/lib/routeUrls";
@@ -89,6 +89,8 @@ const SkillRow = ({ skill, index }: { skill: Skill; index: number }) => {
 const IntentHubPage = () => {
   const { hubSlug } = useParams<{ hubSlug: string }>();
   const hub = getHubBySlug(hubSlug || "");
+  // Merged hubs 301 at the edge; this covers in-app navigation to an old URL.
+  if (hub && hubPath(hub) !== `/use-cases/${hub.slug}/`) return <Navigate to={hubPath(hub)} replace />;
 
   if (!hub) {
     return (

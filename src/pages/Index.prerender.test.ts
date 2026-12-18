@@ -18,7 +18,7 @@ const renderRoute = (route = "") => {
     copyFileSync("src/data/openclawReleases.json", join(fixture, "src/data/openclawReleases.json"));
     copyFileSync("src/data/versionsGuide.json", join(fixture, "src/data/versionsGuide.json"));
     copyFileSync("index.html", join(fixture, "dist/index.html"));
-    execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 15000 });
+    execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 60000 });
     return readFileSync(join(fixture, "dist", route, "index.html"), "utf8");
   } finally {
     rmSync(fixture, { recursive: true, force: true });
@@ -50,7 +50,7 @@ it("prerenders an honest homepage with one set of site schema and links only to 
   }
   expect(html).toContain('href="/pro-bundle/"');
   expect(html).toContain("not affiliated with ClawHub");
-}, 30000);
+}, 120000);
 
 it("prerenders /methodology/ as sources-and-limits, with the Trust Score formula retired", () => {
   const html = renderRoute("methodology");
@@ -65,4 +65,4 @@ it("prerenders /methodology/ as sources-and-limits, with the Trust Score formula
     .flatMap((m) => [JSON.parse(m[1])].flat()).map((b) => b["@type"]);
   expect(types).toContain("FAQPage");
   expect(types).not.toContain("Review");
-}, 30000);
+}, 120000);

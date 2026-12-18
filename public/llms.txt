@@ -63,7 +63,7 @@ OpenClaw Skills Hub (ClawSkills) is an independent guide to OpenClaw skills, org
 - /articles/best-openclaw-skills-by-use-case/ — Best OpenClaw Skills by Use Case: Coding, Content, Research, Automation, and Ops: Curated OpenClaw skill bundles for 8 use cases: coding, content creation, research, email automation, DevOps, browser automation, sales, and
 - /articles/what-are-openclaw-skills — Pillar: What are OpenClaw Skills? Definitive explainer
 - /articles/how-to-install-openclaw-skills — Pillar: Install guide for macOS, Windows, Linux
-- /articles/what-is-clawhub — Pillar: ClawHub registry explained
+- /glossary/what-is-clawhub/ — Pillar: ClawHub registry explained
 - /articles/openclaw-skills-vs-plugins-vs-mcp — Skills vs Plugins vs MCP decision guide
 - /articles/how-to-audit-skill-md — 8-point SKILL.md security checklist
 - /articles/best-openclaw-skills-2026 — 25 best skills ranked by safety and impact

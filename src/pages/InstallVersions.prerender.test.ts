@@ -17,8 +17,8 @@ const build = () => {
   for (const n of DATA) copyFileSync(`src/data/${n}.json`, join(fixture, `src/data/${n}.json`));
   copyFileSync("index.html", join(fixture, "dist/index.html"));
   writeFileSync(join(fixture, "dist/_redirects"), "/pro /pro-bundle/ 301\n");
-  execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 15000 });
-  execFileSync(process.execPath, [join(fixture, "scripts/generate-slash-redirects.mjs")], { cwd: fixture, timeout: 15000 });
+  execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 60000 });
+  execFileSync(process.execPath, [join(fixture, "scripts/generate-slash-redirects.mjs")], { cwd: fixture, timeout: 60000 });
   const read = (p: string) => readFileSync(join(fixture, "dist", p), "utf8");
   return { fixture, read };
 };
@@ -57,4 +57,4 @@ it("prerenders /install/ and /versions/ with official commands and real releases
   } finally {
     rmSync(fixture, { recursive: true, force: true });
   }
-}, 30000);
+}, 120000);

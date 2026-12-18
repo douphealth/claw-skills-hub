@@ -11,6 +11,7 @@ import SEOHead from "@/components/SEOHead";
 import { getGlossaryEntryBySlug, glossaryEntries } from "@/data/glossary";
 import { faqJsonLd, breadcrumbJsonLd, definedTermJsonLd } from "@/utils/jsonLd";
 import { Button } from "@/components/ui/button";
+import SemanticRelated from "@/components/SemanticRelated";
 
 const GlossaryPage = () => {
   const { glossarySlug } = useParams<{ glossarySlug: string }>();
@@ -96,7 +97,7 @@ const GlossaryPage = () => {
                       .replace(/^- /, "• ")
                       .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
                       .replace(/`(.*?)`/g, '<code class="font-mono text-sm text-primary bg-primary/10 px-1.5 py-0.5 rounded">$1</code>')
-                      .replace(/\[\[([^|\]]+)\|(\/[^\]]*)\]\]/g, '<a href="$2" class="text-primary hover:underline">$1</a>')
+                      .replace(/\[\[([^|\]]+)\|(\/[^\]]*)\]\]/g, (_, text, path) => `<a href="${path.endsWith("/") ? path : `${path}/`}" class="text-primary hover:underline">${text}</a>`)
                   }} />
                 ))}
               </div>
@@ -136,6 +137,7 @@ const GlossaryPage = () => {
         </div>
       </section>
 
+      <SemanticRelated />
       <NewsletterSection />
       <Footer />
     </div>

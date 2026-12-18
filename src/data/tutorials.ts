@@ -1,3 +1,4 @@
+import mergedPages from "./mergedPages.json";
 export interface Tutorial {
   slug: string;
   title: string;
@@ -294,6 +295,11 @@ When the user asks you to [specific action], follow these steps:
     ],
   },
 ];
+
+// Tutorials merged into a stronger page (301 in public/_redirects; chosen by the semantic audit).
+for (let i = tutorials.length - 1; i >= 0; i--) {
+  if (`/tutorials/${tutorials[i].slug}/` in mergedPages) tutorials.splice(i, 1);
+}
 
 export function getTutorialBySlug(slug: string): Tutorial | undefined {
   return tutorials.find((t) => t.slug === slug);

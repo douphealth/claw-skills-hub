@@ -11,6 +11,7 @@ import snapshot from "@/data/openclawReleases.json";
 import guide from "@/data/versionsGuide.json";
 import { breadcrumbJsonLd, faqJsonLd, webPageJsonLd } from "@/utils/jsonLd";
 import { releaseStats, releaseUrl } from "@/lib/releaseStats";
+import SemanticRelated from "@/components/SemanticRelated";
 
 type Release = (typeof snapshot.releases)[number];
 
@@ -238,6 +239,7 @@ const Versions = () => {
         </div>
       </section>
 
+      <SemanticRelated />
       <Footer />
     </div>
   );
