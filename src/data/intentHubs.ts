@@ -78,7 +78,7 @@ export const intentHubs: IntentHub[] = [
     relatedLinks: [
       { label: "Getting started with OpenClaw skills", path: "/articles/getting-started-openclaw-skills-beginner/" },
       { label: "What are OpenClaw skills?", path: "/articles/what-are-openclaw-skills/" },
-      { label: "What to check before installing a skill", path: "/tutorials/openclaw-skill-security-checklist/" },
+      { label: "What to check before installing a skill", path: "/articles/openclaw-skills-security/" },
     ],
     bestFor: "First-time OpenClaw users who want a safe, guided introduction to AI agent skills.",
     icon: "GraduationCap",
@@ -102,7 +102,7 @@ export const intentHubs: IntentHub[] = [
       "Try new skills in a sandbox or throwaway environment first",
     ],
     relatedLinks: [
-      { label: "What to check before installing a skill", path: "/tutorials/openclaw-skill-security-checklist/" },
+      { label: "What to check before installing a skill", path: "/articles/openclaw-skills-security/" },
       { label: "Are OpenClaw skills safe?", path: "/articles/openclaw-skills-security/" },
       { label: "OpenClaw security audit checklist", path: "/articles/security-audit-checklist-openclaw-skills/" },
       { label: "How we check skills (sources and limits)", path: "/methodology/" },

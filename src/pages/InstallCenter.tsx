@@ -306,7 +306,7 @@ const InstallCenter = () => {
             {[
               { to: "/articles/how-to-audit-skill-md/", label: "How to audit a SKILL.md before installing" },
               { to: "/glossary/what-is-clawhub/", label: "What is ClawHub?" },
-              { to: "/tutorials/openclaw-skill-security-checklist/", label: "Skill security checklist" },
+              { to: "/articles/openclaw-skills-security/", label: "Verify a skill before installing" },
               { to: "/articles/openclaw-skills-vs-plugins-vs-mcp/", label: "Skills vs plugins vs MCP" },
             ].map((l) => (
               <Link key={l.to} to={l.to} className="glass rounded-xl p-4 text-sm text-foreground hover:text-primary flex items-center justify-between">

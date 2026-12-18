@@ -81,6 +81,17 @@ const internalLink = (text, href) => {
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmtN = (n) => n.toLocaleString('en-US');
+// Tutorial text: escape, then [[anchor|/path]], **bold**, `code`; blocks of "- " or "1. " lines become lists.
+// Keep in sync with src/lib/tutorialMarkup.ts.
+const mdInline = (t) => esc(t).replace(/\[\[([^|\]]*)\|([^\]]*)\]\]/g, (_, text, href) => internalLink(text, href)).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+const mdBlocks = (content) => content.split('\n\n').map((block) => {
+  const lines = block.split('\n').filter((l) => l.trim());
+  if (lines.length && lines.every((l) => /^- /.test(l))) return `<ul>${lines.map((l) => `<li>${mdInline(l.slice(2))}</li>`).join('')}</ul>`;
+  if (lines.length && lines.every((l) => /^\d+\. /.test(l))) return `<ol>${lines.map((l) => `<li>${mdInline(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
+  return `<p>${mdInline(lines.join(' '))}</p>`;
+}).join('');
+const mdPlain = (t) => t.replace(/\[\[([^|\]]*)\|[^\]]*\]\]/g, '$1').replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim();
+const faqPairs = (content) => content.split('\n\n').map((b) => b.match(/^\*\*(.+?\?)\*\*\s*([\s\S]+)$/)).filter(Boolean).map((m) => ({ question: mdPlain(m[1]), answer: mdPlain(m[2]) }));
 const clawhubUrl = (owner, slug) => `https://clawhub.ai/${owner}/skills/${slug}`;
 const installCmd = (owner, slug) => `openclaw skills install @${owner}/${slug}`;
 
@@ -298,7 +309,7 @@ async function main() {
     ['/glossary/what-is-skill-md/', 'What is SKILL.md?', 'the file every OpenClaw skill is built around'],
     ['/articles/openclaw-skills-vs-plugins-vs-mcp/', 'OpenClaw skills vs plugins vs MCP', 'which extension type to use for which job'],
     ['/articles/how-to-audit-skill-md/', 'How to audit a SKILL.md', 'what to read before a skill runs on your machine'],
-    ['/tutorials/how-to-install-first-openclaw-skill/', 'Install your first OpenClaw skill', 'a step-by-step walkthrough'],
+    ['/articles/how-to-install-openclaw-skills/', 'How to install OpenClaw skills', 'search, verify, install and update with the exact commands'],
     ['/articles/how-to-create-openclaw-skills/', 'Build a custom OpenClaw skill', 'write, test and structure your own SKILL.md'],
   ];
   const homeHtml = injectMeta(homeTemplate, {
@@ -401,6 +412,9 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   // --- Category Pages ---
   for (const cat of categories) {
     const catSkills = skills.filter(s => s.categorySlug === cat.slug && s.registry);
+    // The category's reviewed guide (mirrors categoryGuides.json in CategoryLanding.tsx).
+    const guideArticle = cat.guideSlug ? articles.find((a) => a.slug === cat.guideSlug) : null;
+    const guideHtml = guideArticle ? `<h2>Our guide: <a href="/articles/${guideArticle.slug}/">${esc(guideArticle.title)}</a></h2><ul>${(guideArticle.guide?.keyTakeaways ?? []).map((t) => `<li>${mdInline(t)}</li>`).join('')}</ul>` : '';
     writeRoute(`/skills/${cat.slug}`, injectMeta(template, {
       title: `${cat.name} — OpenClaw Skills | ClawSkills`,
       description: `OpenClaw ${cat.name} skills: ${cat.description}`,
@@ -417,7 +431,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
           url: `${BASE_URL}/skills/${s.categorySlug}/${s.slug}/`
         }))
       },
-      bodyContent: `<h1>${cat.name} — OpenClaw Skills</h1><p>${cat.description}</p>${catSkills.length ? `<h2>Documented skills</h2><ul>${catSkills.map(s => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${s.name}</a> — ${s.description}</li>`).join('')}</ul>` : ''}<p>Every skill in this category is published on <a href="https://clawhub.ai/">ClawHub</a>; search it with <code>openclaw skills search</code>.</p>`
+      bodyContent: `<h1>${cat.name} — OpenClaw Skills</h1><p>${cat.description}</p>${guideHtml}${catSkills.length ? `<h2>Documented skills</h2><ul>${catSkills.map(s => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${s.name}</a> — ${s.description}</li>`).join('')}</ul>` : ''}<p>Every skill in this category is published on <a href="https://clawhub.ai/">ClawHub</a>; search it with <code>openclaw skills search</code>.</p>`
     }));
     count++;
   }
@@ -435,7 +449,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       acceptedAnswer: { "@type": "Answer", text: f.answer }
     }));
     const useCaseList = (skill.useCases || []).map(u => `<li>${u}</li>`).join('');
-    const faqContent = (skill.faqs || []).map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`).join('');
+    const faqContent = (skill.faqs || []).map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
     const relatedContent = (skill.relatedSlugs || []).map(slug => {
       const related = skills.find(s => s.slug === slug);
       return related ? `<li><a href="/skills/${related.categorySlug}/${related.slug}/">${related.name}</a></li>` : '';
@@ -533,7 +547,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
 
     // Inline markup, mirroring formatInline in ArticlePage.tsx: [[anchor|/path]], **bold**, `code`.
     const inline = (t) => esc(t).replace(/\[\[([^|]*)\|([^\]]*)\]\]/g, (_, text, href) => internalLink(text, href)).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
-    const tableHtml = (t) => t ? `<table><caption>${inline(t.caption)}</caption><thead><tr>${t.headers.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+    const tableHtml = (t) => t ? `<table><caption>${inline(t.caption)}</caption><thead><tr>${t.headers.map(h => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
     const sectionContent = article.sections.map((s, i) => {
       const isFaq = article.guide && s.heading.toLowerCase().startsWith('faq');
       const paras = s.content.split('\n\n').map(p => {
@@ -542,7 +556,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       }).join('');
       return `<h2 id="section-${i}">${esc(s.heading)}</h2>${paras}${tableHtml(s.table)}${s.code ? `<pre><code>${esc(s.code)}</code></pre>` : ''}`;
     }).join('');
-    const guideContent = article.guide ? `<section aria-label="Interactive workflow guide"><h2>${esc(article.guide.decisionTitle)}</h2>${article.guide.decisions.map((d,i)=>`<details${i===0?' open':''}><summary>${esc(d.label)}</summary><p>${inline(d.action)}</p></details>`).join('')}<h3>Readiness checklist</h3><ul>${article.guide.checklist.map(item=>`<li>${inline(item)}</li>`).join('')}</ul></section><nav aria-label="On this page"><h2>On this page</h2><ol>${article.sections.map((s,i)=>`<li><a href="#section-${i}">${esc(s.heading)}</a></li>`).join('')}</ol></nav>` : '';
+    const guideContent = article.guide ? `<section aria-label="Interactive workflow guide"><h2>${esc(article.guide.decisionTitle)}</h2>${article.guide.decisions.map((d,i)=>`<details${i===0?' open':''}><summary>${inline(d.label)}</summary><p>${inline(d.action)}</p></details>`).join('')}<h3>Readiness checklist</h3><ul>${article.guide.checklist.map(item=>`<li>${inline(item)}</li>`).join('')}</ul></section><nav aria-label="On this page"><h2>On this page</h2><ol>${article.sections.map((s,i)=>`<li><a href="#section-${i}">${esc(s.heading)}</a></li>`).join('')}</ol></nav>` : '';
     const guideSources = article.guide ? `<section><h2>Primary sources &amp; editorial scope</h2><p>Written from documented capabilities and dated registry evidence. Examples are illustrative; we do not claim independent execution tests or safety certification.</p><ul>${article.guide.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join('')}</ul></section>` : '';
 
     // Mirror ArticlePage.tsx: the "TL;DR" line, the video titles and the skill picks. The picks are the body of a
@@ -587,8 +601,10 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   // --- Individual Tutorial Pages ---
   for (const tutorial of tutorials) {
     const sectionContent = tutorial.sections.map(s =>
-      `<h2>${s.heading}</h2><p>${s.content.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>${s.codeBlock ? `<pre><code>${s.codeBlock.code}</code></pre>` : ''}`
+      `<h2>${esc(s.heading)}</h2>${mdBlocks(s.content)}${s.codeBlock ? `<pre><code>${esc(s.codeBlock.code)}</code></pre>` : ''}`
     ).join('');
+    const isFaq = (s) => /^faq\b/i.test(s.heading);
+    const tutorialFaqs = tutorial.sections.filter(isFaq).flatMap((s) => faqPairs(s.content));
 
     writeRoute(`/tutorials/${tutorial.slug}`, injectMeta(template, {
       title: `${tutorial.title} | ClawSkills`,
@@ -601,13 +617,18 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
           "@type": "HowTo",
           name: tutorial.title,
           description: tutorial.metaDescription,
-          step: tutorial.sections.map((s, i) => ({
+          step: tutorial.sections.filter((s) => !isFaq(s)).map((s, i) => ({
             "@type": "HowToStep",
             position: i + 1,
             name: s.heading,
-            text: s.content.slice(0, 200)
+            text: mdPlain(s.content).slice(0, 300)
           }))
         },
+        ...(tutorialFaqs.length ? [{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: tutorialFaqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } }))
+        }] : []),
         {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -618,7 +639,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
           ]
         }
       ],
-      bodyContent: `<h1>${tutorial.title}</h1><p>${tutorial.metaDescription}</p>${sectionContent}`
+      bodyContent: `<h1>${esc(tutorial.title)}</h1><p>${esc(tutorial.metaDescription)}</p>${sectionContent}`
     }));
     count++;
   }
@@ -638,7 +659,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       `<h2>${esc(s.heading)}</h2>${s.content.split('\n\n').map((para) => `<p>${esc(para).replace(/^- /, '• ').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[\[([^|\]]+)\|(\/[^\]]*)\]\]/g, (_, text, href) => internalLink(text, href))}</p>`).join('')}`
     ).join('');
     const faqContent = entry.faqs?.length
-      ? `<h2>FAQ</h2>${entry.faqs.map(f => `<h3>${f.question}</h3><p>${f.answer}</p>`).join('')}`
+      ? `<h2>FAQ</h2>${entry.faqs.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}`
       : '';
 
     writeRoute(`/glossary/${entry.slug}`, injectMeta(template, {
@@ -842,7 +863,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       + `<p>Still stuck? See <a href="/articles/openclaw-skill-not-loading-fixes/">skill not loading: fixes</a>.</p>`
       + `<h2>Install commands for documented skills</h2><p>Most-downloaded publisher on ClawHub for each name; check the skill page for the others.</p><ul>${docSkills.map(({ s, top, owners }) => `<li><a href="/skills/${s.categorySlug}/${s.slug}/">${esc(s.name)}</a>: <code>${esc(installCmd(top.owner, s.slug))}</code> (${top.downloads.toLocaleString('en-US')} downloads${owners > 1 ? `, ${owners} publishers` : ''})</li>`).join('')}</ul>`
       + `<h2>Questions</h2>${g.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}`
-      + `<h2>Related guides</h2><ul><li><a href="/articles/how-to-audit-skill-md/">How to audit a SKILL.md before installing</a></li><li><a href="/glossary/what-is-clawhub/">What is ClawHub?</a></li><li><a href="/tutorials/openclaw-skill-security-checklist/">Skill security checklist</a></li><li><a href="/articles/openclaw-skills-vs-plugins-vs-mcp/">Skills vs plugins vs MCP</a></li></ul>`
+      + `<h2>Related guides</h2><ul><li><a href="/articles/how-to-audit-skill-md/">How to audit a SKILL.md before installing</a></li><li><a href="/glossary/what-is-clawhub/">What is ClawHub?</a></li><li><a href="/articles/openclaw-skills-security/">Skill security checklist</a></li><li><a href="/articles/openclaw-skills-vs-plugins-vs-mcp/">Skills vs plugins vs MCP</a></li></ul>`
       + `<h2>Sources</h2><ul>${g.sources.map((src) => `<li><a href="${esc(src.url)}">${esc(src.label)}</a></li>`).join('')}</ul>`;
     writeRoute('/install', injectMeta(template, {
       title: g.title,

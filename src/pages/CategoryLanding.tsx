@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { m as motion } from "framer-motion";
-import { Search, Star, Shield, ShieldCheck, ShieldAlert, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +11,9 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { getSkillsByCategory, getCategoryBySlug, categories } from "@/data/skills";
+import { documentedSkills, getCategoryBySlug, registryBadge } from "@/data/skills";
+import categoryGuides from "@/data/categoryGuides.json";
+import { tutorialInline } from "@/lib/tutorialMarkup";
 import { itemListJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/utils/jsonLd";
 import { categoryPath, categoryUrl, skillPath } from "@/lib/routeUrls";
 
@@ -19,7 +21,8 @@ const CategoryLanding = () => {
   const { categorySlug } = useParams<{ categorySlug: string }>();
   const [search, setSearch] = useState("");
   const category = getCategoryBySlug(categorySlug || "");
-  const allSkills = useMemo(() => getSkillsByCategory(categorySlug || ""), [categorySlug]);
+  const allSkills = useMemo(() => documentedSkills.filter((s) => s.categorySlug === categorySlug), [categorySlug]);
+  const guide = (categoryGuides as Record<string, { path: string; title: string; takeaways: string[] }>)[categorySlug || ""];
 
   const filtered = useMemo(() => {
     if (!search) return allSkills;
@@ -29,11 +32,6 @@ const CategoryLanding = () => {
     );
   }, [allSkills, search]);
 
-  const securityIcon = (status: string) => {
-    if (status === "verified") return <ShieldCheck className="w-3.5 h-3.5 text-green-400" />;
-    if (status === "community") return <Shield className="w-3.5 h-3.5 text-yellow-400" />;
-    return <ShieldAlert className="w-3.5 h-3.5 text-red-400" />;
-  };
 
   if (!category) {
     return (
@@ -64,16 +62,16 @@ const CategoryLanding = () => {
   );
 
   const categoryFaqs = [
-    { question: `How many ${category.name} skills are available for OpenClaw?`, answer: `There are ${allSkills.length}+ ${category.name} skills available in the ClawSkills directory. ${category.description}` },
-    { question: `How do I install a ${category.name} skill?`, answer: `Install any ${category.name} skill with a single command: npx clawhub@latest install <skill-name>. The skill is immediately available to your AI agents.` },
-    { question: `Are ${category.name} skills free?`, answer: `The vast majority of ${category.name} skills in the ClawSkills directory are free and open-source under the MIT license.` },
+    { question: `How many ${category.name} skills does OpenClaw have?`, answer: `ClawHub, the official registry, lists far more than any directory can review. This page documents ${allSkills.length} ${category.name} skill${allSkills.length === 1 ? "" : "s"} from ClawHub registry data${guide ? `, and our guide "${guide.title}" compares more real listings` : ""}. Search the full registry from the terminal with openclaw skills search "<topic>".` },
+    { question: `How do I install a ${category.name} skill?`, answer: `Name the publisher: openclaw skills install @owner/skill-name. Run openclaw skills verify @owner/skill-name first to see ClawHub's scan result, then openclaw skills check to confirm the skill loaded. Several publishers can share a skill name, so copy the owner from the ClawHub listing.` },
+    { question: `Are ${category.name} skills free?`, answer: `Yes. ClawHub publishes every skill under the MIT-0 licence, so installing one costs nothing. Some skills call paid APIs or need an account with a third-party service; the SKILL.md says which.` },
   ];
   const faq = faqJsonLd(categoryFaqs);
 
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={`Best ${category.name} Skills for OpenClaw (${category.count}+ Skills)`}
+        title={`${category.name} — OpenClaw Skills`}
         description={category.description}
         canonical={categoryUrl(category.slug)}
         jsonLd={[bJsonLd, listJsonLd, ...(faq ? [faq] : [])]}
@@ -106,7 +104,7 @@ const CategoryLanding = () => {
               {category.description}
             </p>
             <p className="text-sm text-muted-foreground">
-              {allSkills.length} skills available · Browse, compare, and install with one command.
+              {allSkills.length} documented from ClawHub registry data · install with the owner-qualified command.
             </p>
           </motion.div>
 
@@ -126,6 +124,16 @@ const CategoryLanding = () => {
 
       <section className="pb-32">
         <div className="container mx-auto px-6">
+          {guide && (
+            <div className="glass rounded-xl p-6 mb-10 max-w-3xl mx-auto">
+              <h2 className="text-xl font-bold text-foreground mb-3">
+                Our guide: <Link to={guide.path} className="text-primary hover:underline">{guide.title}</Link>
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+                {guide.takeaways.map((t) => <li key={t} dangerouslySetInnerHTML={{ __html: tutorialInline(t) }} />)}
+              </ul>
+            </div>
+          )}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((skill, i) => (
               <motion.div
@@ -142,13 +150,7 @@ const CategoryLanding = () => {
                     <Badge variant="outline" className="text-[10px] uppercase tracking-wider border-border text-muted-foreground">
                       {skill.category}
                     </Badge>
-                    <div className="flex items-center gap-2">
-                      {securityIcon(skill.securityStatus)}
-                      <span className="flex items-center gap-1 text-xs text-yellow-400">
-                        <Star className="w-3 h-3 fill-current" />
-                        {skill.rating}
-                      </span>
-                    </div>
+                    <span className="text-xs text-muted-foreground">{registryBadge(skill)}</span>
                   </div>
                   <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
                     {skill.name}
@@ -158,7 +160,7 @@ const CategoryLanding = () => {
                   </p>
                   <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
                     <code className="text-[10px] font-mono text-muted-foreground truncate mr-2">
-                      clawhub install {skill.slug}
+                      {skill.installCmd}
                     </code>
                     <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
                   </div>

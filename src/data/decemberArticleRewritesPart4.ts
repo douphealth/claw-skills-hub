@@ -43,7 +43,7 @@ export const decemberArticleRewritesPart4: Record<string, ArticleRewrite> = {
       },
       {
         heading: "Step 3: put it where OpenClaw looks",
-        content: "When two skills share a name, the one from the higher location wins, and OpenClaw warns when a workspace skill overrides a bundled one. Put a skill you are developing in `<workspace>/skills` so it always takes precedence.\n\n**Gating is an eligibility check, not a security control.** A skill whose `requires` are not met is filtered out at load time; it is not sandboxed when it does load. See [[the skill security checklist|/tutorials/openclaw-skill-security-checklist/]] before you give a skill credentials.",
+        content: "When two skills share a name, the one from the higher location wins, and OpenClaw warns when a workspace skill overrides a bundled one. Put a skill you are developing in `<workspace>/skills` so it always takes precedence.\n\n**Gating is an eligibility check, not a security control.** A skill whose `requires` are not met is filtered out at load time; it is not sandboxed when it does load. See [[how to verify a skill before installing|/articles/openclaw-skills-security/]] before you give a skill credentials.",
         table: {
           caption: "Skill locations, highest precedence first",
           headers: ["#", "Location", "Typical use"],
@@ -75,6 +75,52 @@ export const decemberArticleRewritesPart4: Record<string, ArticleRewrite> = {
       {
         heading: "Skill Workshop and skill-creator",
         content: "**Skill Workshop** is a bundled plugin, on by default, that lets the agent save and update its own learned skills. You can ask for one with `/learn <request>` in chat, and manage them with `openclaw skills workshop list`, `changes`, `show`, `archive` and `restore`. Every change is saved with the previous version so it can be undone; skills unused for 30 days are archived. Set `plugins.entries.skill-workshop.config.autonomous.mode` to `propose` or `off` if you want to approve or stop autonomous changes. The docs say Workshop skills are not the place for hand-written skills: author those in a skill folder as above.\n\n**skill-creator:** the OpenClaw docs mention a bundled skill-creator Python validator and nothing more. We could not find a documented skill-creator command or workflow, so this guide does not describe one.",
+      },
+      {
+        "heading": "How OpenClaw decides which skills load (gating)",
+        "content": "OpenClaw filters skills when it loads them, using an optional `metadata.openclaw` block in the frontmatter (JSON5). A skill without that block is always eligible unless you disable it. With it, a skill only becomes **ready** when the machine meets its declared needs, and only **visible** to an agent after allowlists and invocation flags are applied. `openclaw skills check` reports all three states (inventory, readiness, visibility) and names the missing requirement.\n\nDeclare requirements honestly: it stops your skill appearing on machines where it cannot work, and it tells users what it needs before they install it. Note that `requires.bins` is checked on the host, so a sandboxed agent also needs the binary inside its sandbox.",
+        "code": "---\nname: image-lab\ndescription: Generate or edit images via a provider-backed image workflow\nmetadata:\n  {\n    \"openclaw\":\n      {\n        \"requires\": { \"bins\": [\"uv\"], \"env\": [\"GEMINI_API_KEY\"], \"config\": [\"browser.enabled\"] },\n        \"primaryEnv\": \"GEMINI_API_KEY\",\n      },\n  }\n---",
+        "table": {
+          "caption": "Gating fields in metadata.openclaw (docs.openclaw.ai/tools/skills)",
+          "headers": [
+            "Field",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "`requires.bins`",
+              "Every listed binary must be on `PATH`"
+            ],
+            [
+              "`requires.anyBins`",
+              "At least one listed binary must be on `PATH`"
+            ],
+            [
+              "`requires.env`",
+              "Each environment variable must exist or be set in config"
+            ],
+            [
+              "`requires.config`",
+              "Each `openclaw.json` path must be truthy"
+            ],
+            [
+              "`os`",
+              "Hard platform filter: `darwin`/`macos`, `linux`, `win32`"
+            ],
+            [
+              "`always`",
+              "Load whenever `os` matches, skipping the `requires` checks"
+            ],
+            [
+              "`primaryEnv`",
+              "The env var tied to `skills.entries.<name>.apiKey`"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How to avoid typosquatted skill slugs",
+        "content": "ClawHub lets different publishers use the same slug, and lookalike names are common. In our 25 November 2026 snapshot of the 1,000 most-downloaded ClawHub skills, 310 shared their name with at least one other publisher, and `weather` alone had 9 publishers.\n\n**When you install:**\n\n1. Always use the owner-qualified form, `openclaw skills install @owner/slug`, copied from the listing you actually read.\n2. Compare the owner handle, download count and listing date with the result you expected; a near-copy with few downloads and a recent date is a warning sign.\n3. Run `openclaw skills verify @owner/slug --card` and read the audit before installing. Our [[verify-before-install guide|/articles/openclaw-skills-security/]] walks through it.\n\n**When you publish:** search first (`clawhub search <name> --exact` matches exact slugs), pick a distinctive slug, and set an explicit one with `clawhub skill publish ./my-skill --slug <slug>`. If someone squats your brand or project name, ClawHub has a documented namespace-claims process."
       },
       {
         heading: "Common mistakes",

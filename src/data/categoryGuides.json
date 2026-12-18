@@ -1,0 +1,112 @@
+{
+  "ai-llms": {
+    "path": "/articles/best-ai-llm-skills-openclaw/",
+    "title": "Best OpenClaw AI & LLM Skills: 8 Real Picks (2026)",
+    "takeaways": [
+      "Fallbacks, aliases, Ollama, OpenRouter and `/usage cost` are built into OpenClaw; check them before adding a skill.",
+      "`@pskoett/self-improving-agent` (499,770 downloads) is the most used self-improvement skill and only writes markdown.",
+      "`@shaivpidadi/free-ride` edits `openclaw.json` for free OpenRouter models but backs it up first; cost-optimizer only adds aliases.",
+      "Self-improvement skills rewrite `AGENTS.md`; keep the workspace in Git and review promotions weekly.",
+      "Install with `openclaw skills install @owner/slug` after `openclaw skills verify @owner/slug --card`."
+    ]
+  },
+  "search-research": {
+    "path": "/articles/best-search-research-skills-openclaw/",
+    "title": "Best OpenClaw Search & Research Skills (2026)",
+    "takeaways": [
+      "OpenClaw's built-in `web_search` covers Brave, Tavily, Perplexity, Exa, SearXNG and more once a provider is configured.",
+      "`openclaw skills search` finds skills on ClawHub; the `skills_search` tool only searches skills you already have.",
+      "`@parags/deep-research-pro` writes cited reports with no API key; `@ractorrr/arxiv` covers academic papers.",
+      "No ClawHub publisher called skillshub existed on 18 Dec 2026; install research skills by owner prefix.",
+      "Search results are untrusted input; guard research agents against prompt injection."
+    ]
+  },
+  "web-frontend": {
+    "path": "/articles/best-web-frontend-skills-openclaw/",
+    "title": "Best OpenClaw Web Frontend Skills: 8 Picks (2026)",
+    "takeaways": [
+      "Combine one design skill (frontend-design-3 or ui-ux-design) with one framework skill (frontend, nextjs-expert or react).",
+      "`@michaelmonetized/frontend-design-3` is the most downloaded frontend design skill (32,225, 18 Dec 2026).",
+      "Several near-identical frontend-design copies exist on ClawHub; install one, by owner prefix.",
+      "`@maddiedreese/figma` reads Figma files read-only with your `FIGMA_ACCESS_TOKEN`.",
+      "Skills improve drafts; your build, linter, accessibility and performance checks still decide what ships."
+    ]
+  },
+  "devops-cloud": {
+    "path": "/articles/best-devops-cloud-skills-openclaw/",
+    "title": "Best OpenClaw DevOps & Cloud Skills: 8 Picks (2026)",
+    "takeaways": [
+      "DevOps skills mostly teach the agent to use `docker`, `kubectl`, `terraform`, `aws` and `vercel`; your CLI logins are the real permission.",
+      "Apply `openclaw exec-policy preset cautious` (allowlist, ask on misses, deny on no answer) before installing any of them.",
+      "Allowlist read and preview commands; require approval for apply, deploy, delete and DNS changes.",
+      "Use scoped tokens and read-only roles; never give the agent root, admin or account-wide keys.",
+      "`@ivangdavila/docker`, `@ivangdavila/k8s` and `@rickkbarbosa/ssh-executor` carry a clean ClawHub verdict (18 Dec 2026)."
+    ]
+  },
+  "browser-automation": {
+    "path": "/articles/best-browser-automation-skills-openclaw/",
+    "title": "Best OpenClaw Browser Automation Skills (2026): 8 Real Picks",
+    "takeaways": [
+      "OpenClaw ships a built-in, isolated browser tool; try it before installing anything.",
+      "`web_fetch` reads static pages without JavaScript; the browser handles dynamic ones.",
+      "For Playwright, `@spiceman161/playwright-mcp` runs a server and `@ivangdavila/playwright` teaches test code.",
+      "`@d4vinci/scrapling-official` is the most complete scraping framework on ClawHub.",
+      "Treat scraped pages as untrusted input and keep sign-ins in your own hands."
+    ]
+  },
+  "productivity": {
+    "path": "/articles/best-productivity-skills-openclaw/",
+    "title": "Most Useful OpenClaw Productivity Skills (2026)",
+    "takeaways": [
+      "`@steipete/gog` and `@steipete/notion` are the most downloaded productivity skills on ClawHub (18 Dec 2026).",
+      "WhatsApp is a channel: install the `@openclaw/whatsapp` plugin and log in by QR; skills are only for the Business API or separate bridges.",
+      "Use scheduled automations, not heartbeats, for reminders; `@i-mw/cron-mastery` teaches the agent that rule.",
+      "Check OS limits: apple-reminders is macOS only, caldav-calendar is Linux only.",
+      "Scope access: share only the Notion pages and Google services the agent needs."
+    ]
+  },
+  "marketing-sales": {
+    "path": "/articles/best-marketing-sales-skills-openclaw/",
+    "title": "Best OpenClaw Marketing & Sales Skills: 8 Real Picks (2026)",
+    "takeaways": [
+      "Real ClawHub picks: `@codeninja23/native-hubspot`, `@ivangdavila/crm`, `@jaaneek/x-search`, `@byungkyu/linkedin-api`, `@apify/apify-lead-generation`.",
+      "Install with `openclaw skills install @owner/slug`; the old `npx clawhub@latest install` command is wrong.",
+      "Social posting skills act as you, so keep a draft-then-approve step.",
+      "None of the cold email skills sends mail; keep sending manual.",
+      "Keys belong in `skills.entries` in `~/.openclaw/openclaw.json`, never in chat."
+    ]
+  },
+  "coding-agents": {
+    "path": "/articles/best-openclaw-skills-coding-devops/",
+    "title": "Best OpenClaw Coding Skills: GitHub, Review, Git, Tests",
+    "takeaways": [
+      "OpenClaw ships `github`, `gh-issues` and `coding-agent`; install `gh` or a coding CLI to activate them.",
+      "`coding-agent` is opt-in: set `skills.entries.coding-agent.enabled: true`.",
+      "Add ClawHub procedure skills for review, Git, TDD and refactoring; they change how the agent works, not what it can reach.",
+      "Give the agent a fine-grained GitHub token; hosted connectors hand OAuth access to a third party.",
+      "Keep merges and deploys as human steps."
+    ]
+  },
+  "notes-pkm": {
+    "path": "/articles/best-notes-pkm-skills-openclaw/",
+    "title": "Best OpenClaw Notes & PKM Skills: Obsidian, Notion (2026)",
+    "takeaways": [
+      "Pick the skill for your app: `@steipete/obsidian`, `@steipete/notion`, `@steipete/apple-notes`, `@steipete/bear-notes`, `@ham-5on/logseq-bridge`.",
+      "OpenClaw already remembers things in `MEMORY.md`, `USER.md` and `memory/` files.",
+      "File-based skills (Obsidian, Logseq) are the easiest to audit and undo.",
+      "Notion's integration sharing is a built-in permission boundary: share little.",
+      "Back up notes before giving an agent write access."
+    ]
+  },
+  "health-fitness": {
+    "path": "/articles/best-health-fitness-skills-openclaw/",
+    "title": "How to Build a Progressive Overload Tracker with OpenClaw",
+    "takeaways": [
+      "OpenClaw has no built-in workout tracker; add one with a ClawHub skill or a short SKILL.md of your own.",
+      "`@voronindenis5/gym-load-planner` estimates 1RM, builds an 8-week overload block and gives next-session loads.",
+      "A custom skill in `~/.openclaw/workspace/skills/` loads on the next message and keeps the log in one local CSV.",
+      "Good rules change one variable at a time, deload every 4th week and never increase after pain or poor sleep.",
+      "`openclaw automations create` can send you a weekly review every Sunday."
+    ]
+  }
+}

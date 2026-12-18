@@ -40,9 +40,11 @@ it("prerenders every article with the skill picks visitors see, not just the int
       if (text.split(" ").filter(Boolean).length < 300) thin.push(article.slug);
     }
     expect(thin).toEqual([]);
-    // The roundup that gave crawlers 112 words before this was fixed.
+    // The roundup that gave crawlers 112 words before it was fixed; since Dec 2026 its picks are a table of
+    // real ClawHub listings with owner-qualified install commands instead of skill cards.
     const pkm = readFileSync(join(fixture, "dist/articles/best-notes-pkm-skills-openclaw/index.html"), "utf8");
-    expect(pkm).toContain("<h2>Skills covered in this guide</h2>");
+    expect(pkm).toContain("<table>");
+    expect(pkm).toMatch(/<code>@[a-z0-9-]+\/[a-z0-9-]+<\/code>/);
     // Only skills checked against ClawHub have an indexable review page; invented ones (noindex) get no link.
     expect(pkm).not.toContain('href="/skills/notes-pkm/obsidian-vault/"');
     expect(crawlerText(pkm)).not.toMatch(/\b4\.\d\b/); // no unverified star ratings in the crawler copy

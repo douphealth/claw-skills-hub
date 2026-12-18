@@ -39,7 +39,7 @@ const startHere = [
   { to: "/glossary/what-is-skill-md/", icon: FileText, title: "What is SKILL.md?", text: "The file every OpenClaw skill is built around, field by field." },
   { to: "/articles/openclaw-skills-vs-plugins-vs-mcp/", icon: Layers, title: "Skills vs plugins vs MCP", text: "Which extension type to use for which job." },
   { to: "/articles/how-to-audit-skill-md/", icon: ShieldCheck, title: "How to audit a SKILL.md", text: "What to read before you let a skill run on your machine." },
-  { to: "/tutorials/how-to-install-first-openclaw-skill/", icon: Terminal, title: "Install your first skill", text: "A step-by-step walkthrough from an empty project." },
+  { to: "/articles/how-to-install-openclaw-skills/", icon: Terminal, title: "Install OpenClaw skills", text: "Search, verify, install, update and remove, with the exact commands." },
   { to: "/articles/how-to-create-openclaw-skills/", icon: Wrench, title: "Build a custom skill", text: "Write, test and structure your own SKILL.md." },
 ];
 

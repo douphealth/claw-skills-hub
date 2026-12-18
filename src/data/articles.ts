@@ -2,7 +2,12 @@ import { decemberArticleRewritesPart1, type ArticleGuide, type ArticleTable } fr
 import { decemberArticleRewritesPart2 } from "./decemberArticleRewritesPart2";
 import { decemberArticleRewritesPart3 } from "./decemberArticleRewritesPart3";
 import { decemberArticleRewritesPart4 } from "./decemberArticleRewritesPart4";
+import { decemberArticleRewritesPart5 } from "./decemberArticleRewritesPart5";
+import { decemberArticleRewritesPart6 } from "./decemberArticleRewritesPart6";
+import { decemberArticleRewritesPart7 } from "./decemberArticleRewritesPart7";
+import { decemberArticleRewritesPart8 } from "./decemberArticleRewritesPart8";
 import mergedPages from "./mergedPages.json";
+import { registryProfiles, installCommand } from "./skillRegistry";
 export interface ArticleVideo {
   id: string;           // YouTube video ID
   title: string;        // accessible title
@@ -577,7 +582,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Understanding OpenClaw Security Statuses: Verified vs Community vs Unreviewed",
-        content: "The [[ClawSkills directory|/skills]] assigns every skill a security status:\n\n**Verified (Green Shield):** A directory label, not a security audit. Nobody has reviewed these skills' code on this site's behalf; read the source before installing. Examples include [[LLM Router|/skills/ai-llms/llm-router]], [[RAG Pipeline|/skills/ai-llms/rag-pipeline]], and [[Deep Research|/skills/search-research/deep-research]].\n\n**Community (Yellow Shield):** A directory label for community-published skills. It carries no review or safety guarantee. Most skills in the directory fall into this category.\n\n**Unreviewed (Red Shield):** These skills have no formal review. They may work perfectly well, but you should audit them yourself before installing. Never run unreviewed skills in production environments without thorough testing.\n\nFor a detailed security audit workflow, see our [[security checklist tutorial|/tutorials/openclaw-skill-security-checklist/]]."
+        content: "The [[ClawSkills directory|/skills]] assigns every skill a security status:\n\n**Verified (Green Shield):** A directory label, not a security audit. Nobody has reviewed these skills' code on this site's behalf; read the source before installing. Examples include [[LLM Router|/skills/ai-llms/llm-router]], [[RAG Pipeline|/skills/ai-llms/rag-pipeline]], and [[Deep Research|/skills/search-research/deep-research]].\n\n**Community (Yellow Shield):** A directory label for community-published skills. It carries no review or safety guarantee. Most skills in the directory fall into this category.\n\n**Unreviewed (Red Shield):** These skills have no formal review. They may work perfectly well, but you should audit them yourself before installing. Never run unreviewed skills in production environments without thorough testing.\n\nFor a detailed security audit workflow, see our [[OpenClaw skills security guide|/articles/openclaw-skills-security/]]."
       },
       {
         heading: "How to Install OpenClaw Skills Safely: Best Practices",
@@ -2200,11 +2205,22 @@ articles.push({
 });
 
 // Apply reviewed content to existing canonical article records, preserving identity and publication dates.
-const decemberRewrites = { ...decemberArticleRewritesPart1, ...decemberArticleRewritesPart2, ...decemberArticleRewritesPart3, ...decemberArticleRewritesPart4 };
+const decemberRewrites = { ...decemberArticleRewritesPart1, ...decemberArticleRewritesPart2, ...decemberArticleRewritesPart3, ...decemberArticleRewritesPart4, ...decemberArticleRewritesPart5, ...decemberArticleRewritesPart6, ...decemberArticleRewritesPart7, ...decemberArticleRewritesPart8 };
 for (const [slug, rewrite] of Object.entries(decemberRewrites)) {
   const article = articles.find(item => item.slug === slug);
   if (!article) throw new Error("Missing rewrite target: " + slug);
   Object.assign(article, rewrite);
+}
+
+// Skill cards: only skills rebuilt from ClawHub registry data survive (the rest of skills.ts is an unsourced catalogue),
+// with ClawHub's description and the official owner-qualified install command of the most-downloaded publisher.
+for (const article of articles) {
+  article.skills = article.skills.flatMap((skill) => {
+    const profile = registryProfiles[skill.slug];
+    if (!profile) return [];
+    const top = profile.listings[0];
+    return [{ ...skill, description: profile.record.description, installCmd: installCommand(top.owner, skill.slug) }];
+  });
 }
 
 // Articles merged into a stronger page (301 in public/_redirects; chosen by the semantic audit).

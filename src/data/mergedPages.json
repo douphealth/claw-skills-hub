@@ -6,5 +6,8 @@
  "/use-cases/safe-openclaw-skills/": "/articles/openclaw-skills-security/",
  "/use-cases/best-openclaw-skills-for-coding/": "/articles/best-openclaw-skills-coding-devops/",
  "/articles/what-is-clawhub/": "/glossary/what-is-clawhub/",
- "/tutorials/build-custom-openclaw-skill/": "/articles/how-to-create-openclaw-skills/"
+ "/tutorials/build-custom-openclaw-skill/": "/articles/how-to-create-openclaw-skills/",
+ "/glossary/what-are-openclaw-skills/": "/articles/what-are-openclaw-skills/",
+ "/tutorials/how-to-install-first-openclaw-skill/": "/articles/how-to-install-openclaw-skills/",
+ "/tutorials/openclaw-skill-security-checklist/": "/articles/openclaw-skills-security/"
 }

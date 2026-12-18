@@ -13,6 +13,7 @@ import SEOHead from "@/components/SEOHead";
 import { getTutorialBySlug, tutorials } from "@/data/tutorials";
 import { howToJsonLd, breadcrumbJsonLd } from "@/utils/jsonLd";
 import SemanticRelated from "@/components/SemanticRelated";
+import { tutorialBlocks } from "@/lib/tutorialMarkup";
 
 const difficultyColor: Record<string, string> = {
   Beginner: "bg-green-400/10 text-green-400 border-green-400/20",
@@ -149,13 +150,15 @@ const TutorialPage = () => {
                 </div>
 
                 <div className="text-muted-foreground leading-relaxed space-y-4 pl-11">
-                  {section.content.split("\n\n").map((p, j) => (
-                    <p key={j} dangerouslySetInnerHTML={{
-                      __html: p
-                        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
-                        .replace(/- \*\*(.*?)\*\*/g, '• <strong class="text-foreground">$1</strong>')
-                    }} />
-                  ))}
+                  {tutorialBlocks(section.content).map((b, j) =>
+                    b.kind === "p" ? (
+                      <p key={j} dangerouslySetInnerHTML={{ __html: b.html }} />
+                    ) : b.kind === "ul" ? (
+                      <ul key={j} className="list-disc pl-5 space-y-2">{b.items.map((h, k) => <li key={k} dangerouslySetInnerHTML={{ __html: h }} />)}</ul>
+                    ) : (
+                      <ol key={j} className="list-decimal pl-5 space-y-2">{b.items.map((h, k) => <li key={k} dangerouslySetInnerHTML={{ __html: h }} />)}</ol>
+                    )
+                  )}
                 </div>
 
                 {section.codeBlock && (

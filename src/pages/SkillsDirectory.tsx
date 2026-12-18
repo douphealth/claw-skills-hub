@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { m as motion } from "framer-motion";
-import { Search, Star, Shield, ShieldCheck, ShieldAlert, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { skills, categories } from "@/data/skills";
+import { documentedSkills, categories, registryBadge } from "@/data/skills";
 import { itemListJsonLd, breadcrumbJsonLd } from "@/utils/jsonLd";
 import { categoryPath, skillPath } from "@/lib/routeUrls";
 
@@ -21,18 +21,13 @@ const SkillsDirectory = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(searchParams.get("category"));
 
   const filtered = useMemo(() => {
-    return skills.filter((s) => {
+    return documentedSkills.filter((s) => {
       const matchesSearch = !search || s.name.toLowerCase().includes(search.toLowerCase()) || s.description.toLowerCase().includes(search.toLowerCase());
       const matchesCategory = !activeCategory || s.categorySlug === activeCategory;
       return matchesSearch && matchesCategory;
     });
   }, [search, activeCategory]);
 
-  const securityIcon = (status: string) => {
-    if (status === "verified") return <ShieldCheck className="w-3.5 h-3.5 text-green-400" />;
-    if (status === "community") return <Shield className="w-3.5 h-3.5 text-yellow-400" />;
-    return <ShieldAlert className="w-3.5 h-3.5 text-red-400" />;
-  };
 
   const bJsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
@@ -40,7 +35,7 @@ const SkillsDirectory = () => {
   ]);
 
   const listJsonLd = itemListJsonLd(
-    skills.slice(0, 50).map((s, i) => ({
+    documentedSkills.slice(0, 50).map((s, i) => ({
       name: s.name,
       url: skillPath(s.categorySlug, s.slug),
       position: i + 1,
@@ -51,7 +46,7 @@ const SkillsDirectory = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="OpenClaw Skill Guides — Documented Skills & Ecosystem Catalog"
-        description="Browse documented OpenClaw skill guides with install commands, ratings, and trust signals. ClawHub hosts the full public catalogue."
+        description="Browse documented OpenClaw skill guides with owner-qualified install commands and ClawHub download figures. ClawHub hosts the full public catalogue."
         canonical="https://openclaw-skillshub.com/skills/"
         jsonLd={[bJsonLd, listJsonLd]}
       />
@@ -78,7 +73,7 @@ const SkillsDirectory = () => {
               Explore <span className="text-gradient">OpenClaw Skill Guides</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Browse documented skill profiles with install commands, ratings, and trust signals. ClawHub hosts the full public catalogue.
+              Browse documented skill profiles with owner-qualified install commands and ClawHub download figures. ClawHub hosts the full public catalogue.
             </p>
           </motion.div>
 
@@ -103,7 +98,7 @@ const SkillsDirectory = () => {
               onClick={() => setActiveCategory(null)}
               className="rounded-full text-xs"
             >
-              All ({skills.length})
+              All ({documentedSkills.length})
             </Button>
             {categories.map((cat) => (
               <Link key={cat.slug} to={categoryPath(cat.slug)}>
@@ -139,13 +134,7 @@ const SkillsDirectory = () => {
                     <Badge variant="outline" className="text-[10px] uppercase tracking-wider border-border text-muted-foreground">
                       {skill.category}
                     </Badge>
-                    <div className="flex items-center gap-2">
-                      {securityIcon(skill.securityStatus)}
-                      <span className="flex items-center gap-1 text-xs text-yellow-400">
-                        <Star className="w-3 h-3 fill-current" />
-                        {skill.rating}
-                      </span>
-                    </div>
+                    <span className="text-xs text-muted-foreground">{registryBadge(skill)}</span>
                   </div>
                   <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
                     {skill.name}
@@ -155,7 +144,7 @@ const SkillsDirectory = () => {
                   </p>
                   <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
                     <code className="text-[10px] font-mono text-muted-foreground truncate mr-2">
-                      clawhub install {skill.slug}
+                      {skill.installCmd}
                     </code>
                     <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
                   </div>
