@@ -49,8 +49,8 @@ export interface RegistryProfile {
 
 export const REGISTRY_CHECKED = "2026-11-25";
 
-export const clawhubUrl = (owner: string, slug: string) => `https://clawhub.ai/${owner}/skills/${slug}`;
-export const installCommand = (owner: string, slug: string) => `openclaw skills install @${owner}/${slug}`;
+import { clawhubUrl, installCommand } from "../lib/clawhub";
+export { clawhubUrl, installCommand };
 
 const installFaq = (slug: string, owners: string[]) => ({
   question: `How do I install ${slug} from ClawHub?`,

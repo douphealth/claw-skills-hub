@@ -1,9 +1,5 @@
 import { lazy, Suspense } from "react";
-import { LazyMotion, domAnimation } from "framer-motion";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { LazyMotion } from "framer-motion";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -12,6 +8,10 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 // Lazy load all other routes for code splitting
 // The assistant button is not needed for first paint.
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
+// Only the newsletter form shows toasts; the toaster loads after first paint.
+const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
+// Animation features load after first paint; content renders without waiting for them.
+const loadMotionFeatures = () => import("@/lib/motionFeatures").then((m) => m.default);
 // Every route is its own chunk; the prerendered HTML preloads the chunk its page needs.
 const Index = lazy(() => import("./pages/Index"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -34,17 +34,6 @@ const Methodology = lazy(() => import("./pages/Methodology"));
 const ProBundle = lazy(() => import("./pages/ProBundle"));
 const ProBundleAccess = lazy(() => import("./pages/ProBundleAccess"));
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 5 * 60 * 1000,
-      gcTime: 10 * 60 * 1000,
-      retry: 2,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
-
 // The crawler-ready HTML the server sent for this URL (captured in main.tsx before React mounts).
 // While the first route chunk loads, keep showing it instead of a blank spinner.
 const initialPath = typeof window !== "undefined" ? window.location.pathname : "";
@@ -59,12 +48,11 @@ const PageLoader = () =>
 
 const App = () => {
   return (
-    // `m` components + domAnimation instead of `motion`: same animations, ~20 KB less JS.
-    <LazyMotion features={domAnimation}>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
+    // `m` components + async domAnimation instead of `motion`: same animations, less JS up front.
+    <LazyMotion features={loadMotionFeatures}>
+        <Suspense fallback={null}>
+          <Sonner />
+        </Suspense>
         <ErrorBoundary>
           <BrowserRouter>
             <Suspense fallback={<PageLoader />}>
@@ -99,8 +87,6 @@ const App = () => {
             </Suspense>
           </BrowserRouter>
         </ErrorBoundary>
-      </TooltipProvider>
-    </QueryClientProvider>
     </LazyMotion>
   );
 };

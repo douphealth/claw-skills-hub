@@ -8,14 +8,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NewsletterSection from "@/components/NewsletterSection";
 import SEOHead from "@/components/SEOHead";
-import { getGlossaryEntryBySlug, glossaryEntries } from "@/data/glossary";
+import { readGlossaryEntry } from "@/data/glossaryLoader";
+import glossaryIndex from "@/data/generated/glossaryIndex.json";
 import { faqJsonLd, breadcrumbJsonLd, definedTermJsonLd } from "@/utils/jsonLd";
 import { Button } from "@/components/ui/button";
 import SemanticRelated from "@/components/SemanticRelated";
 
 const GlossaryPage = () => {
   const { glossarySlug } = useParams<{ glossarySlug: string }>();
-  const entry = getGlossaryEntryBySlug(glossarySlug || "");
+  const entry = readGlossaryEntry(glossarySlug || "");
 
   if (!entry) {
     return (
@@ -38,7 +39,7 @@ const GlossaryPage = () => {
   ]);
   const dtJsonLd = definedTermJsonLd(entry.term, entry.shortDefinition, `/glossary/${entry.slug}`);
   const jsonLdArray = [bJsonLd, dtJsonLd, ...(fJsonLd ? [fJsonLd] : [])];
-  const relatedEntries = glossaryEntries.filter((e) => entry.relatedTerms.includes(e.slug));
+  const relatedEntries = glossaryIndex.filter((e) => entry.relatedTerms.includes(e.slug));
 
   return (
     <div className="min-h-screen bg-background">

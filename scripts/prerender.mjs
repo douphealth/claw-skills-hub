@@ -295,9 +295,11 @@ function preloadTags(urlPath) {
   };
   const page = PAGE_MODULE.find(([re]) => re.test(urlPath));
   if (page) walk(`src/pages/${page[1]}.tsx`);
-  const article = urlPath.match(/^\/articles\/([^/]+)\/$/);
-  const dataFile = article && MANIFEST[`src/data/generated/articles/${article[1]}.json`]?.file;
-  if (article) walk(`src/data/generated/articles/${article[1]}.json`);
+  // Per-page data chunks (scripts/generate-data-split.mjs): an article or a glossary entry.
+  const data = urlPath.match(/^\/(articles|glossary)\/([^/]+)\/$/);
+  const dataKey = data && `src/data/generated/${data[1]}/${data[2]}.json`;
+  const dataFile = dataKey && MANIFEST[dataKey]?.file;
+  if (dataFile) walk(dataKey);
   const hero = heroFile(urlPath);
   // Only the chunks that matter: the route chunk, its data and dependencies over 4 KB. Dozens of tiny
   // preloads compete with the CSS for bandwidth on slow phones; small deps arrive with the route chunk.

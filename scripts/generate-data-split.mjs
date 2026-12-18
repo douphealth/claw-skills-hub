@@ -5,6 +5,8 @@
  *   src/data/generated/articles/<slug>.json   — one full article per file (own JS chunk via import.meta.glob)
  *   src/data/generated/tutorialIndex.json     — tutorial summaries for the homepage
  *   src/data/generated/checkedSkills.json     — the ClawHub-checked skills the homepage lists
+ *   src/data/generated/glossaryIndex.json     — glossary summaries for the index and related terms
+ *   src/data/generated/glossary/<slug>.json   — one full glossary entry per file
  * Sources of truth stay in src/data/*.ts; this runs before `vite` (dev, build, test).
  * Output is git-ignored.
  */
@@ -44,6 +46,7 @@ const write = (rel, data) => {
 const { articles } = await load("src/data/articles.ts");
 const { tutorials } = await load("src/data/tutorials.ts");
 const { skills } = await load("src/data/skills.ts");
+const { glossaryEntries } = await load("src/data/glossary.ts");
 
 fs.rmSync(OUT, { recursive: true, force: true });
 
@@ -61,6 +64,18 @@ write(
   })),
 );
 for (const a of articles) write(`articles/${a.slug}.json`, a);
+
+write(
+  "glossaryIndex.json",
+  glossaryEntries.map((g) => ({
+    slug: g.slug,
+    term: g.term,
+    shortDefinition: g.shortDefinition,
+    sectionCount: g.sections.length,
+    faqCount: g.faqs.length,
+  })),
+);
+for (const g of glossaryEntries) write(`glossary/${g.slug}.json`, g);
 
 write(
   "tutorialIndex.json",
