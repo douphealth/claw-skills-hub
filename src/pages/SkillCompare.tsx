@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { m as motion } from "framer-motion";
-import { Star, Shield, ShieldCheck, ShieldAlert, ArrowRight, Search, GitCompare } from "lucide-react";
+import { ArrowRight, Search, GitCompare } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -11,15 +11,10 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { skills, getSkillBySlug, type Skill } from "@/data/skills";
+import { documentedSkills, getSkillBySlug, type Skill } from "@/data/skills";
 import { breadcrumbJsonLd } from "@/utils/jsonLd";
 import { skillPath } from "@/lib/routeUrls";
 
-const securityConfig = {
-  verified: { icon: ShieldCheck, label: "Verified", color: "text-green-400", rank: 3 },
-  community: { icon: Shield, label: "Community", color: "text-yellow-400", rank: 2 },
-  unreviewed: { icon: ShieldAlert, label: "Unreviewed", color: "text-red-400", rank: 1 },
-};
 
 const SkillCompare = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -28,17 +23,19 @@ const SkillCompare = () => {
   const [searchA, setSearchA] = useState("");
   const [searchB, setSearchB] = useState("");
 
-  const skillA = getSkillBySlug(slugA);
-  const skillB = getSkillBySlug(slugB);
+  // Only skills rebuilt from ClawHub registry data can be compared; the rest of skills.ts is unsourced.
+  const documented = (slug: string) => { const s = getSkillBySlug(slug); return s?.registry ? s : undefined; };
+  const skillA = documented(slugA);
+  const skillB = documented(slugB);
 
   const filteredA = useMemo(() => {
     if (!searchA) return [];
-    return skills.filter(s => s.slug !== slugB && s.name.toLowerCase().includes(searchA.toLowerCase())).slice(0, 6);
+    return documentedSkills.filter(s => s.slug !== slugB && s.name.toLowerCase().includes(searchA.toLowerCase())).slice(0, 6);
   }, [searchA, slugB]);
 
   const filteredB = useMemo(() => {
     if (!searchB) return [];
-    return skills.filter(s => s.slug !== slugA && s.name.toLowerCase().includes(searchB.toLowerCase())).slice(0, 6);
+    return documentedSkills.filter(s => s.slug !== slugA && s.name.toLowerCase().includes(searchB.toLowerCase())).slice(0, 6);
   }, [searchB, slugA]);
 
   const selectSkill = (side: "a" | "b", slug: string) => {
@@ -60,8 +57,8 @@ const SkillCompare = () => {
     : "Compare OpenClaw Skills Side-by-Side";
 
   const desc = skillA && skillB
-    ? `Compare ${skillA.name} and ${skillB.name} for OpenClaw. Rating, security, features, and compatibility comparison.`
-    : "Compare any two OpenClaw AI agent skills side-by-side. Evaluate ratings, security, and features.";
+    ? `Compare ${skillA.name} and ${skillB.name} for OpenClaw. ClawHub downloads, stars, scan verdict, publishers and install commands side by side.`
+    : "Compare two documented OpenClaw skills side by side using ClawHub registry data: downloads, stars, scan verdict, publishers and install commands.";
 
   return (
     <div className="min-h-screen bg-background">
@@ -165,24 +162,18 @@ const SkillCompare = () => {
   );
 };
 
+const top = (s: Skill) => s.registry!.listings[0];
+
 function ComparisonTable({ skillA, skillB }: { skillA: Skill; skillB: Skill }) {
   const rows: { label: string; a: React.ReactNode; b: React.ReactNode }[] = [
     { label: "Category", a: skillA.category, b: skillB.category },
-    {
-      label: "Rating",
-      a: <RatingCell rating={skillA.rating} />,
-      b: <RatingCell rating={skillB.rating} />,
-    },
-    {
-      label: "Security",
-      a: <SecurityCell status={skillA.securityStatus} />,
-      b: <SecurityCell status={skillB.securityStatus} />,
-    },
-    { label: "Version", a: `v${skillA.version}`, b: `v${skillB.version}` },
-    { label: "Author", a: skillA.author, b: skillB.author },
-    { label: "Last Updated", a: skillA.lastUpdated, b: skillB.lastUpdated },
-    { label: "Use Cases", a: skillA.useCases.length, b: skillB.useCases.length },
-    { label: "FAQs", a: skillA.faqs?.length || 0, b: skillB.faqs?.length || 0 },
+    { label: "Publisher (most downloaded)", a: `@${top(skillA).owner}`, b: `@${top(skillB).owner}` },
+    { label: "ClawHub downloads", a: top(skillA).downloads.toLocaleString("en-US"), b: top(skillB).downloads.toLocaleString("en-US") },
+    { label: "ClawHub stars", a: top(skillA).stars.toLocaleString("en-US"), b: top(skillB).stars.toLocaleString("en-US") },
+    { label: "ClawHub verdict", a: top(skillA).reviewVerdict ?? "none shown", b: top(skillB).reviewVerdict ?? "none shown" },
+    { label: "Version", a: `v${top(skillA).version}`, b: `v${top(skillB).version}` },
+    { label: "Listed since", a: top(skillA).listedSince, b: top(skillB).listedSince },
+    { label: "Publishers using this name", a: skillA.registry!.listings.length, b: skillB.registry!.listings.length },
     {
       label: "Install Command",
       a: <code className="text-xs font-mono text-muted-foreground">{skillA.installCmd}</code>,
@@ -230,24 +221,6 @@ function ComparisonTable({ skillA, skillB }: { skillA: Skill; skillB: Skill }) {
   );
 }
 
-function RatingCell({ rating }: { rating: number }) {
-  return (
-    <span className="inline-flex items-center gap-1">
-      <Star className="w-3.5 h-3.5 text-yellow-400 fill-current" />
-      <span className="font-medium">{rating}</span>
-    </span>
-  );
-}
 
-function SecurityCell({ status }: { status: Skill["securityStatus"] }) {
-  const config = securityConfig[status];
-  const Icon = config.icon;
-  return (
-    <span className={`inline-flex items-center gap-1 ${config.color}`}>
-      <Icon className="w-3.5 h-3.5" />
-      <span className="text-sm">{config.label}</span>
-    </span>
-  );
-}
 
 export default SkillCompare;

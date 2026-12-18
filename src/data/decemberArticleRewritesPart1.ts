@@ -183,7 +183,7 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
     "metaTitle": "What Are OpenClaw Skills? SKILL.md & ClawHub Explained",
     "metaDescription": "OpenClaw skills are folders with a SKILL.md that teach an agent a procedure. Learn the format, 7-level load order, token cost and safe ClawHub installs.",
     "heroDescription": "An OpenClaw skill is a folder containing a SKILL.md file that teaches an agent when and how to do a task. Here is exactly how skills are structured, where OpenClaw looks for them, what they cost in context, and how to install or write one safely.",
-    "updatedDate": "2026-12-15",
+    "updatedDate": "2026-12-18",
     "readTime": "6 min read",
     "sections": [
       {
@@ -334,6 +334,55 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
         "code": "openclaw skills search \"calendar\"\nopenclaw skills verify @OWNER/SLUG --version VERSION\nopenclaw skills install @OWNER/SLUG --version VERSION\nopenclaw skills list --eligible\nopenclaw skills check\n# Remove (ClawHub CLI):\nclawhub uninstall @OWNER/SLUG"
       },
       {
+        "heading": "Where to find OpenClaw skills: the skill hubs compared",
+        "content": "There is no single \"OpenClaw skill hub\"; there are four places skills come from, and they do different jobs.\n\n- **Bundled skills** ship with OpenClaw itself. `openclaw skills list` shows everything OpenClaw can see, bundled ones included, and `openclaw skills check` tells you which are ready to run.\n- **[[ClawHub|/glossary/what-is-clawhub/]]** (clawhub.ai) is the official registry. It is the only source `openclaw skills install @owner/slug` and `openclaw skills update` track, and every release gets an automated audit.\n- **Curated lists** such as VoltAgent's awesome-openclaw-skills on GitHub index ClawHub listings by category. They help discovery but describe themselves as curated, not audited.\n- **Your own workspace**: any folder with a `SKILL.md` in `~/.openclaw/workspace/skills/` is a skill, including ones you write or the agent writes through Skill Workshop.\n\nThis site, OpenClaw Skills Hub, hosts no skills: it explains them, documents a small set from registry data and shows how to [[install safely|/install/]].",
+        "table": {
+          "caption": "Where OpenClaw skills come from",
+          "headers": [
+            "Source",
+            "What it is",
+            "How you install",
+            "Updates"
+          ],
+          "rows": [
+            [
+              "Bundled",
+              "Skills that ship with OpenClaw",
+              "Already present; enable or disable in `skills.entries`",
+              "With OpenClaw itself"
+            ],
+            [
+              "ClawHub",
+              "Official public registry, audited per release",
+              "`openclaw skills install @owner/slug`",
+              "`openclaw skills update`"
+            ],
+            [
+              "Curated GitHub lists",
+              "Indexes of ClawHub skills by category",
+              "Copy the owner and slug, then install from ClawHub",
+              "None: the list is a pointer"
+            ],
+            [
+              "Workspace folder",
+              "A folder with a `SKILL.md`",
+              "Create `~/.openclaw/workspace/skills/<name>/SKILL.md`",
+              "You edit the file"
+            ],
+            [
+              "Skill Workshop",
+              "Skills the agent saves from experience",
+              "`/learn <request>` in chat",
+              "Versioned; `openclaw skills workshop` to review"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "OpenClaw Skill Workshop: skills the agent writes itself",
+        "content": "**Skill Workshop** is a bundled plugin, on by default, that lets your agent save what it learns as skills of its own. Ask for one in chat with `/learn <request>`, or let the agent propose one after a task.\n\nManage them with `openclaw skills workshop list`, `changes`, `show`, `archive` and `restore`. Every change keeps the previous version, so a bad edit can be rolled back, and skills unused for 30 days are archived. If you would rather approve changes, set `plugins.entries.skill-workshop.config.autonomous.mode` to `propose`; `off` stops autonomous changes entirely.\n\nWorkshop skills suit small, repeated procedures the agent discovered. Hand-written skills you want to version, review or publish belong in a normal skill folder: see [[how to create an OpenClaw skill|/articles/how-to-create-openclaw-skills/]] and the [[SKILL.md field reference|/articles/how-to-write-skill-md/]]."
+      },
+      {
         "heading": "Skills vs tools vs plugins vs MCP",
         "content": "A **tool** executes an operation. A **skill** describes a procedure for using tools. A **plugin** adds runtime capabilities such as channels, providers or new tools. An **MCP server** exposes tools and resources over a standard protocol. One workflow often uses all four, and adding one never authorizes the others. Full decision guide: [[skills vs plugins vs MCP|/articles/openclaw-skills-vs-plugins-vs-mcp/]]; short definitions in the glossary for [[SKILL.md|/glossary/what-is-skill-md/]] and [[MCP servers|/glossary/what-is-mcp-server/]]."
       },
@@ -343,7 +392,7 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
       },
       {
         "heading": "FAQ: OpenClaw skills",
-        "content": "**What is a SKILL.md file?**\nThe instruction file at the root of an OpenClaw skill folder: YAML frontmatter with a name and description, then Markdown steps the agent follows when the task matches.\n\n**Do skills give an agent new tools or permissions?**\nNo. Skills guide the use of tools the runtime already provides. Access comes from tool policy, plugins, MCP servers and credentials.\n\n**Where are OpenClaw skills stored?**\nWorkspace skills live in `<workspace>/skills` and take precedence; installed ClawHub skills live in the state directory's `skills` folder; bundled skills ship with OpenClaw.\n\n**Are OpenClaw skills free?**\nMost ClawHub skills are free to install. Model tokens, APIs and services they call can still cost money.\n\n**How many skills should I install?**\nAs few as solve your recurring tasks. Each eligible skill adds to every session's system prompt, and descriptions get truncated past the configured budget."
+        "content": "**Is there an OpenClaw skills store?**\nClawHub (clawhub.ai) is the official registry and works like a free store: you browse, compare downloads and audit results, and install with `openclaw skills install @owner/slug`. ClawHub publishes every skill under the MIT-0 licence, so there is nothing to buy. Third-party sites, including this one, list or explain skills but do not host them.\n\n**What is a SKILL.md file?**\nThe instruction file at the root of an OpenClaw skill folder: YAML frontmatter with a name and description, then Markdown steps the agent follows when the task matches.\n\n**Do skills give an agent new tools or permissions?**\nNo. Skills guide the use of tools the runtime already provides. Access comes from tool policy, plugins, MCP servers and credentials.\n\n**Where are OpenClaw skills stored?**\nWorkspace skills live in `<workspace>/skills` and take precedence; installed ClawHub skills live in the state directory's `skills` folder; bundled skills ship with OpenClaw.\n\n**Are OpenClaw skills free?**\nMost ClawHub skills are free to install. Model tokens, APIs and services they call can still cost money.\n\n**How many skills should I install?**\nAs few as solve your recurring tasks. Each eligible skill adds to every session's system prompt, and descriptions get truncated past the configured budget."
       }
     ],
     "guide": {
@@ -620,7 +669,7 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
       },
       {
         "heading": "6. Decide and record the result",
-        "content": "**Accept** when the task succeeds, the exact version is recorded, there are no unexpected side effects and every permission has a reason. **Quarantine** when evidence is incomplete. **Reject** anything that bypasses approvals, reads unrelated secrets or contacts unexplained services. Re-audit whenever code, dependencies, permissions, configuration or version change; approving 1.2.0 does not approve 1.3.0.\n\nFor team ownership, monitoring and incident response, continue with the [[production security checklist|/articles/security-audit-checklist-openclaw-skills/]] and our [[skill security checklist tutorial|/tutorials/openclaw-skill-security-checklist/]]. If you check ClawHub skills often, our [[Skill Safety Kit|/pro-bundle/]] adds a publisher, scanner and copycat checker."
+        "content": "**Accept** when the task succeeds, the exact version is recorded, there are no unexpected side effects and every permission has a reason. **Quarantine** when evidence is incomplete. **Reject** anything that bypasses approvals, reads unrelated secrets or contacts unexplained services. Re-audit whenever code, dependencies, permissions, configuration or version change; approving 1.2.0 does not approve 1.3.0.\n\nFor team ownership, monitoring and incident response, continue with the [[production security checklist|/articles/security-audit-checklist-openclaw-skills/]] and our [[OpenClaw skills security guide|/articles/openclaw-skills-security/]]. If you check ClawHub skills often, our [[Skill Safety Kit|/pro-bundle/]] adds a publisher, scanner and copycat checker."
       },
       {
         "heading": "FAQ: test-audit and SKILL.md security",

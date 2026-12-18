@@ -35,6 +35,12 @@
 /articles/what-is-clawhub/ /glossary/what-is-clawhub/ 301
 /tutorials/build-custom-openclaw-skill /articles/how-to-create-openclaw-skills/ 301
 /tutorials/build-custom-openclaw-skill/ /articles/how-to-create-openclaw-skills/ 301
+/glossary/what-are-openclaw-skills /articles/what-are-openclaw-skills/ 301
+/glossary/what-are-openclaw-skills/ /articles/what-are-openclaw-skills/ 301
+/tutorials/how-to-install-first-openclaw-skill /articles/how-to-install-openclaw-skills/ 301
+/tutorials/how-to-install-first-openclaw-skill/ /articles/how-to-install-openclaw-skills/ 301
+/tutorials/openclaw-skill-security-checklist /articles/openclaw-skills-security/ 301
+/tutorials/openclaw-skill-security-checklist/ /articles/openclaw-skills-security/ 301
 /use-cases/best-free-openclaw-skills /articles/best-openclaw-skills-2026/ 301
 /use-cases/best-free-openclaw-skills/ /articles/best-openclaw-skills-2026/ 301
 /use-cases/best-openclaw-skills-for-data-scientists /articles/best-search-research-skills-openclaw/ 301
@@ -64,8 +70,8 @@
 # Dead internal links found in the 2026-12-09 URL audit.
 /skills/productivity/calendar-sync /skills/productivity/calendar-manager/ 301
 /skills/productivity/calendar-sync/ /skills/productivity/calendar-manager/ 301
-/tutorials/openclaw-skills-security-checklist /tutorials/openclaw-skill-security-checklist/ 301
-/tutorials/openclaw-skills-security-checklist/ /tutorials/openclaw-skill-security-checklist/ 301
+/tutorials/openclaw-skills-security-checklist /articles/openclaw-skills-security/ 301
+/tutorials/openclaw-skills-security-checklist/ /articles/openclaw-skills-security/ 301
 
 # Canonicalize dynamic skill detail URLs before the SPA renders.
 /skills/:category/:skill /skills/:category/:skill/ 301

@@ -14,7 +14,7 @@ export default function ArticleDecisionGuide({ guide }: { guide: ArticleGuide })
     <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">Practical decision guide</p>
     <h2 className="text-xl sm:text-2xl font-bold mb-4">{guide.decisionTitle}</h2>
     <div className="grid sm:grid-cols-2 gap-3 mb-7">
-      {guide.decisions.map((item, i) => <details key={item.label} className="rounded-xl border border-border p-4 bg-background/50" open={i === 0 ? true : undefined}><summary className="cursor-pointer font-semibold text-foreground">{item.label}</summary><p className="mt-2 text-sm leading-relaxed text-muted-foreground" dangerouslySetInnerHTML={inline(item.action)} /></details>)}
+      {guide.decisions.map((item, i) => <details key={item.label} className="rounded-xl border border-border p-4 bg-background/50" open={i === 0 ? true : undefined}><summary className="cursor-pointer font-semibold text-foreground" dangerouslySetInnerHTML={inline(item.label)} /><p className="mt-2 text-sm leading-relaxed text-muted-foreground" dangerouslySetInnerHTML={inline(item.action)} /></details>)}
     </div>
     <h3 className="text-lg font-semibold mb-2">Readiness checklist</h3>
     <p aria-live="polite" className="text-sm text-muted-foreground mb-2">{complete} of {checked.length} checks completed — self-assessment, not certification.</p>

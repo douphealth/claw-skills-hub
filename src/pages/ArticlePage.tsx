@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { m as motion } from "framer-motion";
-import { ArrowLeft, Clock, Star, Terminal, Copy, Check, ArrowRight, Calendar, RefreshCw } from "lucide-react";
+import { ArrowLeft, Clock, Terminal, Copy, Check, ArrowRight, Calendar, RefreshCw } from "lucide-react";
 import { useState, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -222,7 +222,7 @@ const ArticlePage = () => {
                       if (qa) return <div key={j}><h3 className="text-base sm:text-lg font-semibold text-foreground mb-1">{qa[1]}</h3><p dangerouslySetInnerHTML={{ __html: formatInline(qa[2], true) }} /></div>;
                       return <p key={j} dangerouslySetInnerHTML={{ __html: formatInline(p, !!article.guide) }} />;
                     })}
-                    {section.table && <div className="overflow-x-auto rounded-xl border border-border"><table className="w-full text-left text-xs sm:text-sm"><caption className="caption-top px-4 pt-3 pb-2 text-left text-xs font-semibold uppercase tracking-wider text-primary" dangerouslySetInnerHTML={{ __html: formatInline(section.table.caption, true) }} /><thead className="bg-muted/60 text-foreground"><tr>{section.table.headers.map(h => <th key={h} scope="col" className="px-4 py-2.5 font-semibold">{h}</th>)}</tr></thead><tbody>{section.table.rows.map((row, r) => <tr key={r} className="border-t border-border align-top">{row.map((cell, c) => c === 0 ? <th key={c} scope="row" className="px-4 py-2.5 font-medium text-foreground" dangerouslySetInnerHTML={{ __html: formatInline(cell, true) }} /> : <td key={c} className="px-4 py-2.5" dangerouslySetInnerHTML={{ __html: formatInline(cell, true) }} />)}</tr>)}</tbody></table></div>}
+                    {section.table && <div className="overflow-x-auto rounded-xl border border-border"><table className="w-full text-left text-xs sm:text-sm"><caption className="caption-top px-4 pt-3 pb-2 text-left text-xs font-semibold uppercase tracking-wider text-primary" dangerouslySetInnerHTML={{ __html: formatInline(section.table.caption, true) }} /><thead className="bg-muted/60 text-foreground"><tr>{section.table.headers.map(h => <th key={h} scope="col" className="px-4 py-2.5 font-semibold" dangerouslySetInnerHTML={{ __html: formatInline(h, true) }} />)}</tr></thead><tbody>{section.table.rows.map((row, r) => <tr key={r} className="border-t border-border align-top">{row.map((cell, c) => c === 0 ? <th key={c} scope="row" className="px-4 py-2.5 font-medium text-foreground" dangerouslySetInnerHTML={{ __html: formatInline(cell, true) }} /> : <td key={c} className="px-4 py-2.5" dangerouslySetInnerHTML={{ __html: formatInline(cell, true) }} />)}</tr>)}</tbody></table></div>}
                     {section.code && <div className="rounded-xl border border-border bg-background p-4"><div className="flex items-center justify-between mb-2"><span className="text-xs font-semibold">Example / command reference</span><button type="button" className="text-primary text-sm" onClick={() => handleCopy(section.code!, -i-1)} aria-label="Copy example">{copiedIdx === -i-1 ? "Copied" : "Copy"}</button></div><pre className="overflow-x-auto text-xs sm:text-sm whitespace-pre-wrap break-words"><code>{section.code}</code></pre></div>}
                   </div>
                 </motion.div>
@@ -277,10 +277,6 @@ const ArticlePage = () => {
                     </div>
                     <p className="text-xs sm:text-sm text-muted-foreground">{skill.description}</p>
                   </div>
-                  <div className="flex items-center gap-1 text-yellow-400 shrink-0">
-                    <Star className="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-current" />
-                    <span className="text-xs sm:text-sm font-medium">{skill.rating}</span>
-                  </div>
                 </div>
 
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4 sm:mb-6">{skill.whyPicked}</p>
@@ -289,7 +285,7 @@ const ArticlePage = () => {
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                     <Terminal className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-primary shrink-0" />
                     <code className="font-mono text-[11px] sm:text-sm text-muted-foreground truncate">
-                      <span className="text-primary">npx</span> clawhub@latest install <span className="text-foreground">{skill.slug}</span>
+                      {skill.installCmd}
                     </code>
                   </div>
                   <button onClick={() => handleCopy(skill.installCmd, i)} className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
