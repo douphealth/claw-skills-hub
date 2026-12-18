@@ -296,12 +296,18 @@ function preloadTags(urlPath) {
   const page = PAGE_MODULE.find(([re]) => re.test(urlPath));
   if (page) walk(`src/pages/${page[1]}.tsx`);
   const article = urlPath.match(/^\/articles\/([^/]+)\/$/);
+  const dataFile = article && MANIFEST[`src/data/generated/articles/${article[1]}.json`]?.file;
   if (article) walk(`src/data/generated/articles/${article[1]}.json`);
   const hero = heroFile(urlPath);
+  // Only the chunks that matter: the route chunk, its data and dependencies over 4 KB. Dozens of tiny
+  // preloads compete with the CSS for bandwidth on slow phones; small deps arrive with the route chunk.
+  const size = (f) => { try { return fs.statSync(path.join(DIST, f)).size; } catch { return 0; } };
+  const [first, ...rest] = [...files];
+  const picked = [first, ...rest.filter((f) => size(f) > 4096 || f === dataFile)].filter(Boolean);
   return [
     hero && `<link rel="preload" as="image" href="/${hero}" fetchpriority="high" />`,
     ...[...css].map((f) => `<link rel="stylesheet" href="/${f}" />`),
-    ...[...files].map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`),
+    ...picked.map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`),
   ].filter(Boolean).join('\n    ');
 }
 

@@ -1,4 +1,5 @@
-import { skills, type Skill } from "./skills";
+// Type-only: the homepage imports this file, and the skill catalogue must not ride along.
+import type { Skill } from "./skills";
 import mergedPages from "./mergedPages.json";
 
 export interface IntentHub {
@@ -167,7 +168,7 @@ export function getHubBySlug(slug: string): IntentHub | undefined {
   return intentHubs.find((h) => h.slug === slug);
 }
 
-export function getHubSkills(hub: IntentHub): Skill[] {
+export function getHubSkills(hub: IntentHub, skills: Skill[]): Skill[] {
   if (hub.skillSlugs?.length) {
     return hub.skillSlugs.map((s) => skills.find((sk) => sk.slug === s)).filter(Boolean) as Skill[];
   }

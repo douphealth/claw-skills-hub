@@ -14,7 +14,7 @@ import SEOHead from "@/components/SEOHead";
 import NewsletterSection from "@/components/NewsletterSection";
 import { getHubBySlug, getHubSkills, hubPath } from "@/data/intentHubs";
 import { faqJsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/utils/jsonLd";
-import type { Skill } from "@/data/skills";
+import { skills, type Skill } from "@/data/skills";
 import { skillPath } from "@/lib/routeUrls";
 
 // Named icons only: `import * as` pulled the whole icon library (~600 KB) into this page.
@@ -105,7 +105,7 @@ const IntentHubPage = () => {
     );
   }
 
-  const hubSkills = getHubSkills(hub);
+  const hubSkills = getHubSkills(hub, skills);
   const faq = faqJsonLd(hub.faqs);
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
