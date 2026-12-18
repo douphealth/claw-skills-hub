@@ -7,7 +7,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { glossaryEntries } from "@/data/glossary";
+import glossaryEntries from "@/data/generated/glossaryIndex.json";
 import { breadcrumbJsonLd } from "@/utils/jsonLd";
 
 const GlossaryIndex = () => {
@@ -78,8 +78,8 @@ const GlossaryIndex = () => {
                       </h2>
                       <p className="text-muted-foreground leading-relaxed">{entry.shortDefinition}</p>
                       <div className="flex items-center gap-4 mt-3 text-xs text-muted-foreground">
-                        <span>{entry.sections.length} sections</span>
-                        <span>{entry.faqs.length} FAQs</span>
+                        <span>{entry.sectionCount} sections</span>
+                        <span>{entry.faqCount} FAQs</span>
                       </div>
                     </div>
                     <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0 mt-1" />

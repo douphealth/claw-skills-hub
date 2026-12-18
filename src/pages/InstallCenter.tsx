@@ -10,8 +10,8 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { skills } from "@/data/skills";
-import { installCommand } from "@/data/skillRegistry";
+import checkedSkills from "@/data/generated/checkedSkills.json";
+import { installCommand } from "@/lib/clawhub";
 import guide from "@/data/installGuide.json";
 import { breadcrumbJsonLd, webPageJsonLd, faqJsonLd } from "@/utils/jsonLd";
 import installHero from "@/assets/install-center-hero.webp";
@@ -49,10 +49,8 @@ const CommandLine = ({ cmd, copied, onCopy }: { cmd: string; copied: boolean; on
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/i;
 
-const documentedSkills = skills
-  .filter((s) => s.registry)
-  .map((s) => ({ skill: s, top: s.registry!.listings[0], owners: s.registry!.listings.length }))
-  .sort((a, b) => b.top.downloads - a.top.downloads);
+// Already sorted by downloads (scripts/generate-data-split.mjs).
+const documentedSkills = checkedSkills.map((s) => ({ skill: s, top: s.top, owners: s.owners }));
 
 const InstallCenter = () => {
   const [platform, setPlatform] = useState(guide.platforms[0].id);

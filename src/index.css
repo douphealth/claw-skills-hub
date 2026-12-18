@@ -187,3 +187,10 @@
   .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: hsl(var(--surface-glass) / 0.85); }
   .blur-\[120px\], .blur-\[100px\], .blur-\[80px\] { --tw-blur: blur(48px); filter: blur(48px); }
 }
+
+/* Long pages: the browser skips layout and paint of blocks far below the fold until the
+   reader nears them (anchors, find-in-page and crawlers still see the content). */
+section + section + section, footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
