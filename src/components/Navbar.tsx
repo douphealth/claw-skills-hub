@@ -62,15 +62,20 @@ const Navbar = () => {
         </div>
 
         <button
-          className="md:hidden text-muted-foreground"
+          type="button"
+          className="md:hidden text-muted-foreground p-2 -m-2"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav"
           onClick={() => setIsOpen(!isOpen)}
         >
-          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
         </button>
       </div>
 
       {isOpen && (
         <motion.div
+          id="mobile-nav"
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           className="md:hidden glass-strong border-t border-border"
