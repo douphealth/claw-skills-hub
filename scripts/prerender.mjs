@@ -671,6 +671,10 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   count++;
 
   // --- Individual Glossary Pages ---
+  let glossaryUpdated = null; // shared with the visible date and the sitemap (src/data/glossaryMeta.json)
+  try {
+    glossaryUpdated = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'glossaryMeta.json'), 'utf8')).updated || null;
+  } catch { /* fixtures without src/data: omit dateModified */ }
   for (const entry of glossaryEntries) {
     const sectionContent = entry.sections.map(s =>
       `<h2>${esc(s.heading)}</h2>${s.content.split('\n\n').map((para) => `<p>${esc(para).replace(/^- /, '• ').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[\[([^|\]]+)\|(\/[^\]]*)\]\]/g, (_, text, href) => internalLink(text, href))}</p>`).join('')}`
@@ -686,9 +690,20 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       jsonLd: [
         {
           "@context": "https://schema.org",
+          "@type": "WebPage",
+          url: `${BASE_URL}/glossary/${entry.slug}/`,
+          name: entry.metaTitle,
+          ...(glossaryUpdated ? { dateModified: glossaryUpdated } : {}),
+          about: { "@type": "DefinedTerm", name: entry.term },
+          isPartOf: { "@type": "WebSite", name: "OpenClaw Skills Hub", url: `${BASE_URL}/` }
+        },
+        {
+          "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: entry.term,
-          description: entry.shortDefinition
+          description: entry.shortDefinition,
+          url: `${BASE_URL}/glossary/${entry.slug}/`,
+          inDefinedTermSet: { "@type": "DefinedTermSet", name: "OpenClaw Glossary", url: `${BASE_URL}/glossary/` }
         },
         ...(entry.faqs?.length ? [{
           "@context": "https://schema.org",
