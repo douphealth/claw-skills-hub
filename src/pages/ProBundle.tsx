@@ -89,7 +89,7 @@ const faqs = [
   },
   {
     question: "Is this made by OpenClaw or ClawHub?",
-    answer: "No. ClawSkills is an independent site. The kit uses ClawHub's public API and documentation and links to them as sources.",
+    answer: "No. OpenClaw Skills Hub is an independent site. The kit uses ClawHub's public API and documentation and links to them as sources.",
   },
   {
     question: "I lost my download. Can I get it again?",
@@ -101,7 +101,7 @@ const faqs = [
   },
   {
     question: "How do I pay?",
-    answer: "By card through Stripe Checkout. ClawSkills never sees or stores your card details, and Stripe emails you a receipt.",
+    answer: "By card through Stripe Checkout. OpenClaw Skills Hub never sees or stores your card details, and Stripe emails you a receipt.",
   },
 ];
 
@@ -110,14 +110,14 @@ const productJsonLd = (inStock: boolean) => ({
   "@type": "Product",
   name: PRODUCT_NAME,
   description: `Downloadable kit for checking OpenClaw skills before installing them: the clawkit command-line checker, a catalogue of the ${stats.skills} most-downloaded ClawHub skills with scan results, three playbooks and three SKILL.md templates.`,
-  brand: { "@type": "Brand", name: "ClawSkills" },
+  brand: { "@type": "Brand", name: "OpenClaw Skills Hub" },
   offers: {
     "@type": "Offer",
     url: `${SITE_URL}/pro-bundle/`,
     priceCurrency: "USD",
     price: PRICE,
     availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    seller: { "@type": "Organization", name: "ClawSkills" },
+    seller: { "@id": "https://openclaw-skillshub.com/#organization" },
   },
 });
 
@@ -182,7 +182,7 @@ const ProBundle = () => {
       <main>
         <section className="py-16 md:py-24 bg-gradient-to-br from-primary/10 via-background to-accent/10">
           <div className="container mx-auto px-4 max-w-4xl text-center">
-            <Badge variant="outline" className="mb-5 border-primary/30 text-primary">ClawSkills Pro · one-time ${PRICE}</Badge>
+            <Badge variant="outline" className="mb-5 border-primary/30 text-primary">Skill Safety Kit · one-time ${PRICE}</Badge>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
               Check every OpenClaw skill <span className="text-primary">before your agent runs it</span>
             </h1>
@@ -264,7 +264,7 @@ const ProBundle = () => {
                 </li>
               ))}
             </ol>
-            <p className="text-center text-sm text-muted-foreground mt-6">Already bought it? <Link className="text-primary underline" to="/pro-bundle/restore">Restore your download</Link>.</p>
+            <p className="text-center text-sm text-muted-foreground mt-6">Already bought it? <Link className="text-primary underline" to="/pro-bundle/restore/">Restore your download</Link>.</p>
           </div>
         </section>
 

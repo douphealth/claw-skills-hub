@@ -7,7 +7,7 @@ import NavigationManager from "@/components/NavigationManager";
 import {
   Index, NotFound, SkillsDirectory, CategoryLanding, SkillDetail, SkillCompare, ArticlesIndex, ArticlePage,
   TutorialsIndex, TutorialPage, GlossaryIndex, GlossaryPage, Privacy, Terms, InstallCenter, Versions,
-  IntentHubPage, Methodology, ProBundle, ProBundleAccess, prefetchOnIntent,
+  IntentHubPage, Methodology, About, ProBundle, ProBundleAccess, prefetchOnIntent,
 } from "@/routes";
 
 
@@ -73,6 +73,7 @@ export const AppContent = ({ motionFeatures }: { motionFeatures?: FeatureBundle 
             <Route path="/use-cases/:hubSlug" element={<IntentHubPage />} />
             <Route path="/methodology" element={<Methodology />} />
             <Route path="/trust-methodology" element={<Methodology />} />
+            <Route path="/about" element={<About />} />
             <Route path="/pro-bundle" element={<ProBundle />} />
             <Route path="/pro-bundle/success" element={<ProBundleAccess mode="success" />} />
             <Route path="/pro-bundle/restore" element={<ProBundleAccess mode="restore" />} />

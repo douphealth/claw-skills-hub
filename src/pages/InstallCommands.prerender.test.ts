@@ -14,7 +14,7 @@ it("indexable pages use documented install commands and no invented skills", () 
     for (const d of ["scripts", "dist", "src/data"]) mkdirSync(join(fixture, d), { recursive: true });
     copyFileSync("scripts/prerender.mjs", join(fixture, "scripts/prerender.mjs"));
     copyFileSync(".prerender-data.json", join(fixture, ".prerender-data.json"));
-    for (const f of ["proBundleStats", "homepage", "latestRelease", "installGuide", "openclawReleases", "versionsGuide", "semanticLinks"]) {
+    for (const f of ["proBundleStats", "homepage", "latestRelease", "installGuide", "openclawReleases", "versionsGuide", "semanticLinks", "about"]) {
       copyFileSync(`src/data/${f}.json`, join(fixture, `src/data/${f}.json`));
     }
     copyFileSync("index.html", join(fixture, "dist/index.html"));

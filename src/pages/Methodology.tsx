@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, faqJsonLd } from "@/utils/jsonLd";
 import stats from "@/data/proBundleStats.json";
 
 /**
- * How ClawSkills checks skills.
+ * How OpenClaw Skills Hub checks skills.
  *
  * Replaces the old "Trust Score Methodology" (retired December 2026): that score was
  * computed from directory labels and ratings that could not be traced to any source.
@@ -19,9 +19,9 @@ import stats from "@/data/proBundleStats.json";
  */
 
 export const methodologyMeta = {
-  title: "How ClawSkills Checks OpenClaw Skills — Sources and Limits",
+  title: "How We Check OpenClaw Skills: Sources and Limits",
   description:
-    "Where every number on ClawSkills comes from: ClawHub's public registry, each skill's own SKILL.md and ClawHub's own security scans. What we don't do, and why the old Trust Score was retired.",
+    "Where every number on OpenClaw Skills Hub comes from: ClawHub's public registry, each skill's own SKILL.md and ClawHub's own security scans. What we don't do, and why the old Trust Score was retired.",
 };
 
 const steps = [
@@ -57,7 +57,7 @@ const faqs = [
       "It was retired in December 2026. Half of its six dimensions were derived from a directory label rather than measured, and the labels, ratings and update dates it used could not be traced to ClawHub or any other source. A number built on untraceable inputs looked more precise than it was, so we stopped showing it.",
   },
   {
-    question: "Does ClawSkills audit or test skills?",
+    question: "Does OpenClaw Skills Hub audit or test skills?",
     answer:
       "No. We report ClawHub's own registry data and scan results, and we read each skill's SKILL.md to describe what it does and what it needs. We don't run the skills or review their code line by line.",
   },
@@ -93,7 +93,7 @@ const Methodology = () => {
             How we check <span className="text-gradient">OpenClaw skills</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed" data-speakable>
-            ClawSkills is an independent guide, not affiliated with ClawHub or OpenClaw. Skill pages rebuilt from ClawHub show only ClawHub's public registry data and what the skill's own SKILL.md says. This page explains where each number comes from, what we don't check, and what older listings still carry.
+            OpenClaw Skills Hub is an independent guide, not affiliated with ClawHub or OpenClaw. Skill pages rebuilt from ClawHub show only ClawHub's public registry data and what the skill's own SKILL.md says. This page explains where each number comes from, what we don't check, and what older listings still carry.
           </p>
         </div>
       </section>

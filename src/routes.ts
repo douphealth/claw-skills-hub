@@ -19,6 +19,7 @@ export const InstallCenter = lazyWithPreload(() => import("./pages/InstallCenter
 export const Versions = lazyWithPreload(() => import("./pages/Versions"));
 export const IntentHubPage = lazyWithPreload(() => import("./pages/IntentHubPage"));
 export const Methodology = lazyWithPreload(() => import("./pages/Methodology"));
+export const About = lazyWithPreload(() => import("./pages/About"));
 export const ProBundle = lazyWithPreload(() => import("./pages/ProBundle"));
 export const ProBundleAccess = lazyWithPreload(() => import("./pages/ProBundleAccess"));
 
@@ -40,6 +41,7 @@ const ROUTES: [RegExp, Preload][] = [
   [/^\/versions\/?$/, () => Versions.preload()],
   [/^\/use-cases\/[^/]+\/?$/, () => IntentHubPage.preload()],
   [/^\/(trust-)?methodology\/?$/, () => Methodology.preload()],
+  [/^\/about\/?$/, () => About.preload()],
   [/^\/pro-bundle\/?$/, () => ProBundle.preload()],
   [/^\/pro-bundle\/(success|restore)\/?$/, () => ProBundleAccess.preload()],
   [/^\/privacy\/?$/, () => Privacy.preload()],

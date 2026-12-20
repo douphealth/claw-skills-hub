@@ -16,6 +16,7 @@ const run = (live: boolean) => {
     copyFileSync("src/data/installGuide.json", join(fixture, "src/data/installGuide.json"));
     copyFileSync("src/data/openclawReleases.json", join(fixture, "src/data/openclawReleases.json"));
     copyFileSync("src/data/versionsGuide.json", join(fixture, "src/data/versionsGuide.json"));
+    copyFileSync("src/data/about.json", join(fixture, "src/data/about.json"));
     copyFileSync("index.html", join(fixture, "dist/index.html"));
     const env = { ...process.env, PRO_BUNDLE_LIVE: live ? "1" : "", PRO_BUNDLE_PAYMENT_LINK: live ? "https://buy.stripe.com/test_abc123" : "" };
     execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 60000, env });

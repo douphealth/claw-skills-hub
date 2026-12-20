@@ -46,13 +46,14 @@ const Footer = () => {
               <li><Link to="/glossary/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Glossary</Link></li>
               <li><Link to="/articles/openclaw-skills-security/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Security Guide</Link></li>
               <li><Link to="/methodology/" className="text-xs text-muted-foreground hover:text-primary transition-colors">How We Check Skills</Link></li>
+              <li><Link to="/about/" className="text-xs text-muted-foreground hover:text-primary transition-colors">About</Link></li>
               <li><a href="/#newsletter" className="text-xs text-muted-foreground hover:text-primary transition-colors">Newsletter</a></li>
               <li><a href="/llms.txt" className="text-xs text-muted-foreground hover:text-primary transition-colors">llms.txt</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-foreground mb-3">Community</h4>
+            <h4 className="text-sm font-semibold text-foreground mb-3">OpenClaw community</h4>
             <ul className="space-y-2">
               <li><a href="https://discord.gg/openclaw" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors">Discord</a></li>
               <li><a href="https://t.me/openclawcommunity" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors">Telegram</a></li>

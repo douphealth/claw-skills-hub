@@ -170,7 +170,7 @@ const ArticlePage = () => {
             <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5"><Clock className="w-3.5 sm:w-4 h-3.5 sm:h-4" />{article.readTime}</span>
               <span className="flex items-center gap-1.5"><Calendar className="w-3.5 sm:w-4 h-3.5 sm:h-4" />Published {article.publishedDate}</span>
-              <span className="flex items-center gap-1.5"><RefreshCw className="w-3 sm:w-3.5 h-3 sm:h-3.5" />Updated {article.updatedDate}</span>
+              <span className="flex items-center gap-1.5"><RefreshCw className="w-3 sm:w-3.5 h-3 sm:h-3.5" />Updated <time dateTime={article.updatedDate}>{article.updatedDate}</time></span>
             </div>
           </motion.div>
         </div>

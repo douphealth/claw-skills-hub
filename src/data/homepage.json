@@ -7,8 +7,8 @@
       "answer": "An OpenClaw skill is a folder with a SKILL.md file: YAML frontmatter (at least a name and a description) followed by plain instructions the agent reads when the skill is relevant. Skills can also ship scripts. Most are published on ClawHub (clawhub.ai), the public skill registry for OpenClaw."
     },
     {
-      "question": "Is ClawSkills the same as ClawHub?",
-      "answer": "No. ClawHub (clawhub.ai) is the registry where skills are published and installed from. ClawSkills (openclaw-skillshub.com) is an independent guide: we explain how to install and check skills and link to their ClawHub listings. We don't host skills and aren't affiliated with ClawHub or the OpenClaw project."
+      "question": "Is OpenClaw Skills Hub (ClawSkills) the same as ClawHub?",
+      "answer": "No. ClawHub (clawhub.ai) is the registry where skills are published and installed from. OpenClaw Skills Hub (openclaw-skillshub.com, formerly ClawSkills) is an independent guide: we explain how to install and check skills and link to their ClawHub listings. We don't host skills and aren't affiliated with ClawHub or the OpenClaw project."
     },
     {
       "question": "How do I install an OpenClaw skill?",

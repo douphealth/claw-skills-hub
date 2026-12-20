@@ -34,7 +34,7 @@ const Ready = ({ sid, email, test }: { sid: string; email: string | null; test: 
         <li>Open <code>catalog/catalog.html</code> in your browser.</li>
       </ol>
       <p>Not what you needed? Reply to your Stripe receipt within 14 days for a full refund.</p>
-      <p>Bookmark this page to download again, or use <Link className="text-primary underline" to="/pro-bundle/restore">restore</Link> with your email and the card's last 4 digits or your receipt number.</p>
+      <p>Bookmark this page to download again, or use <Link className="text-primary underline" to="/pro-bundle/restore/">restore</Link> with your email and the card's last 4 digits or your receipt number.</p>
     </div>
   </div>
 );

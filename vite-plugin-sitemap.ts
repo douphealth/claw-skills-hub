@@ -4,6 +4,10 @@ import { articles } from "./src/data/articles";
 import { tutorials } from "./src/data/tutorials";
 import { glossaryEntries } from "./src/data/glossary";
 import { liveIntentHubs as intentHubs } from "./src/data/intentHubs";
+import categoryGuides from "./src/data/categoryGuides.json";
+import latestRelease from "./src/data/latestRelease.json";
+import installGuide from "./src/data/installGuide.json";
+import about from "./src/data/about.json";
 
 const BASE_URL = "https://openclaw-skillshub.com";
 
@@ -13,6 +17,20 @@ interface SitemapEntry {
   changefreq: string;
   priority: number;
 }
+
+// Date each page's content last changed. Pages built from dated data use that data; the rest are
+// set by hand here and must be bumped when their copy changes (never the build date: search
+// engines and AI grounding use lastmod, and a date that always says "today" gets ignored).
+const STATIC_LASTMOD: Record<string, string> = {
+  "/skills/compare/": "2026-12-18",
+  "/privacy/": "2026-12-20",
+  "/terms/": "2026-12-20",
+  "/methodology/": "2026-12-20",
+  "/pro-bundle/": "2026-12-20",
+};
+const GLOSSARY_LASTMOD = "2026-12-18"; // all 20 entries rewritten in PR #30
+
+const latest = (dates: (string | undefined)[]) => dates.filter(Boolean).sort().pop();
 
 function buildEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = [
@@ -27,6 +45,7 @@ function buildEntries(): SitemapEntry[] {
     { loc: "/install/", changefreq: "weekly", priority: 0.7 },
     { loc: "/versions/", changefreq: "weekly", priority: 0.6 },
     { loc: "/methodology/", changefreq: "monthly", priority: 0.5 },
+    { loc: "/about/", changefreq: "monthly", priority: 0.4 },
     { loc: "/pro-bundle/", changefreq: "monthly", priority: 0.5 },
   ];
 
@@ -78,10 +97,33 @@ function buildEntries(): SitemapEntry[] {
   glossaryEntries.forEach((entry) => {
     entries.push({
       loc: `/glossary/${entry.slug}/`,
+      lastmod: GLOSSARY_LASTMOD,
       changefreq: "monthly",
       priority: 0.7,
     });
   });
+
+  const dateOf = (loc: string) => entries.find((e) => e.loc === loc)?.lastmod;
+  const articleDates = articles.map((a) => a.updatedDate);
+  const registryDates = skills.filter((s) => s.registry).map((s) => s.lastUpdated);
+  const guideDate = (slug: string) => dateOf((categoryGuides as Record<string, { path: string }>)[slug]?.path ?? "");
+  const derived: Record<string, string | undefined> = {
+    ...STATIC_LASTMOD,
+    "/install/": installGuide.checked,
+    "/versions/": latestRelease.fetched,
+    "/about/": about.updated,
+    "/articles/": latest(articleDates),
+    "/tutorials/": latest(tutorials.map((t) => t.updatedDate)),
+    "/glossary/": GLOSSARY_LASTMOD,
+  };
+  categories.forEach((cat) => {
+    derived[`/skills/${cat.slug}/`] = latest([guideDate(cat.slug), ...skills.filter((s) => s.registry && s.categorySlug === cat.slug).map((s) => s.lastUpdated)]);
+  });
+  derived["/skills/"] = latest([...registryDates, ...categories.map((c) => derived[`/skills/${c.slug}/`])]);
+  derived["/"] = latest([...articleDates, derived["/skills/"], about.updated, STATIC_LASTMOD["/pro-bundle/"]]);
+  for (const e of entries) e.lastmod ??= derived[e.loc];
+  const missing = entries.filter((e) => !e.lastmod).map((e) => e.loc);
+  if (missing.length) throw new Error(`[Sitemap] no lastmod for: ${missing.join(", ")}`);
 
   return entries;
 }
