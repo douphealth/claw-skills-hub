@@ -200,6 +200,26 @@ const InstallCenter = () => {
         </div>
       </section>
 
+      {/* ClawHub CLI */}
+      <section className="pb-14" aria-labelledby="clawhub-cli">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 id="clawhub-cli" className="text-2xl font-bold text-foreground mb-2 flex items-center gap-2">
+            <Terminal className="w-5 h-5 text-primary" /> {guide.clawhubCli.heading}
+          </h2>
+          <p className="text-sm text-muted-foreground mb-5"><Rich text={guide.clawhubCli.intro} /></p>
+          <ol className="space-y-3">
+            {guide.clawhubCli.steps.map((step, i) => (
+              <li key={step.cmd} className="glass rounded-xl p-4">
+                <p className="text-sm font-semibold text-foreground mb-2">{i + 1}. {step.title}</p>
+                <CommandLine cmd={step.cmd} copied={copiedCmd === step.cmd} onCopy={handleCopy} />
+                {step.note && <p className="text-xs text-muted-foreground mt-2">{step.note}</p>}
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-muted-foreground mt-4"><Rich text={guide.clawhubCli.after} /></p>
+        </div>
+      </section>
+
       {/* Which command + lifecycle */}
       <section className="pb-14" aria-labelledby="which">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
