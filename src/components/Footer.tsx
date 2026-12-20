@@ -84,7 +84,9 @@ const Footer = () => {
                   <a
                     href={site.url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    // Same-owner portfolio sites on unrelated topics: shown for transparency,
+                    // nofollow so the sitewide footer isn't read as a link scheme.
+                    rel="nofollow noopener noreferrer"
                     className="text-primary/70 hover:text-primary transition-colors"
                   >
                     {site.name}
