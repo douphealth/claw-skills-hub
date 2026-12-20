@@ -452,12 +452,12 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
     "videos": []
   },
   "paperclip-vs-openclaw": {
-    "title": "Paperclip vs OpenClaw: Differences, When to Use Each, and How to Connect Them",
-    "metaTitle": "Paperclip vs OpenClaw: Differences & How to Connect Them",
-    "metaDescription": "Paperclip coordinates AI agent teams; OpenClaw is the runtime that does the work. Compare them and connect both with the openclaw_gateway adapter.",
+    "title": "Paperclip vs OpenClaw: Differences, Alternatives, and How to Connect Them",
+    "metaTitle": "Paperclip vs OpenClaw: Differences, Alternatives, Setup",
+    "metaDescription": "Paperclip coordinates AI agent teams; OpenClaw does the work. Compare them, see 5 Paperclip alternatives, and connect both with openclaw_gateway.",
     "heroDescription": "Paperclip and OpenClaw are not rivals. Paperclip assigns, budgets and tracks work across a team of agents; OpenClaw is a runtime that executes that work with tools, skills and channels. This guide compares them and shows the real adapter settings to connect the two.",
-    "updatedDate": "2026-12-15",
-    "readTime": "5 min read",
+    "updatedDate": "2026-12-20",
+    "readTime": "7 min read",
     "sections": [
       {
         "heading": "Paperclip vs OpenClaw in one paragraph",
@@ -517,6 +517,78 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
         "content": "Use Paperclip when an operator must coordinate several agents, possibly on different runtimes, and judge ownership, progress and cost. Example: an SEO analyst agent proposes fixes, a coding agent implements them on a branch, a reviewer agent checks the preview and a human approves the release. Paperclip tracks the work; the agents do it.\n\nYou do not need OpenClaw for every Paperclip agent. If another runtime has a supported adapter, use it. Mixed teams are normal. For the broader pattern see our [[multi-agent orchestration guide|/articles/multi-agent-orchestration-guide/]]."
       },
       {
+        "heading": "Paperclip alternatives",
+        "content": "First decide which job you want done. Paperclip is a **coordinator**: it gives a team of agents goals, an org chart, budgets and approval gates. If that is what you need, the closest alternatives are boards and workspaces that assign and review agent work: **Multica**, **Vibe Kanban** and **AionUi**. If you actually want **one agent that does the work**, you need a runtime instead, such as OpenClaw, Hermes Agent or Agent Zero, and no coordinator at all.\n\n- **Multica** is closest to Paperclip for teams: a shared board where several people assign issues to coding agents (Antigravity, Claude Code, Codex, Cursor and others), run recurring checks and review every diff. It runs as Multica Cloud, a desktop app or self-hosted. Its licence is Apache 2.0 plus extra conditions: self-hosting inside your own organization is free, but offering it as a hosted service to others needs a commercial licence.\n\n- **Vibe Kanban** suits one developer: plan work as kanban issues, then run each in a workspace with its own branch, terminal and dev server, review the diff inline and open the pull request. It starts with `npx vibe-kanban` and supports 10+ coding agents, including Claude Code, Codex, Gemini CLI and GitHub Copilot.\n\n- **AionUi** is a desktop \"Cowork\" app with a built-in agent that also detects and runs dozens of CLI agents, including **OpenClaw** and Hermes Agent, side by side, with cron jobs and remote access over Telegram and other channels. It is the only alternative here that lists OpenClaw support itself.\n\nNone of these replaces Paperclip's company-style goals and per-agent budgets; they focus on assigning and reviewing work. If budgets are what you need, keep Paperclip and connect OpenClaw to it as shown below. Comparing single agents instead? See [[Hermes Agent vs OpenClaw|/articles/hermes-agent-vs-openclaw/]] and [[OpenClaw alternatives|/articles/best-openclaw-alternatives/]].",
+        "table": {
+          "caption": "Paperclip alternatives compared (GitHub data, 20 Dec 2026)",
+          "headers": [
+            "Tool",
+            "What it is",
+            "Best for",
+            "Runs OpenClaw?",
+            "Hosting",
+            "Licence",
+            "GitHub stars"
+          ],
+          "rows": [
+            [
+              "Paperclip",
+              "Control plane for agent teams: goals, org chart, budgets, approvals",
+              "Many agents working toward business goals",
+              "Yes, `openclaw_gateway` adapter",
+              "Self-host (Node.js server + React UI)",
+              "MIT",
+              "123,222"
+            ],
+            [
+              "Multica",
+              "Shared team board for coding agents",
+              "Teams sharing a pool of coding agents",
+              "Not listed in its README",
+              "Cloud, desktop or self-host",
+              "Multica License (Apache 2.0 + conditions)",
+              "61,032"
+            ],
+            [
+              "Vibe Kanban",
+              "Kanban board plus per-task agent workspaces",
+              "One developer planning and reviewing agent code",
+              "Not listed in its README",
+              "Local (`npx vibe-kanban`), optional self-hosted cloud",
+              "Apache-2.0",
+              "29,060"
+            ],
+            [
+              "AionUi",
+              "Desktop Cowork app with built-in agent and many CLI agents",
+              "Running several agents from one app on your computer",
+              "Yes, auto-detects it",
+              "Desktop app",
+              "Apache-2.0",
+              "34,948"
+            ],
+            [
+              "Hermes Agent",
+              "A single self-hosted agent, not a coordinator",
+              "Replacing OpenClaw, not Paperclip",
+              "No (alternative runtime)",
+              "Self-host",
+              "MIT",
+              "274,739"
+            ],
+            [
+              "Agent Zero",
+              "A single agent with its own Linux workspace in Docker",
+              "An autonomous agent with a full computer",
+              "No (alternative runtime)",
+              "Docker, local or server",
+              "MIT",
+              "20,192"
+            ]
+          ]
+        }
+      },
+      {
         "heading": "How to connect Paperclip to OpenClaw",
         "content": "Paperclip's **OpenClaw Gateway adapter** connects to a running OpenClaw Gateway over its WebSocket protocol. Three details trip people up:\n\n**1. The adapter type is `openclaw_gateway`, not `openclaw`.** Paperclip's docs call this out explicitly.\n\n**2. It may not appear in the agent form's Harness dropdown.** The docs note the adapter is fully functional in the runtime but not listed there, so configure it as documented rather than hunting for a menu option.\n\n**3. Device pairing happens on first connect.** The adapter sends a signed device payload by default (`autoPairOnFirstConnect` is on). If the connection returns \"pairing required\", approve the pending device inside OpenClaw, then retry. Do not set `disableDeviceAuth` to get past it.\n\nAuthenticate with a Gateway token (`authToken`, or an `x-openclaw-token` header) or a password. The URL must start with `ws://` or `wss://`; use `wss://` or a private network such as a tailnet for anything beyond localhost. OpenClaw's Gateway listens on port 18789 by default. First get a working Gateway with the [[OpenClaw setup guide|/articles/openclaw-setup-guide-2026/]].",
         "code": "// Illustrative only: confirm exact key names in Paperclip's adapter reference\n{\n  adapterType: \"openclaw_gateway\",        // not \"openclaw\"\n  url: \"wss://gateway.your-tailnet.ts.net\", // must be ws:// or wss://\n  authToken: \"<gateway token from your secret store>\",\n  autoPairOnFirstConnect: true,             // approve the device in OpenClaw on first run\n  disableDeviceAuth: false\n}"
@@ -532,12 +604,13 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
       },
       {
         "heading": "FAQ: Paperclip vs OpenClaw",
-        "content": "**Is Paperclip an OpenClaw alternative?**\nNo. Paperclip coordinates work across agent runtimes; OpenClaw is one of the runtimes it can coordinate.\n\n**Can Paperclip connect to OpenClaw?**\nYes. Use the adapter type openclaw_gateway, point it at your Gateway's ws:// or wss:// URL, authenticate with a Gateway token, and approve the device pairing in OpenClaw.\n\n**Why can't I find OpenClaw in Paperclip's Harness dropdown?**\nPaperclip's docs say the OpenClaw Gateway adapter works in the runtime but is not listed in that dropdown; configure it with the documented adapter settings.\n\n**Can Paperclip work without OpenClaw?**\nYes, with any other runtime that has a supported adapter.\n\n**Which should I set up first?**\nA working OpenClaw agent. Add Paperclip when several agents need shared ownership and budgets."
+        "content": "**What are the best Paperclip alternatives?**\nFor coordinating agent work: Multica (team board for coding agents), Vibe Kanban (kanban plus agent workspaces for one developer) and AionUi (desktop app that runs many agents, including OpenClaw). None matches Paperclip's budgets and org charts.\n\n**Is Paperclip an OpenClaw alternative?**\nNo. Paperclip coordinates work across agent runtimes; OpenClaw is one of the runtimes it can coordinate.\n\n**Can Paperclip connect to OpenClaw?**\nYes. Use the adapter type openclaw_gateway, point it at your Gateway's ws:// or wss:// URL, authenticate with a Gateway token, and approve the device pairing in OpenClaw.\n\n**Why can't I find OpenClaw in Paperclip's Harness dropdown?**\nPaperclip's docs say the OpenClaw Gateway adapter works in the runtime but is not listed in that dropdown; configure it with the documented adapter settings.\n\n**Can Paperclip work without OpenClaw?**\nYes, with any other runtime that has a supported adapter.\n\n**Which should I set up first?**\nA working OpenClaw agent. Add Paperclip when several agents need shared ownership and budgets."
       }
     ],
     "guide": {
       "keyTakeaways": [
         "OpenClaw executes work (tools, skills, channels); Paperclip coordinates it (assignment, budgets, visibility).",
+        "Closest Paperclip alternatives: Multica for teams, Vibe Kanban for one developer, AionUi for running many agents (including OpenClaw) from one app.",
         "They complement each other: Paperclip drives OpenClaw through the `openclaw_gateway` adapter over WebSocket.",
         "Use `openclaw_gateway`, not `openclaw`; approve device pairing in OpenClaw on first connect.",
         "Start with one OpenClaw agent; add Paperclip when multiple agents need shared ownership and spend control."
@@ -577,6 +650,30 @@ export const decemberArticleRewritesPart1: Record<string, ArticleRewrite> = {
         {
           "label": "Paperclip documentation home",
           "url": "https://docs.paperclip.ing/"
+        },
+        {
+          "label": "Paperclip on GitHub (README, MIT licence)",
+          "url": "https://github.com/paperclipai/paperclip"
+        },
+        {
+          "label": "Multica on GitHub (README and Multica License)",
+          "url": "https://github.com/multica-ai/multica"
+        },
+        {
+          "label": "Vibe Kanban on GitHub",
+          "url": "https://github.com/BloopAI/vibe-kanban"
+        },
+        {
+          "label": "AionUi on GitHub",
+          "url": "https://github.com/iOfficeAI/AionUi"
+        },
+        {
+          "label": "Hermes Agent on GitHub",
+          "url": "https://github.com/NousResearch/hermes-agent"
+        },
+        {
+          "label": "Agent Zero on GitHub",
+          "url": "https://github.com/agent0ai/agent-zero"
         },
         {
           "label": "OpenClaw docs: Getting started",
