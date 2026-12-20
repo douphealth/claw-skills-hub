@@ -1,7 +1,8 @@
 // Refresh src/data/openclawReleases.json from GitHub (openclaw/openclaw releases).
 // Run by hand: node scripts/fetch-openclaw-releases.mjs   (set GITHUB_TOKEN to avoid the 60/hour limit)
-// The site build never calls GitHub, so deploys stay reproducible; the /versions/ page
-// also checks GitHub live in the browser for anything newer than this snapshot.
+// CI builds also run it through scripts/refresh-releases-ci.mjs (daily scheduled deploy), which
+// falls back to the committed snapshot if GitHub fails; the /versions/ page also checks GitHub
+// live in the browser for anything newer than this snapshot.
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
