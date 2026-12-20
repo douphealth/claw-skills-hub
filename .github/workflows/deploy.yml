@@ -7,6 +7,10 @@ on:
   pull_request:
     branches:
       - main
+  # Daily rebuild so /versions/ shows the newest OpenClaw release (refreshed at build time).
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -41,6 +45,7 @@ jobs:
           VITE_BUILD_VERSION: ${{ steps.meta.outputs.short_sha }}
           VITE_BUILD_TIME: ${{ steps.meta.outputs.build_time }}
           VITE_BUILD_COMMIT: ${{ steps.meta.outputs.full_sha }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run build
       
       - name: Run regression tests
@@ -66,7 +71,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     
     steps:
       - name: Checkout deployment verification scripts
@@ -98,6 +103,8 @@ jobs:
 
       - name: Ping IndexNow for fast indexing
         if: success()
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ -f dist/indexnow-urls.json ]; then
             # Split into batches of 10000 (IndexNow max)
@@ -106,6 +113,10 @@ jobs:
             python3 -c "
           import json, urllib.request
           urls = json.load(open('dist/indexnow-urls.json'))
+          import os
+          if os.environ.get('EVENT_NAME') != 'push':
+              # Scheduled rebuilds only change the release data: ping just those pages.
+              urls = [u for u in urls if u.rstrip('/').endswith(('openclaw-skillshub.com', '/versions'))]
           batch_size = 10000
           key = '${{ secrets.INDEXNOW_KEY }}'
           for i in range(0, len(urls), batch_size):
