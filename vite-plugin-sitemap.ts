@@ -3,6 +3,7 @@ import { skills, categories } from "./src/data/skills";
 import { articles } from "./src/data/articles";
 import { tutorials } from "./src/data/tutorials";
 import { glossaryEntries } from "./src/data/glossary";
+import { GLOSSARY_UPDATED } from "./src/data/glossaryMeta";
 import { liveIntentHubs as intentHubs } from "./src/data/intentHubs";
 import categoryGuides from "./src/data/categoryGuides.json";
 import latestRelease from "./src/data/latestRelease.json";
@@ -28,7 +29,7 @@ const STATIC_LASTMOD: Record<string, string> = {
   "/methodology/": "2026-12-20",
   "/pro-bundle/": "2026-12-20",
 };
-const GLOSSARY_LASTMOD = "2026-12-18"; // all 20 entries rewritten in PR #30
+const GLOSSARY_LASTMOD = GLOSSARY_UPDATED; // shared with the visible date on glossary pages
 
 const latest = (dates: (string | undefined)[]) => dates.filter(Boolean).sort().pop();
 

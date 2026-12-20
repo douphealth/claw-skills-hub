@@ -171,6 +171,18 @@ export function definedTermJsonLd(term: string, definition: string, url: string)
   };
 }
 
+export function glossaryWebPageJsonLd(term: string, title: string, url: string, dateModified: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: abs(url),
+    name: title,
+    dateModified,
+    about: { "@type": "DefinedTerm", name: term },
+    isPartOf: { "@type": "WebSite", name: "OpenClaw Skills Hub", url: `${SITE_URL}/` },
+  };
+}
+
 export function videoObjectJsonLd(
   videoId: string,
   name: string,

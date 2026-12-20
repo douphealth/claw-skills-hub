@@ -10,7 +10,8 @@ import NewsletterSection from "@/components/NewsletterSection";
 import SEOHead from "@/components/SEOHead";
 import { readGlossaryEntry } from "@/data/glossaryLoader";
 import glossaryIndex from "@/data/generated/glossaryIndex.json";
-import { faqJsonLd, breadcrumbJsonLd, definedTermJsonLd } from "@/utils/jsonLd";
+import { faqJsonLd, breadcrumbJsonLd, definedTermJsonLd, glossaryWebPageJsonLd } from "@/utils/jsonLd";
+import { GLOSSARY_UPDATED } from "@/data/glossaryMeta";
 import { Button } from "@/components/ui/button";
 import SemanticRelated from "@/components/SemanticRelated";
 
@@ -38,7 +39,8 @@ const GlossaryPage = () => {
     { name: entry.term, url: `/glossary/${entry.slug}` },
   ]);
   const dtJsonLd = definedTermJsonLd(entry.term, entry.shortDefinition, `/glossary/${entry.slug}`);
-  const jsonLdArray = [bJsonLd, dtJsonLd, ...(fJsonLd ? [fJsonLd] : [])];
+  const wpJsonLd = glossaryWebPageJsonLd(entry.term, entry.metaTitle, `/glossary/${entry.slug}/`, GLOSSARY_UPDATED);
+  const jsonLdArray = [bJsonLd, wpJsonLd, dtJsonLd, ...(fJsonLd ? [fJsonLd] : [])];
   const relatedEntries = glossaryIndex.filter((e) => entry.relatedTerms.includes(e.slug));
 
   return (
@@ -79,6 +81,9 @@ const GlossaryPage = () => {
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
               {entry.shortDefinition}
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Updated <time dateTime={GLOSSARY_UPDATED}>{GLOSSARY_UPDATED}</time>
             </p>
           </motion.div>
         </div>
