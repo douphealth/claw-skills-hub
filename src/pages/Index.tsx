@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 import LazySection from "@/components/LazySection";
 import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
-import { websiteJsonLd, organizationJsonLd, faqJsonLd, collectionPageJsonLd } from "@/utils/jsonLd";
+import { faqJsonLd, collectionPageJsonLd } from "@/utils/jsonLd";
 import checkedSkills from "@/data/generated/checkedSkills.json";
 import { intentHubs, hubPath } from "@/data/intentHubs";
 import { REGISTRY_CHECKED } from "@/data/skillRegistry";
@@ -55,7 +55,8 @@ const Index = () => {
     "/",
     checkedSkills.length
   );
-  const jsonLd = [websiteJsonLd(), organizationJsonLd(), collection, ...(faq ? [faq] : [])];
+  // WebSite + Organization come from index.html's base JSON-LD on every page.
+  const jsonLd = [collection, ...(faq ? [faq] : [])];
 
   return (
     <div className="min-h-screen bg-background">

@@ -5,7 +5,7 @@ import SEOHead from "@/components/SEOHead";
 const Privacy = () => {
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead title="Privacy Policy — ClawSkills" description="ClawSkills privacy policy. How we handle your data, cookies, and analytics." canonical="https://openclaw-skillshub.com/privacy/" />
+      <SEOHead title="Privacy Policy" description="OpenClaw Skills Hub privacy policy. How we handle your data, cookies, and analytics." canonical="https://openclaw-skillshub.com/privacy/" />
       <Navbar />
       <section className="pt-28 pb-16">
         <div className="container mx-auto px-6 max-w-3xl">
@@ -14,7 +14,7 @@ const Privacy = () => {
             <p><strong className="text-foreground">Last updated:</strong> March 1, 2026</p>
 
             <h2 className="text-xl font-semibold text-foreground mt-8">1. Information We Collect</h2>
-            <p>ClawSkills collects minimal data to provide and improve our service. We may collect:</p>
+            <p>OpenClaw Skills Hub collects minimal data to provide and improve our service. We may collect:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Email address (if you subscribe to our newsletter)</li>
               <li>Usage analytics (page views, interactions) via Google Analytics</li>
@@ -39,10 +39,10 @@ const Privacy = () => {
             <p>Newsletter subscriber data is retained until you unsubscribe. Analytics data is retained according to Google Analytics' default retention policies.</p>
 
             <h2 className="text-xl font-semibold text-foreground mt-8">6. Your Rights</h2>
-            <p>You may request deletion of your data or unsubscribe from our newsletter at any time by clicking the unsubscribe link in any email or contacting us.</p>
+            <p>You may request deletion of your data or unsubscribe from our newsletter at any time by clicking the unsubscribe link in any email or emailing hello@openclaw-skillshub.com.</p>
 
             <h2 className="text-xl font-semibold text-foreground mt-8">7. Contact</h2>
-            <p>For privacy-related inquiries, reach out via our community Discord or GitHub.</p>
+            <p>For privacy questions or deletion requests, email <a href="mailto:hello@openclaw-skillshub.com" className="text-primary hover:underline">hello@openclaw-skillshub.com</a>.</p>
           </div>
         </div>
       </section>

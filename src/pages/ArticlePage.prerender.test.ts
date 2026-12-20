@@ -25,6 +25,7 @@ it("prerenders every article with the skill picks visitors see, not just the int
     copyFileSync("src/data/installGuide.json", join(fixture, "src/data/installGuide.json"));
     copyFileSync("src/data/openclawReleases.json", join(fixture, "src/data/openclawReleases.json"));
     copyFileSync("src/data/versionsGuide.json", join(fixture, "src/data/versionsGuide.json"));
+    copyFileSync("src/data/about.json", join(fixture, "src/data/about.json"));
     copyFileSync("index.html", join(fixture, "dist/index.html"));
     execFileSync(process.execPath, [join(fixture, "scripts/prerender.mjs")], { cwd: fixture, timeout: 60000, env: { ...process.env, PRO_BUNDLE_LIVE: "" } });
     const articles = (JSON.parse(readFileSync(".prerender-data.json", "utf8")) as { articles: Article[] }).articles;

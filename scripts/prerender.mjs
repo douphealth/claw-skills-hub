@@ -277,7 +277,7 @@ const PAGE_MODULE = [
   [/^\/tutorials\/$/, 'TutorialsIndex'], [/^\/tutorials\/[^/]+\/$/, 'TutorialPage'],
   [/^\/glossary\/$/, 'GlossaryIndex'], [/^\/glossary\/[^/]+\/$/, 'GlossaryPage'],
   [/^\/install\/$/, 'InstallCenter'], [/^\/versions\/$/, 'Versions'], [/^\/use-cases\/[^/]+\/$/, 'IntentHubPage'],
-  [/^\/(trust-)?methodology\/$/, 'Methodology'], [/^\/pro-bundle\/$/, 'ProBundle'],
+  [/^\/(trust-)?methodology\/$/, 'Methodology'], [/^\/about\/$/, 'About'], [/^\/pro-bundle\/$/, 'ProBundle'],
   [/^\/pro-bundle\/(success|restore)\/$/, 'ProBundleAccess'], [/^\/privacy\/$/, 'Privacy'], [/^\/terms\/$/, 'Terms'],
 ];
 const PAGE_HERO = { '/install/': 'src/assets/install-center-hero.webp' };
@@ -345,10 +345,10 @@ function writeRoute(routePath, html) {
 
 function write404(template) {
   let html = template
-    .replace(/<title>[^<]*<\/title>/, '<title>Page Not Found (404) | ClawSkills</title>')
+    .replace(/<title>[^<]*<\/title>/, '<title>Page Not Found (404) | OpenClaw Skills Hub</title>')
     .replace(
       /<meta name="description" content="[^"]*"/,
-      '<meta name="description" content="The requested ClawSkills page could not be found."'
+      '<meta name="description" content="The requested OpenClaw Skills Hub page could not be found."'
     )
     .replace(
       /<meta name="robots" content="[^"]*"/,
@@ -359,7 +359,7 @@ function write404(template) {
     .replace(/\s*<script(?:\s+id="[^"]*")?\s+type="application\/ld\+json">[\s\S]*?<\/script>/gi, '')
     .replace(
       '<div id="root"></div>',
-      '<div id="root"></div><noscript><main><h1>404 — Page not found</h1><p>The requested ClawSkills page does not exist.</p><p><a href="/">Return to ClawSkills</a></p></main></noscript>'
+      '<div id="root"></div><noscript><main><h1>404 — Page not found</h1><p>The requested page does not exist.</p><p><a href="/">Return to OpenClaw Skills Hub</a></p></main></noscript>'
     );
 
   fs.writeFileSync(path.join(DIST, '404.html'), html);
@@ -379,9 +379,9 @@ async function main() {
   DOCUMENTED_SKILL_PATHS = new Set(skills.filter((s) => s.registry).map((s) => `/skills/${s.categorySlug}/${s.slug}/`));
 
   // --- Homepage ---
-  // The shell's base JSON-LD (WebSite + Organization) is dropped here because this page emits its own
-  // WebSite + Organization below; keeping both duplicated them. Other routes are unchanged.
-  const homeTemplate = template.replace(/\s*<!-- Base JSON-LD for crawlers that don't execute JS -->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+  // WebSite + Organization (with @id) come from the shell's base JSON-LD on every page, the homepage
+  // included; page JSON-LD points at them by @id instead of re-declaring them.
+  const homeTemplate = template;
   const fmtN = (n) => n.toLocaleString('en-US');
   const checked = skills.filter((s) => s.registry)
     .map((s) => ({ s, top: s.registry.listings[0], owners: s.registry.listings.length }))
@@ -402,35 +402,12 @@ async function main() {
     jsonLd: [
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "OpenClaw Skills Hub",
-        alternateName: ["ClawSkills", "ClawSkills Directory"],
-        url: BASE_URL,
-        description: SITE_DESC,
-        inLanguage: "en-US",
-        potentialAction: {
-          "@type": "SearchAction",
-          target: { "@type": "EntryPoint", urlTemplate: `${BASE_URL}/skills?q={search_term_string}` },
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "OpenClaw Skills Hub",
-        url: BASE_URL,
-        logo: `${BASE_URL}/og-image.png`,
-        description: SITE_DESC,
-        knowsAbout: ["OpenClaw", "AI agent skills", "SKILL.md", "ClawHub"]
-      },
-      {
-        "@context": "https://schema.org",
         "@type": "CollectionPage",
         name: "OpenClaw Skills Hub",
         description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub.",
         url: `${BASE_URL}/`,
         inLanguage: "en-US",
-        isPartOf: { "@type": "WebSite", name: "OpenClaw Skills Hub", url: BASE_URL }
+        isPartOf: { "@id": `${BASE_URL}/#website` }, about: { "@id": `${BASE_URL}/#organization` }
       },
       {
         "@context": "https://schema.org",
@@ -443,7 +420,7 @@ async function main() {
       }
     ],
     bodyContent: `<h1>Discover, Install &amp; Audit OpenClaw Skills Before You Ship</h1>
-<p>ClawSkills (OpenClaw Skills Hub) is an independent guide to OpenClaw skills published on <a href="https://clawhub.ai/">ClawHub</a>, the public skill registry. We explain how to install a skill from the right publisher, how to read ClawHub's security scans, and how to build your own. We are not affiliated with ClawHub or the OpenClaw project and do not host skills.</p>
+<p>OpenClaw Skills Hub (formerly ClawSkills) is an independent guide to OpenClaw skills published on <a href="https://clawhub.ai/">ClawHub</a>, the public skill registry. We explain how to install a skill from the right publisher, how to read ClawHub's security scans, and how to build your own. We are not affiliated with ClawHub or the OpenClaw project and do not host skills.</p>
 <p>Install a skill from inside OpenClaw by naming its publisher: <code>openclaw skills install @owner/slug</code>. Check it first with <code>openclaw skills verify @owner/slug</code>. Step-by-step: <a href="/install/">how to install OpenClaw skills</a>.</p>
 <h2>What ClawHub's own data shows</h2>
 <p>In a ${esc(PRO_STATS.snapshot)} snapshot of the ${fmtN(PRO_STATS.skills)} most-downloaded ClawHub skills: ${fmtN(PRO_STATS.sharedSlugSkills)} shared their name with another publisher (the slug <code>${esc(PRO_STATS.mostPublishersSlug)}</code> had ${PRO_STATS.mostPublishers}); ${fmtN(PRO_STATS.scannerDoNotInstall)} had at least one ClawHub scanner rate the latest version critical or "do not install"; ${fmtN(PRO_STATS.okToEvaluate)} passed every check (clean scan, no critical finding, a unique name and real installs). <a href="/pro-bundle/">The OpenClaw Skill Safety Kit ($7.99)</a> runs these checks from the command line; the <a href="/install/">install guide</a> is free.</p>
@@ -499,7 +476,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
     const guideArticle = cat.guideSlug ? articles.find((a) => a.slug === cat.guideSlug) : null;
     const guideHtml = guideArticle ? `<h2>Our guide: <a href="/articles/${guideArticle.slug}/">${esc(guideArticle.title)}</a></h2><ul>${(guideArticle.guide?.keyTakeaways ?? []).map((t) => `<li>${mdInline(t)}</li>`).join('')}</ul>` : '';
     writeRoute(`/skills/${cat.slug}`, injectMeta(template, {
-      title: `${cat.name} — OpenClaw Skills | ClawSkills`,
+      title: `${cat.name} — OpenClaw Skills`,
       description: `OpenClaw ${cat.name} skills: ${cat.description}`,
       canonical: `${BASE_URL}/skills/${cat.slug}/`,
       jsonLd: {
@@ -520,60 +497,17 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   }
 
   // --- Individual Skill Pages ---
+  // Only profiles rebuilt from ClawHub registry data are built. The invented ones were retired in the
+  // Dec 2026 audit: public/_redirects 301s each to its category guide (src/data/retiredSkills.json).
   for (const skill of skills) {
-    if (skill.registry) {
-      writeRoute(`/skills/${skill.categorySlug}/${skill.slug}`, injectMeta(template, registrySkillPage(skill, categories.find((c) => c.slug === skill.categorySlug))));
-      count++;
-      continue;
-    }
-    const skillFaqs = (skill.faqs || []).map(f => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer }
-    }));
-    const useCaseList = (skill.useCases || []).map(u => `<li>${u}</li>`).join('');
-    const faqContent = (skill.faqs || []).map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
-    const relatedContent = (skill.relatedSlugs || []).map(slug => {
-      const related = skills.find(s => s.slug === slug);
-      return related ? `<li><a href="/skills/${related.categorySlug}/${related.slug}/">${related.name}</a></li>` : '';
-    }).join('');
-    writeRoute(`/skills/${skill.categorySlug}/${skill.slug}`, injectMeta(template, {
-      title: `${skill.name} — Skill Profile & Install Notes | ClawSkills`,
-      robots: 'noindex, follow',
-      description: skill.description.slice(0, 160),
-      canonical: `${BASE_URL}/skills/${skill.categorySlug}/${skill.slug}/`,
-      type: 'article',
-      jsonLd: [
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: skill.name,
-          description: skill.description,
-          applicationCategory: "DeveloperApplication",
-          author: { "@type": "Person", name: skill.author },
-          softwareVersion: skill.version,
-          dateModified: skill.lastUpdated,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-            { "@type": "ListItem", position: 2, name: skill.category, item: `${BASE_URL}/skills/${skill.categorySlug}/` },
-            { "@type": "ListItem", position: 3, name: skill.name, item: `${BASE_URL}/skills/${skill.categorySlug}/${skill.slug}/` }
-          ]
-        },
-        ...(skillFaqs.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: skillFaqs }] : [])
-      ],
-      bodyContent: `<h1>${skill.name}</h1><p>${skill.description}</p><p><strong>Category:</strong> ${skill.category} | <strong>Security status:</strong> ${skill.securityStatus} | <strong>Rating:</strong> ${skill.rating}/5 | <strong>Version:</strong> ${skill.version}</p><h2>What ${skill.name} does</h2><p>${skill.longDescription || skill.description}</p><h2>Use cases</h2><ul>${useCaseList}</ul><h2>Install ${skill.name}</h2><pre><code>${skill.installCmd}</code></pre>${faqContent ? `<h2>Frequently asked questions</h2>${faqContent}` : ''}${relatedContent ? `<h2>Related OpenClaw skills</h2><ul>${relatedContent}</ul>` : ''}`
-    }));
+    if (!skill.registry) continue;
+    writeRoute(`/skills/${skill.categorySlug}/${skill.slug}`, injectMeta(template, registrySkillPage(skill, categories.find((c) => c.slug === skill.categorySlug))));
     count++;
   }
 
   // --- Articles Index ---
   writeRoute('/articles', injectMeta(template, {
-    title: 'OpenClaw Guides: Install, Security & Comparisons — ClawSkills',
+    title: 'OpenClaw Guides: Install, Security & Comparisons',
     description: 'OpenClaw guides in one place: installing skills, skill security, AI and developer workflows, and head-to-head comparisons like Paperclip vs OpenClaw.',
     canonical: `${BASE_URL}/articles/`,
     jsonLd: {
@@ -604,8 +538,8 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
         description: article.metaDescription,
         datePublished: article.publishedDate,
         dateModified: article.updatedDate,
-        author: { "@type": "Organization", name: "OpenClaw Skills Hub" },
-        publisher: { "@type": "Organization", name: "OpenClaw Skills Hub", url: BASE_URL },
+        author: { "@type": "Organization", "@id": `${BASE_URL}/#organization`, name: "OpenClaw Skills Hub", url: `${BASE_URL}/about/` },
+        publisher: { "@id": `${BASE_URL}/#organization` },
         mainEntityOfPage: { "@type": "WebPage", "@id": `${BASE_URL}/articles/${article.slug}/` }
       },
       {
@@ -674,7 +608,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
 
   // --- Tutorials Index ---
   writeRoute('/tutorials', injectMeta(template, {
-    title: 'OpenClaw Tutorials — Step-by-Step Guides | ClawSkills',
+    title: 'OpenClaw Tutorials — Step-by-Step Guides',
     description: 'Step-by-step tutorials for OpenClaw skills. From beginner setup to advanced multi-agent workflows.',
     canonical: `${BASE_URL}/tutorials/`,
     bodyContent: `<h1>OpenClaw Tutorials</h1><ul>${tutorials.map(t => `<li><a href="/tutorials/${t.slug}/">${t.title}</a> — ${t.metaDescription}</li>`).join('')}</ul>`
@@ -690,7 +624,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
     const tutorialFaqs = tutorial.sections.filter(isFaq).flatMap((s) => faqPairs(s.content));
 
     writeRoute(`/tutorials/${tutorial.slug}`, injectMeta(template, {
-      title: `${tutorial.title} | ClawSkills`,
+      title: `${tutorial.title}`,
       description: tutorial.metaDescription,
       canonical: `${BASE_URL}/tutorials/${tutorial.slug}/`,
       type: 'article',
@@ -729,7 +663,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
 
   // --- Glossary Index ---
   writeRoute('/glossary', injectMeta(template, {
-    title: 'OpenClaw Glossary — AI Agent Terms Explained | ClawSkills',
+    title: 'OpenClaw Glossary — AI Agent Terms Explained',
     description: 'Comprehensive glossary of OpenClaw and AI agent terms. Learn about skills, RAG pipelines, prompt chaining, LLM routing, and more.',
     canonical: `${BASE_URL}/glossary/`,
     bodyContent: `<h1>OpenClaw Glossary</h1><ul>${glossaryEntries.map(g => `<li><a href="/glossary/${g.slug}/">${g.term}</a> — ${g.shortDefinition}</li>`).join('')}</ul>`
@@ -825,25 +759,25 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
     const st = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'proBundleStats.json'), 'utf8'));
     const mFaq = [
       ['What happened to the Trust Score?', 'It was retired in December 2026. Half of its six dimensions were derived from a directory label rather than measured, and the labels, ratings and update dates it used could not be traced to ClawHub or any other source. A number built on untraceable inputs looked more precise than it was, so we stopped showing it.'],
-      ['Does ClawSkills audit or test skills?', "No. We report ClawHub's own registry data and scan results, and we read each skill's SKILL.md to describe what it does and what it needs. We don't run the skills or review their code line by line."],
+      ['Does OpenClaw Skills Hub audit or test skills?', "No. We report ClawHub's own registry data and scan results, and we read each skill's SKILL.md to describe what it does and what it needs. We don't run the skills or review their code line by line."],
       ['How do I check a skill myself before installing it?', 'Install with the publisher named (openclaw skills install @owner/slug), read its ClawHub page for the scan results and requirements, and check what keys, binaries or network access its SKILL.md asks for. The install guide walks through it step by step.'],
     ];
     writeRoute('/methodology', injectMeta(template, {
-      title: 'How ClawSkills Checks OpenClaw Skills — Sources and Limits',
-      description: "Where every number on ClawSkills comes from: ClawHub's public registry, each skill's own SKILL.md and ClawHub's own security scans. What we don't do, and why the old Trust Score was retired.",
+      title: 'How We Check OpenClaw Skills: Sources and Limits',
+      description: "Where every number on OpenClaw Skills Hub comes from: ClawHub's public registry, each skill's own SKILL.md and ClawHub's own security scans. What we don't do, and why the old Trust Score was retired.",
       canonical: `${BASE_URL}/methodology/`,
       jsonLd: [{
         "@context": "https://schema.org",
         "@type": "WebPage",
-        name: "How ClawSkills checks OpenClaw skills",
+        name: "How OpenClaw Skills Hub checks OpenClaw skills",
         url: `${BASE_URL}/methodology/`,
-        description: "Sources and limits of the skill data on ClawSkills."
+        description: "Sources and limits of the skill data on OpenClaw Skills Hub."
       }, {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         mainEntity: mFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }))
       }],
-      bodyContent: `<h1>How we check OpenClaw skills</h1><p>ClawSkills is an independent guide, not affiliated with ClawHub or OpenClaw. Skill pages rebuilt from ClawHub show only ClawHub's public registry data and what the skill's own SKILL.md says.</p>`
+      bodyContent: `<h1>How we check OpenClaw skills</h1><p>OpenClaw Skills Hub is an independent guide, not affiliated with ClawHub or OpenClaw. Skill pages rebuilt from ClawHub show only ClawHub's public registry data and what the skill's own SKILL.md says.</p>`
         + `<h2>Registry data comes from ClawHub, not from us</h2><p>Each skill page we keep indexed is rebuilt from ClawHub's public API: publisher, version, downloads, installs, stars, licence, first-listed date and ClawHub's own moderation verdict, with the date the data was fetched. We don't add ratings, reviews or scores of our own.</p>`
         + `<h2>Install commands name the publisher</h2><p>${st.sharedSlugSkills} of the ${st.skills.toLocaleString('en-US')} most-downloaded ClawHub skills shared a name with another publisher's skill on ${esc(st.snapshot)}, so we show the owner-qualified form: <code>openclaw skills install @owner/slug</code>.</p>`
         + `<h2>Security results are ClawHub's scans, reported as-is</h2><p>A flag is a reason to read the skill's code and requirements before installing; a clean result isn't a guarantee.</p>`
@@ -851,6 +785,41 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
         + `<h2>The Trust Score has been retired</h2><p>Earlier versions of this site gave every skill a 0–100 Trust Score. Its inputs couldn't be traced to ClawHub or any other source, so we no longer show it. Some older directory listings still show star ratings from the same data; treat them as legacy labels, not reviews.</p>`
         + `<h2>Frequently asked questions</h2>${mFaq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`
         + `<p><a href="/install/">How to install a skill safely</a> · <a href="/skills/">Browse the skill directory</a> · <a href="/pro-bundle/">Skill Safety Kit</a></p>`
+    }));
+    count++;
+  }
+
+  // --- About (/about). Copy comes from src/data/about.json, shared with src/pages/About.tsx. ---
+  {
+    const ab = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', 'about.json'), 'utf8'));
+    writeRoute('/about', injectMeta(template, {
+      title: ab.meta.title,
+      description: ab.meta.description,
+      canonical: `${BASE_URL}/about/`,
+      jsonLd: [{
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "@id": `${BASE_URL}/about/#webpage`,
+        name: ab.meta.title,
+        url: `${BASE_URL}/about/`,
+        description: ab.meta.description,
+        inLanguage: "en-US",
+        dateModified: ab.updated,
+        isPartOf: { "@id": `${BASE_URL}/#website` },
+        about: { "@id": `${BASE_URL}/#organization` },
+        mainEntity: { "@id": `${BASE_URL}/#organization` }
+      }, {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "About", item: `${BASE_URL}/about/` }
+        ]
+      }],
+      bodyContent: `<h1>About OpenClaw Skills Hub</h1><p>${esc(ab.meta.intro)}</p>`
+        + ab.sections.map((s) => `<h2>${esc(s.title)}</h2>${s.paragraphs.map((x) => `<p>${esc(x)}</p>`).join('')}`).join('')
+        + `<h2>Contact and corrections</h2><p>Email <a href="mailto:${ab.email}">${ab.email}</a> with the page address and what changed.</p>`
+        + `<p><a href="/methodology/">How we check skills</a> · <a href="/install/">Install a skill safely</a> · <a href="/skills/">Skill directory</a></p>`
     }));
     count++;
   }
@@ -868,10 +837,10 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
     ['Does a good verdict mean a skill is safe?', "No. The verdict summarises ClawHub's scanners, moderation, copycat publishers and install counts, and lists the reasons. It tells you where to look, not that there is nothing to find."],
     ['What do I need to run clawkit?', "Node.js 18 or newer on macOS, Linux or Windows, and an internet connection to reach ClawHub's public API. No account, API key or install step."],
     ['Can I get a refund?', "Yes. Reply to your Stripe receipt within 14 days of buying and we refund the full $7.99, no questions asked. The download link stops working once the refund goes through."],
-    ['Is this made by OpenClaw or ClawHub?', "No. ClawSkills is an independent site. The kit uses ClawHub's public API and documentation and links to them as sources."],
+    ['Is this made by OpenClaw or ClawHub?', "No. OpenClaw Skills Hub is an independent site. The kit uses ClawHub's public API and documentation and links to them as sources."],
   ];
   writeRoute('/pro-bundle', injectMeta(template, {
-    title: `${pbName}: check ClawHub skills before you install ($7.99) | ClawSkills`,
+    title: `${pbName}: check ClawHub skills before you install ($7.99)`,
     description: `clawkit checks any ClawHub skill's publisher, scanners and copycats in seconds. Plus a catalogue of the ${pb.skills} most-downloaded skills with scan results, playbooks and SKILL.md templates. $7.99 one-time download.`,
     canonical: `${BASE_URL}/pro-bundle/`,
     jsonLd: [
@@ -890,7 +859,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   count++;
   for (const [route, h1] of [['/pro-bundle/success', 'Download your OpenClaw Skill Safety Kit'], ['/pro-bundle/restore', 'Restore your OpenClaw Skill Safety Kit download']]) {
     writeRoute(route, injectMeta(template, {
-      title: `${h1} | ClawSkills`,
+      title: `${h1}`,
       description: `Download page for buyers of the ${pbName}.`,
       canonical: `${BASE_URL}${route}/`,
       robots: 'noindex, follow',
@@ -901,23 +870,23 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
 
   // --- Static pages ---
   writeRoute('/privacy', injectMeta(template, {
-    title: 'Privacy Policy — ClawSkills',
-    description: 'ClawSkills privacy policy. How we handle your data, cookies, and analytics.',
+    title: 'Privacy Policy',
+    description: 'OpenClaw Skills Hub privacy policy. How we handle your data, cookies, and analytics.',
     canonical: `${BASE_URL}/privacy/`,
-    bodyContent: `<h1>Privacy Policy</h1><p><strong>Last updated:</strong> March 1, 2026</p><h2>1. Information We Collect</h2><p>ClawSkills collects minimal data to provide and improve the service, including newsletter email addresses, usage analytics, and device/browser information.</p><h2>2. How We Use Your Data</h2><p>We use collected data to send newsletter updates with consent, analyze performance, improve the user experience, and detect abuse.</p><h2>3. Cookies</h2><p>We use essential cookies for site functionality and analytics cookies through Google Analytics. Cookies can be disabled in browser settings.</p><h2>4. Third-Party Services</h2><p>Google Analytics may process usage statistics under Google’s privacy policy. ClawSkills does not sell personal data.</p><h2>5. Data Retention</h2><p>Newsletter data is retained until unsubscribe. Analytics data follows Google Analytics retention settings.</p><h2>6. Your Rights</h2><p>You may request deletion of your data or unsubscribe from the newsletter at any time.</p><h2>7. Contact</h2><p>For privacy inquiries, contact ClawSkills through its community Discord or GitHub.</p>`
+    bodyContent: `<h1>Privacy Policy</h1><p><strong>Last updated:</strong> March 1, 2026</p><h2>1. Information We Collect</h2><p>OpenClaw Skills Hub collects minimal data to provide and improve the service, including newsletter email addresses, usage analytics, and device/browser information.</p><h2>2. How We Use Your Data</h2><p>We use collected data to send newsletter updates with consent, analyze performance, improve the user experience, and detect abuse.</p><h2>3. Cookies</h2><p>We use essential cookies for site functionality and analytics cookies through Google Analytics. Cookies can be disabled in browser settings.</p><h2>4. Third-Party Services</h2><p>Google Analytics may process usage statistics under Google’s privacy policy. OpenClaw Skills Hub does not sell personal data.</p><h2>5. Data Retention</h2><p>Newsletter data is retained until unsubscribe. Analytics data follows Google Analytics retention settings.</p><h2>6. Your Rights</h2><p>You may request deletion of your data or unsubscribe from the newsletter at any time.</p><h2>7. Contact</h2><p>For privacy questions or deletion requests, email <a href="mailto:hello@openclaw-skillshub.com">hello@openclaw-skillshub.com</a>.</p>`
   }));
   count++;
   writeRoute('/terms', injectMeta(template, {
-    title: 'Terms of Use — ClawSkills',
-    description: 'ClawSkills terms of use. Rules and guidelines for using the OpenClaw skills directory.',
+    title: 'Terms of Use',
+    description: 'OpenClaw Skills Hub terms of use. Rules and guidelines for using the OpenClaw skills directory.',
     canonical: `${BASE_URL}/terms/`,
-    bodyContent: `<h1>Terms of Use</h1><p><strong>Last updated:</strong> March 1, 2026</p><h2>1. Acceptance</h2><p>By using ClawSkills, you accept these Terms of Use. If you do not agree, discontinue use of the site.</p><h2>2. Description of Service</h2><p>ClawSkills is an independent directory and resource hub for OpenClaw skills, tutorials, articles, and educational content. It is not affiliated with the OpenClaw project.</p><h2>3. Disclaimer</h2><p>Listings, ratings, and reviews are informational. ClawSkills does not guarantee the security, functionality, or reliability of any listed skill. Users install skills at their own risk.</p><h2>4. Intellectual Property</h2><p>Original ClawSkills content belongs to ClawSkills. Skill data and descriptions remain the property of their respective authors.</p><h2>5. User Conduct</h2><p>Users must not scrape or reproduce content without permission, submit misleading information, or attempt to disrupt the service.</p><h2>6. Limitation of Liability</h2><p>ClawSkills is provided as is without warranties. ClawSkills is not liable for damages arising from use of the service or installation of listed skills.</p><h2>7. Changes</h2><p>These terms may be updated. Continued use after changes constitutes acceptance of the updated terms.</p>`
+    bodyContent: `<h1>Terms of Use</h1><p><strong>Last updated:</strong> March 1, 2026</p><h2>1. Acceptance</h2><p>By using OpenClaw Skills Hub, you accept these Terms of Use. If you do not agree, discontinue use of the site.</p><h2>2. Description of Service</h2><p>OpenClaw Skills Hub is an independent directory and resource hub for OpenClaw skills, tutorials, articles, and educational content. It is not affiliated with the OpenClaw project.</p><h2>3. Disclaimer</h2><p>Listings, ratings, and reviews are informational. OpenClaw Skills Hub does not guarantee the security, functionality, or reliability of any listed skill. Users install skills at their own risk.</p><h2>4. Intellectual Property</h2><p>Original OpenClaw Skills Hub content belongs to OpenClaw Skills Hub. Skill data and descriptions remain the property of their respective authors.</p><h2>5. User Conduct</h2><p>Users must not scrape or reproduce content without permission, submit misleading information, or attempt to disrupt the service.</p><h2>6. Limitation of Liability</h2><p>OpenClaw Skills Hub is provided as is without warranties. OpenClaw Skills Hub is not liable for damages arising from use of the service or installation of listed skills.</p><h2>7. Changes</h2><p>These terms may be updated. Continued use after changes constitutes acceptance of the updated terms.</p>`
   }));
   count++;
 
   // Skills compare
   writeRoute('/skills/compare', injectMeta(template, {
-    title: 'Compare OpenClaw Skills Side by Side | ClawSkills',
+    title: 'Compare OpenClaw Skills Side by Side',
     description: 'Compare documented OpenClaw skills by category, rating, security status, version, and installation command.',
     canonical: `${BASE_URL}/skills/compare/`,
     jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Compare OpenClaw Skills", description: "Compare documented OpenClaw skills by available directory signals.", url: `${BASE_URL}/skills/compare/` },

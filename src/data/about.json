@@ -1,0 +1,37 @@
+{
+  "updated": "2026-12-20",
+  "founder": "Alexios Papaioannou",
+  "email": "hello@openclaw-skillshub.com",
+  "meta": {
+    "title": "About OpenClaw Skills Hub: Who Runs It and How Pages Are Made",
+    "description": "OpenClaw Skills Hub is an independent guide to OpenClaw skills, run by Alexios Papaioannou. Not affiliated with OpenClaw or ClawHub. Sources, corrections and contact.",
+    "intro": "OpenClaw Skills Hub (openclaw-skillshub.com, formerly ClawSkills) is an independent guide to OpenClaw skills: how to install them from the right publisher, how to read ClawHub's security scans, and which skills fit which job. It is not affiliated with the OpenClaw project or with ClawHub."
+  },
+  "sections": [
+    {
+      "title": "Who runs it",
+      "paragraphs": [
+        "The site is created and maintained by Alexios Papaioannou, who also writes its guides. It is an independent project: nobody at OpenClaw or ClawHub reviews or approves what is published here."
+      ]
+    },
+    {
+      "title": "Where the facts come from",
+      "paragraphs": [
+        "Commands, configuration keys and file paths come from the official OpenClaw documentation (docs.openclaw.ai) and the OpenClaw repository on GitHub. Skill names, publishers, download counts, stars and scan verdicts come from ClawHub's public registry, with the date they were fetched shown on the page.",
+        "Each guide lists its sources at the end. When a fact could not be traced to a source, it is left out rather than estimated."
+      ]
+    },
+    {
+      "title": "What we don't do",
+      "paragraphs": [
+        "We don't install, run or audit the skills we write about, and we don't certify any skill as safe. A clean ClawHub scan rules out known bad patterns; it is not a guarantee. The methodology page explains exactly what each number on a skill page means."
+      ]
+    },
+    {
+      "title": "How the site is funded",
+      "paragraphs": [
+        "The guides, tutorials and glossary are free. The site sells one product, the OpenClaw Skill Safety Kit, an offline download for checking ClawHub skills before installing them."
+      ]
+    }
+  ]
+}

@@ -75,6 +75,9 @@ const SkillsDirectory = () => {
             <p className="text-muted-foreground text-lg max-w-xl mx-auto">
               Browse documented skill profiles with owner-qualified install commands and ClawHub download figures. ClawHub hosts the full public catalogue.
             </p>
+            <p className="text-sm text-muted-foreground mt-3">
+              Choosing between two skills? <Link to="/skills/compare/" className="text-primary hover:underline">Compare them side by side</Link>.
+            </p>
           </motion.div>
 
           {/* Search */}

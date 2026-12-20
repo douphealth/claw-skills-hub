@@ -86,7 +86,7 @@ const TutorialPage = () => {
             <div className="flex items-center gap-6 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" />{tutorial.readTime}</span>
               <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" />{tutorial.publishedDate}</span>
-              <span className="flex items-center gap-1.5"><RefreshCw className="w-3.5 h-3.5" />Updated {tutorial.updatedDate}</span>
+              <span className="flex items-center gap-1.5"><RefreshCw className="w-3.5 h-3.5" />Updated <time dateTime={tutorial.updatedDate}>{tutorial.updatedDate}</time></span>
             </div>
           </motion.div>
         </div>

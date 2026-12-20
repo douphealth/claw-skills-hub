@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Cloudflare Email Obfuscation would turn email-like text (hello@..., openclaw@2026.12.14) into
+         /cdn-cgi/l/email-protection links, breaking the text, the JSON-LD and React hydration. -->
+    <!--email_off-->
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon-v2.png" />
     <link rel="icon" type="image/x-icon" href="/favicon-v2.ico" />
@@ -9,7 +12,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <title>OpenClaw Skills Hub — Install &amp; Check ClawHub Skills Safely</title>
     <meta name="description" content="Independent guides to OpenClaw skills: owner-specific install commands, how to read ClawHub's security scans, and tutorials. Not affiliated with ClawHub." />
-    <meta name="author" content="ClawSkills" />
+    <meta name="author" content="OpenClaw Skills Hub" />
     <link rel="canonical" href="https://openclaw-skillshub.com/" />
     <link rel="alternate" hreflang="en" href="https://openclaw-skillshub.com/" />
 
@@ -52,54 +55,63 @@
     <meta property="og:image" content="https://openclaw-skillshub.com/og-image.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ClawSkills — OpenClaw Skills Directory" />
+    <meta name="twitter:title" content="OpenClaw Skills Hub — Install &amp; Check ClawHub Skills Safely" />
     <meta name="twitter:description" content="Independent guides to OpenClaw skills: owner-specific install commands, how to read ClawHub's security scans, and tutorials. Not affiliated with ClawHub." />
     <meta name="twitter:image" content="https://openclaw-skillshub.com/og-image.png" />
 
     <!-- Base JSON-LD for crawlers that don't execute JS -->
     <script type="application/ld+json">
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "ClawSkills",
-        "alternateName": ["ClawSkills Directory", "OpenClaw Skills Hub"],
-        "url": "https://openclaw-skillshub.com",
-        "description": "Independent guides to OpenClaw skills: owner-specific install commands, ClawHub's security scans explained, and tutorials.",
-        "inLanguage": "en-US",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://openclaw-skillshub.com/skills?q={search_term_string}"
+{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://openclaw-skillshub.com/#organization",
+          "name": "OpenClaw Skills Hub",
+          "alternateName": "ClawSkills",
+          "url": "https://openclaw-skillshub.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://openclaw-skillshub.com/favicon-v2.png",
+            "width": 1024,
+            "height": 1024
           },
-          "query-input": "required name=search_term_string"
+          "description": "Independent install guides and safety checks for OpenClaw skills published on ClawHub. Not affiliated with ClawHub or the OpenClaw project.",
+          "email": "hello@openclaw-skillshub.com",
+          "publishingPrinciples": "https://openclaw-skillshub.com/methodology/",
+          "founder": {
+            "@type": "Person",
+            "name": "Alexios Papaioannou"
+          },
+          "knowsAbout": [
+            "OpenClaw",
+            "OpenClaw skills",
+            "SKILL.md",
+            "ClawHub",
+            "AI agent security",
+            "Model Context Protocol"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://openclaw-skillshub.com/#website",
+          "name": "OpenClaw Skills Hub",
+          "alternateName": "ClawSkills",
+          "url": "https://openclaw-skillshub.com/",
+          "description": "Independent install guides and safety checks for OpenClaw skills published on ClawHub.",
+          "inLanguage": "en-US",
+          "publisher": {
+            "@id": "https://openclaw-skillshub.com/#organization"
+          }
         }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "ClawSkills",
-        "url": "https://openclaw-skillshub.com",
-        "logo": "https://openclaw-skillshub.com/og-image.png",
-        "description": "Independent guides to OpenClaw skills. Not affiliated with ClawHub or OpenClaw.",
-        "foundingDate": "2025",
-        "knowsAbout": [
-          "OpenClaw AI Agent Framework",
-          "AI Agent Skills",
-          "SKILL.md",
-          "ClawHub",
-          "MCP Servers",
-          "Prompt Chaining",
-          "RAG Pipelines"
-        ]
-      }
-    ]
+      ]
+    }
     </script>
   </head>
 
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!--/email_off-->
   </body>
 </html>

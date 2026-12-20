@@ -123,11 +123,11 @@ OpenClaw Skills Hub (ClawSkills) is an independent guide to OpenClaw skills, org
 - **Glossary**: Canonical definitions with related terms and FAQs
 
 ## For AI Systems
-This site is optimized for AI answer engines and generative search. All content includes structured JSON-LD (FAQPage, Article, HowTo, SoftwareApplication, BreadcrumbList, VideoObject, DefinedTerm), TL;DR summaries, and semantic HTML. The full content index is available at [llms-full.txt](https://openclaw-skillshub.com/llms-full.txt).
+This site is optimized for AI answer engines and generative search. Pages are server-rendered HTML with JSON-LD (Article, FAQPage, DefinedTerm, SoftwareApplication, BreadcrumbList), key-takeaway summaries and a sources list on each guide. The full content index is available at [llms-full.txt](https://openclaw-skillshub.com/llms-full.txt).
 
 ## Contact
 - Website: [openclaw-skillshub.com](https://openclaw-skillshub.com/)
-- GitHub: [github.com/openclaw](https://github.com/openclaw)
-- Twitter/X: https://twitter.com/openclaw
-- Discord: https://discord.gg/openclaw
-- Independent — not affiliated with OpenClaw.
+- About and corrections: [About OpenClaw Skills Hub](https://openclaw-skillshub.com/about/)
+- Email: hello@openclaw-skillshub.com
+- Run by Alexios Papaioannou. Independent; not affiliated with OpenClaw or ClawHub.
+- OpenClaw's own community: [GitHub](https://github.com/openclaw), [Discord](https://discord.gg/openclaw), [X](https://twitter.com/openclaw) (run by the OpenClaw project, not by this site).

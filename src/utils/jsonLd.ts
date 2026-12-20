@@ -7,52 +7,9 @@ const SITE_URL = "https://openclaw-skillshub.com";
 /** Absolute canonical URL for a site path: page URLs end in "/" (the no-slash form 301s). */
 const abs = (p: string) => `${SITE_URL}${/[.?#]/.test(p) || p.endsWith("/") ? p : `${p}/`}`;
 
-export function organizationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "OpenClaw Skills Hub",
-    url: SITE_URL,
-    logo: `${SITE_URL}/og-image.png`,
-    description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub. Not affiliated with ClawHub or the OpenClaw project.",
-    knowsAbout: [
-      "OpenClaw AI Agent Framework",
-      "AI Agent Skills",
-      "SKILL.md",
-      "ClawHub",
-      "MCP Servers",
-      "Prompt Chaining",
-      "RAG Pipelines",
-      "LLM Routing",
-      "AI Automation",
-    ],
-  };
-}
-
-export function websiteJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "OpenClaw Skills Hub",
-    alternateName: ["ClawSkills", "ClawSkills Directory"],
-    url: SITE_URL,
-    description: "Independent install guides and safety checks for OpenClaw skills published on ClawHub. Not affiliated with ClawHub or the OpenClaw project.",
-    inLanguage: "en-US",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/skills?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "OpenClaw Skills Hub",
-      url: SITE_URL,
-    },
-  };
-}
+/** The site's one Organization and WebSite: index.html declares them on every page; these refer to them by @id. */
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export function collectionPageJsonLd(
   name: string,
@@ -68,11 +25,7 @@ export function collectionPageJsonLd(
     url: abs(url),
     numberOfItems,
     inLanguage: "en-US",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "OpenClaw Skills Hub",
-      url: SITE_URL,
-    },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
 
@@ -89,11 +42,7 @@ export function webPageJsonLd(
     description,
     url: abs(url),
     inLanguage: "en-US",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "OpenClaw Skills Hub",
-      url: SITE_URL,
-    },
+    isPartOf: { "@id": WEBSITE_ID },
     ...(dateModified && { dateModified }),
     speakable: {
       "@type": "SpeakableSpecification",
@@ -121,11 +70,7 @@ export function skillJsonLd(skill: Skill) {
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
     },
-    isPartOf: {
-      "@type": "WebApplication",
-      name: "ClawSkills Directory",
-      url: SITE_URL,
-    },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
 
@@ -165,15 +110,9 @@ export function articleJsonLd(article: Article) {
     dateModified: article.updatedDate,
     wordCount: article.readTime ? parseInt(article.readTime) * 200 : undefined,
     inLanguage: "en-US",
-    author: { "@type": "Organization", name: "OpenClaw Skills Hub", url: SITE_URL },
+    author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "OpenClaw Skills Hub", url: `${SITE_URL}/about/` },
     publisher: {
-      "@type": "Organization",
-      name: "OpenClaw Skills Hub",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/og-image.png`,
-      },
+      "@id": ORGANIZATION_ID,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -183,11 +122,7 @@ export function articleJsonLd(article: Article) {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", ".tl-dr", "[data-speakable]"],
     },
-    isPartOf: {
-      "@type": "WebSite",
-      name: "OpenClaw Skills Hub",
-      url: SITE_URL,
-    },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
 

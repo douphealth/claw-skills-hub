@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import releases from "@/data/openclawReleases.json";
 
-const DATA = ["proBundleStats", "homepage", "latestRelease", "installGuide", "openclawReleases", "versionsGuide"];
+const DATA = ["proBundleStats", "homepage", "latestRelease", "installGuide", "openclawReleases", "versionsGuide", "about"];
 
 /** Prerender into a scratch folder, then run the trailing-slash redirect step on it. */
 const build = () => {
