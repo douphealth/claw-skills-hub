@@ -90,14 +90,18 @@ export const glossaryEntries: GlossaryEntry[] = [
   },
   {
     slug: "openclaw-vs-other-frameworks",
-    term: "OpenClaw vs Other AI Agent Frameworks",
-    metaTitle: "OpenClaw vs LangChain, CrewAI and AutoGPT Compared",
-    metaDescription: "OpenClaw is a self-hosted assistant extended with skills; LangChain, LangGraph and CrewAI are Python libraries. Key differences and when to use each.",
+    term: "OpenClaw vs LangChain and Other AI Agent Frameworks",
+    metaTitle: "OpenClaw vs LangChain: Key Differences (and CrewAI)",
+    metaDescription: "OpenClaw vs LangChain: a self-hosted assistant you extend with skills vs a library for coding agents. Memory, cost, tracing, security, and how to use both.",
     shortDefinition: "OpenClaw is a self-hosted AI assistant you run and talk to through chat apps, extended with SKILL.md skills from ClawHub. LangChain, LangGraph and CrewAI are Python libraries for building agents in code, and AutoGPT is an agent platform you self-host or use as a managed service.",
     sections: [
       {
         heading: "The short answer",
         content: "Choose **OpenClaw** when you want a working assistant today, reachable from Slack, Telegram or WhatsApp, that you extend by installing skills rather than writing code. Choose a **code framework** such as LangChain, LangGraph or CrewAI when agent behaviour has to live inside your own product. They are not exclusive: OpenClaw can use tools from any MCP server you build.",
+      },
+      {
+        heading: "OpenClaw vs LangChain, head to head",
+        content: "- **What you get**: OpenClaw is a running assistant you talk to in Slack, Telegram, WhatsApp or the Control UI. LangChain is a library; there is no assistant until you write one.\n\n- **Language**: OpenClaw runs on Node.js and you configure it, so no programming is needed. LangChain is Python (with a JavaScript version) and you write code.\n\n- **Adding a capability**: in OpenClaw, install a skill with `openclaw skills install @owner/slug` or add an MCP server. In LangChain, write a function and register it as a tool.\n\n- **Memory**: OpenClaw keeps memory as Markdown files in the agent's workspace (`MEMORY.md` and dated notes), which you can read and edit. In LangChain and LangGraph, memory is whatever store you wire in, such as a LangGraph checkpointer.\n\n- **Tracing and cost**: OpenClaw reports token use and spend with `/usage cost` in chat and `openclaw gateway usage-cost`. LangChain's tracing and evaluation product is LangSmith, a separate hosted service.\n\n- **Cost**: both are free and MIT-licensed; you pay the model provider. OpenClaw can also route to local models through Ollama.\n\n- **Security**: OpenClaw has tool policy, sandboxing, exec approvals and ClawHub audit verdicts built in. In LangChain, the limits are whatever your code enforces.\n\n**Use both** when you need custom logic: build it with LangChain behind an MCP server, register it with `openclaw mcp add`, and let OpenClaw handle the chat channels, memory and approvals in front.",
       },
       {
         heading: "Side-by-side facts",
@@ -119,6 +123,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     relatedTerms: ["what-is-openclaw", "what-is-skill-md", "what-is-multi-agent-system", "what-is-mcp-server"],
     faqs: [
       { question: "Is OpenClaw better than LangChain?", answer: "They solve different problems. OpenClaw is a ready-to-run assistant extended with skills and config; LangChain is a Python library for building agents into your software." },
+      { question: "Does OpenClaw have something like LangSmith?", answer: "Not as a separate product. OpenClaw reports usage and spend with /usage cost in chat and openclaw gateway usage-cost. LangSmith is LangChain's hosted tracing and evaluation service for agents you build in code." },
       { question: "Is OpenClaw a framework or an app?", answer: "Mostly an app: you install it, run the Gateway and talk to it. Skills, plugins and MCP servers make it a platform you extend without writing orchestration code." },
       { question: "Which AI agent project has the most GitHub stars?", answer: "Of the projects compared here, OpenClaw had the most on 18 December 2026 with 396,397, followed by Hermes Agent (274,157), AutoGPT (188,605) and LangChain (150,947). Stars are a popularity signal, not a quality score." },
       { question: "Can I use OpenClaw with LangChain or CrewAI?", answer: "Yes, through MCP. Wrap your Python tools in an MCP server and register it with openclaw mcp add, or run openclaw mcp serve so an MCP client can use OpenClaw conversations." },
@@ -311,8 +316,8 @@ export const glossaryEntries: GlossaryEntry[] = [
   {
     slug: "what-is-skill-md",
     term: "SKILL.md",
-    metaTitle: "What Is SKILL.md? The OpenClaw Skill File Explained",
-    metaDescription: "SKILL.md is the file at the root of every OpenClaw skill: YAML frontmatter plus instructions. Required fields, gating metadata and what it can't control.",
+    metaTitle: "What Is SKILL.md? Format, Fields and Where It Goes",
+    metaDescription: "SKILL.md is the Agent Skills file used by OpenClaw, Claude Code and GitHub Copilot: frontmatter plus instructions. Fields, folders and SKILL.md vs AGENTS.md.",
     shortDefinition: "SKILL.md is the file at the root of every OpenClaw skill folder: YAML frontmatter (name, description and optional gating metadata) followed by Markdown instructions the agent reads when the skill applies.",
     sections: [
       {
@@ -332,12 +337,26 @@ export const glossaryEntries: GlossaryEntry[] = [
         content: "Create `~/.openclaw/workspace/skills/hello-world/SKILL.md` with frontmatter `name: hello-world` and `description: A simple skill that prints a greeting.`, then a body that says: when the user asks for a greeting, use the `exec` tool to run `echo \"Hello from your custom skill!\"`. Run `openclaw skills list` to confirm it loaded and `/new` to start a session that sees it. The full format reference is in [[how to write a SKILL.md|/articles/how-to-write-skill-md/]].",
       },
       {
+        heading: "SKILL.md is an open standard, not just OpenClaw",
+        content: "SKILL.md comes from **Agent Skills**, an open format first developed by Anthropic and published at agentskills.io. The same folder layout works in several agents; what changes is where each one looks:\n\n- **OpenClaw**: `~/.openclaw/workspace/skills/<name>/SKILL.md` for one agent, `~/.openclaw/skills/<name>/SKILL.md` for every agent, or install from ClawHub with `openclaw skills install @owner/slug`.\n\n- **Claude Code**: `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` in a repository (shared with your team).\n\n- **GitHub Copilot**: `.github/skills`, `.claude/skills` or `.agents/skills` in a repository; `~/.copilot/skills` or `~/.agents/skills` for personal skills.\n\nThe spec's own limits are looser than OpenClaw's: `name` is 1–64 lowercase letters, digits and single hyphens and must match the folder; `description` may be up to 1,024 characters, while OpenClaw asks for one line under 160. Write to the stricter rule and the skill works everywhere.\n\nAll of these agents load skills progressively: only `name` and `description` (about 100 tokens) at startup, the full body when the skill is activated, and bundled files in `scripts/`, `references/` or `assets/` only when a step needs them. That is why the description decides whether a skill is ever used.",
+      },
+      {
+        heading: "SKILL.md vs AGENTS.md and CLAUDE.md",
+        content: "**AGENTS.md** and **CLAUDE.md** are always-on instruction files: their text is injected into every session. In OpenClaw, `AGENTS.md` is a workspace file holding the agent's operating instructions; in coding agents it sits at the repository root. **SKILL.md** is on-demand: its body loads only when the task matches the description.\n\nRule of thumb from Claude Code's docs: keep facts and standing rules in AGENTS.md or CLAUDE.md, and move a section into a skill once it has grown into a procedure you keep pasting into chat. Long reference material then costs almost nothing until it is needed.",
+      },
+      {
+        heading: "How to write a SKILL.md in 5 steps",
+        content: "1. Create a folder named after the skill, in lowercase with hyphens, such as `weekly-report`.\n\n2. Add `SKILL.md` with frontmatter between two `---` lines: `name: weekly-report` (matching the folder) and a one-line `description` that says what it does **and when to use it**.\n\n3. Write the body as numbered steps the agent can follow, naming the tools to use and the output you expect. Keep it short; the spec recommends under 5,000 tokens.\n\n4. Put long references or scripts in `references/` or `scripts/` beside it and point to them from the body.\n\n5. In OpenClaw, run `openclaw skills check`, then start a fresh session with `/new` so the agent sees it. Field-by-field detail is in [[how to write a SKILL.md|/articles/how-to-write-skill-md/]].",
+      },
+      {
         heading: "What SKILL.md does not do",
         content: "SKILL.md is not a permissions manifest. No field limits filesystem or network access; `requires` lists prerequisites, not grants. What a skill can actually do is set by the agent's tool policy, sandbox and exec approvals. So read the body before installing: look for downloaded scripts piped to a shell, requests for unrelated secrets and instructions to ignore other rules. `openclaw skills verify @owner/slug --card` shows ClawHub's audit, and [[auditing a SKILL.md|/articles/how-to-audit-skill-md/]] lists the red flags.",
       },
     ],
-    relatedTerms: ["what-is-skill-md", "what-is-openclaw-permissions", "what-is-clawhub", "what-is-prompt-injection"],
+    relatedTerms: ["what-is-mcp-server", "what-is-openclaw-permissions", "what-is-clawhub", "what-is-prompt-injection"],
     faqs: [
+      { question: "What is the difference between AGENTS.md and SKILL.md?", answer: "AGENTS.md holds instructions that load in every session. SKILL.md holds a procedure that loads only when a task matches its description, so a long skill costs almost nothing until it is used." },
+      { question: "Does SKILL.md work outside OpenClaw?", answer: "Yes. SKILL.md is the Agent Skills open format, also read by Claude Code and GitHub Copilot. Only the folder differs, for example .claude/skills/ for Claude Code and .github/skills/ for Copilot." },
       { question: "Is SKILL.md the same as a README?", answer: "No. A README explains a project to people. SKILL.md is read by the agent: its frontmatter controls loading and its body is instructions the model follows. Skills can include a README for humans as well." },
       { question: "Where do I put a SKILL.md file?", answer: "In its own folder under a skill root, for example ~/.openclaw/workspace/skills/my-skill/SKILL.md for one agent or ~/.openclaw/skills/my-skill/SKILL.md for every agent on that state directory." },
       { question: "Does SKILL.md declare permissions?", answer: "No. It declares requirements such as binaries and environment variables. Access is controlled by OpenClaw tool policy, sandboxing and exec approvals, so a skill can do whatever the agent's tools allow." },

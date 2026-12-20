@@ -6,7 +6,7 @@
     { "label": "ClawHub docs: CLI reference", "url": "https://github.com/openclaw/clawhub/blob/main/docs/cli.md" },
     { "label": "ClawHub docs: troubleshooting", "url": "https://github.com/openclaw/clawhub/blob/main/docs/troubleshooting.md" }
   ],
-  "title": "How to Install OpenClaw Skills from ClawHub (2026)",
+  "title": "How to Install ClawHub CLI & OpenClaw Skills (2026)",
   "description": "Install any OpenClaw skill from ClawHub with one command: openclaw skills install @owner/slug. Check the publisher first, then update or remove it safely.",
   "h1": "How to install OpenClaw skills from ClawHub",
   "answer": "Install a skill from inside OpenClaw with **`openclaw skills install @owner/slug`**. Always include the publisher: several people can publish a skill under the same name. Run `openclaw skills verify @owner/slug` first to see ClawHub's scan results. The separate `clawhub` CLI (`npm i -g clawhub`) is for publishing, inspecting files and removing skills.",
@@ -53,6 +53,7 @@
     { "task": "Remove a skill", "cmd": "clawhub uninstall @owner/slug" },
     { "task": "Freeze a skill at its current version", "cmd": "clawhub pin slug --reason \"reviewed\"" }
   ],
+  "clawhubCli": {"heading": "Install the ClawHub CLI (clawhub)", "intro": "Installing skills does not need the ClawHub CLI: `openclaw skills install @owner/slug` downloads from ClawHub on its own. Install `clawhub` when you want to inspect a skill's files before installing, remove a skill, or publish your own.", "steps": [{"title": "Install the CLI with npm", "cmd": "npm i -g clawhub", "note": "Or with pnpm: pnpm add -g clawhub."}, {"title": "Check it is on your PATH", "cmd": "clawhub --help", "note": "If you see command not found, see the fixes below."}, {"title": "Sign in (only to publish or star)", "cmd": "clawhub login", "note": "Prints a one-time code and a URL. Open the URL, sign in with GitHub, type the code and select Authorize."}, {"title": "Confirm the account", "cmd": "clawhub whoami"}], "after": "Searching, inspecting and installing work without signing in. For CI, `clawhub login --token <token>` stores an existing API token instead of the device code."},
   "which": {
     "caption": "openclaw skills or clawhub? Which command to use (official docs, December 2026)",
     "headers": ["Task", "Use", "Why"],
