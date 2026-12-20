@@ -39,6 +39,14 @@ const urls = [
 // Glossary
 (data.glossaryEntries || []).forEach(g => urls.push(`${BASE}/glossary/${g.slug}/`));
 
+// Add every URL in the built sitemap, so pages listed there but not above
+// (e.g. /install/, /versions/, /about/) are never left out of IndexNow.
+const sitemap = path.join(ROOT, 'dist', 'sitemap.xml');
+if (fs.existsSync(sitemap)) {
+  for (const m of fs.readFileSync(sitemap, 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)) urls.push(m[1].trim());
+}
+const unique = [...new Set(urls.map((u) => u.replace(/\/?$/, '/')))];
+
 // Write the JSON array for the deploy pipeline
-fs.writeFileSync(path.join(ROOT, 'dist', 'indexnow-urls.json'), JSON.stringify(urls));
-console.log(`✅ IndexNow URL list: ${urls.length} URLs`);
+fs.writeFileSync(path.join(ROOT, 'dist', 'indexnow-urls.json'), JSON.stringify(unique));
+console.log(`✅ IndexNow URL list: ${unique.length} URLs`);
