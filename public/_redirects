@@ -7,7 +7,7 @@
 /bundle/ /pro-bundle/ 301
 
 # Legacy URLs Google reports as 404 (GSC, 2026-12-09) -> closest live page.
-# Must stay above the generic /skills/:category/:skill rule.
+# The build moves dynamic rules (* or :name) to the end of dist/_redirects; see generate-slash-redirects.mjs.
 /compare /skills/compare/ 301
 /compare/* /skills/compare/ 301
 /trust-methodology /methodology 301
@@ -74,7 +74,7 @@
 /tutorials/openclaw-skills-security-checklist/ /articles/openclaw-skills-security/ 301
 
 # Retired skill profiles (Dec 2026 audit): never on ClawHub -> the real guide for their category.
-# Kept in sync by src/test/retiredSkills.test.ts; must stay above the generic /skills/:category/:skill rule.
+# Kept in sync by src/pages/RetiredSkills.test.ts.
 /skills/ai-llms/gpt-prompt-chainer /articles/best-ai-llm-skills-openclaw/ 301
 /skills/ai-llms/gpt-prompt-chainer/ /articles/best-ai-llm-skills-openclaw/ 301
 /skills/ai-llms/prompt-optimizer /articles/best-ai-llm-skills-openclaw/ 301
