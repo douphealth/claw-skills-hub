@@ -30,6 +30,15 @@
             /bot|crawl|spider|slurp|lighthouse|headless|pagespeed|gtmetrix|ptst|preview/i.test(ua)) return;
         gtag("js", new Date());
         gtag("config", "G-EPPKCG2SE3");
+        // AI answer engines as their own segment: one "ai_referral" event per landing
+        // from ChatGPT, Perplexity, Claude, Gemini, Copilot and others (referrer or utm_source).
+        try {
+          var AI = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|deepseek\.com|you\.com|phind\.com|meta\.ai|grok\.com)$/i;
+          var ref = document.referrer ? new URL(document.referrer).hostname : "";
+          var utm = new URLSearchParams(location.search).get("utm_source") || "";
+          var aiSrc = AI.test(ref) ? ref : (AI.test(utm) ? utm : "");
+          if (aiSrc) gtag("event", "ai_referral", { ai_source: aiSrc.replace(/^www\./, "").toLowerCase() });
+        } catch (e) {}
         var load = function () {
           var s = document.createElement("script");
           s.async = true;
