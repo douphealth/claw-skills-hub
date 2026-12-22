@@ -4,6 +4,7 @@ import about from "./about.json";
 
 const SITE_URL = "https://openclaw-skillshub.com";
 export const CONTACT_EMAIL = about.email;
+export const founder = about.founder;
 export const aboutMeta = about.meta;
 export const aboutSections: { title: string; paragraphs: string[] }[] = about.sections;
 

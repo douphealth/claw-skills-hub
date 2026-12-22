@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-20",
-  "founder": "Alexios Papaioannou",
+  "updated": "2026-12-22",
+  "founder": {
+    "name": "Alexios Papaioannou",
+    "links": [
+      { "label": "Portfolio", "url": "https://alexios-portfolio.pages.dev/" },
+      { "label": "How this site was built", "url": "https://alexios-portfolio.pages.dev/work/openclaw-skills-hub" },
+      { "label": "GitHub", "url": "https://github.com/douphealth" }
+    ]
+  },
   "email": "hello@openclaw-skillshub.com",
   "meta": {
     "title": "About OpenClaw Skills Hub: Who Runs It and How Pages Are Made",

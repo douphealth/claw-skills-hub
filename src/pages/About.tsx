@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { breadcrumbJsonLd } from "@/utils/jsonLd";
-import { aboutMeta, aboutSections, aboutJsonLd, CONTACT_EMAIL } from "@/data/about";
+import { aboutMeta, aboutSections, aboutJsonLd, founder, CONTACT_EMAIL } from "@/data/about";
 
 /**
  * About OpenClaw Skills Hub: who runs the site, how pages are made, how to reach us.
@@ -44,6 +44,17 @@ const About = () => {
               {s.paragraphs.map((p) => (
                 <p key={p.slice(0, 40)} className="text-sm text-muted-foreground leading-relaxed mb-2 last:mb-0">{p}</p>
               ))}
+              {s.title === "Who runs it" && (
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {founder.name}:{" "}
+                  {founder.links.map((l, i) => (
+                    <span key={l.url}>
+                      {i > 0 && " · "}
+                      <a href={l.url} target="_blank" rel="me noopener" className="text-primary hover:underline">{l.label}</a>
+                    </span>
+                  ))}
+                </p>
+              )}
             </div>
           ))}
           <div className="glass rounded-xl p-6">

@@ -66,7 +66,7 @@ const Footer = () => {
         <div className="border-t border-border pt-6 sm:pt-8 pb-2">
           <div className="flex flex-col items-center gap-4 mb-6">
             <p className="text-xs text-muted-foreground font-medium">
-              Created by <span className="text-foreground font-semibold">Alexios Papaioannou</span>
+              Created by <Link to="/about/" className="text-foreground font-semibold hover:text-primary transition-colors">Alexios Papaioannou</Link>
             </p>
             <div className="flex flex-wrap justify-center gap-x-3 gap-y-1.5 max-w-lg">
               {[
