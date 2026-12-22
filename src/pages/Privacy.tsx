@@ -7,6 +7,7 @@ const Privacy = () => {
     <div className="min-h-screen bg-background">
       <SEOHead title="Privacy Policy" description="OpenClaw Skills Hub privacy policy. How we handle your data, cookies, and analytics." canonical="https://openclaw-skillshub.com/privacy/" />
       <Navbar />
+      <main id="main-content">
       <section className="pt-28 pb-16">
         <div className="container mx-auto px-6 max-w-3xl">
           <h1 className="text-4xl font-bold text-foreground mb-8">Privacy Policy</h1>
@@ -46,6 +47,7 @@ const Privacy = () => {
           </div>
         </div>
       </section>
+      </main>
       <Footer />
     </div>
   );

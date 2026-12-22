@@ -1,0 +1,58 @@
+{
+  "server": {
+    "name": "com.openclaw-skillshub/guides",
+    "title": "OpenClaw Skills Hub",
+    "version": "1.0.0",
+    "description": "Search OpenClaw guides, check a ClawHub skill's publisher, get the current OpenClaw version.",
+    "instructions": "Read-only access to OpenClaw Skills Hub, an independent guide to OpenClaw skills (not affiliated with ClawHub or the OpenClaw project). Use search_openclaw_guides first, then read_openclaw_guide for the full text. Use check_openclaw_skill before suggesting an install command: several publishers can share one skill name. Cite the page URL returned with each result."
+  },
+  "tools": [
+    {
+      "name": "search_openclaw_guides",
+      "title": "Search OpenClaw guides",
+      "description": "Search the articles, tutorials, glossary and skill pages on OpenClaw Skills Hub. Use for questions about installing, writing, auditing or choosing OpenClaw skills. Returns titles, summaries, dates and URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "What to look for, for example: audit a SKILL.md" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 10, "description": "How many results to return. Default 5." }
+        },
+        "required": ["query"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "read_openclaw_guide",
+      "title": "Read a guide",
+      "description": "Return the full text of one page of OpenClaw Skills Hub as Markdown. Use a path or URL returned by search_openclaw_guides.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "Page path or URL, for example: /articles/how-to-audit-skill-md/" }
+        },
+        "required": ["path"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "check_openclaw_skill",
+      "title": "Check a ClawHub skill",
+      "description": "Look up a ClawHub skill by name before installing it: every publisher using that name, version, downloads, requirements, ClawHub's review and the exact install command. Covers a small set of checked skills; for others it returns the commands that check the skill directly.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "skill": { "type": "string", "description": "Skill name or slug, with or without its owner, for example: pdf-generator or @ivangdavila/pdf-generator" }
+        },
+        "required": ["skill"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "get_openclaw_version",
+      "title": "Get the current OpenClaw version",
+      "description": "Return the latest stable and beta versions of OpenClaw with their release dates. Refreshed daily from the project's GitHub releases.",
+      "inputSchema": { "type": "object", "properties": {} },
+      "annotations": { "readOnlyHint": true }
+    }
+  ]
+}

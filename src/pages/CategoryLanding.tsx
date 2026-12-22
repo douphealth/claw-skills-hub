@@ -37,11 +37,13 @@ const CategoryLanding = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
+        <main id="main-content">
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Category Not Found</h1>
           <p className="text-muted-foreground mb-8">This category doesn't exist.</p>
-          <Link to="/skills/"><Button>Browse All Skills</Button></Link>
+          <Button asChild><Link to="/skills/">Browse All Skills</Link></Button>
         </div>
+        </main>
         <Footer />
       </div>
     );
@@ -77,6 +79,7 @@ const CategoryLanding = () => {
         jsonLd={[bJsonLd, listJsonLd, ...(faq ? [faq] : [])]}
       />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-15" />
@@ -179,6 +182,8 @@ const CategoryLanding = () => {
           )}
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

@@ -22,6 +22,7 @@ const About = () => {
     <div className="min-h-screen bg-background">
       <SEOHead title={aboutMeta.title} description={aboutMeta.description} canonical="https://openclaw-skillshub.com/about/" jsonLd={jsonLd} />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-10 overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-20" />
@@ -63,6 +64,8 @@ const About = () => {
           </p>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

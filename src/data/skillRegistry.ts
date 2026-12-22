@@ -55,9 +55,9 @@ export { clawhubUrl, installCommand };
 const installFaq = (slug: string, owners: string[]) => ({
   question: `How do I install ${slug} from ClawHub?`,
   answer:
-    `Install the ClawHub CLI with "npm i -g clawhub", then run ${owners
+    `With OpenClaw installed, run ${owners
       .map((o) => `"${installCommand(o, slug)}"`)
-      .join(" or ")}. Naming the owner matters: ClawHub resolves the latest version for that owner and extracts the skill into ./skills/${slug}. Run "clawhub inspect @owner/${slug}" first to see its files without installing.`,
+      .join(" or ")}. Naming the owner matters: ClawHub resolves the latest version for that owner and extracts the skill into ./skills/${slug}. To see its files without installing, run "clawhub inspect @owner/${slug}" (ClawHub CLI: "npm i -g clawhub").`,
 });
 
 const safetyFaq = (name: string) => ({

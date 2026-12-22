@@ -107,7 +107,7 @@ const ProBundleAccess = ({ mode }: { mode: "success" | "restore" }) => {
         noindex
       />
       <Navbar />
-      <main className="py-16 md:py-24">
+      <main id="main-content" className="py-16 md:py-24">
         <div className="container mx-auto px-4 max-w-xl space-y-6">
           {state.kind === "checking" && sid && (
             <p role="status" className="text-center text-muted-foreground"><Loader2 className="inline h-5 w-5 animate-spin mr-2" /> Confirming your payment with Stripe…</p>

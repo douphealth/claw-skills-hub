@@ -93,6 +93,8 @@ write(
       categorySlug: s.categorySlug,
       top: { owner: s.registry.listings[0].owner, downloads: s.registry.listings[0].downloads },
       owners: s.registry.listings.length,
+      checked: s.registry.checked,
+      publishers: s.registry.listings.map((l) => ({ owner: l.owner, downloads: l.downloads, clean: l.reviewVerdict === "clean" })),
     }))
     .sort((a, b) => b.top.downloads - a.top.downloads),
 );

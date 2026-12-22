@@ -19,12 +19,12 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              The definitive resource for OpenClaw skills. Discover, compare, and install with confidence.
+              An independent guide to OpenClaw skills: what they do, who publishes them, and how to install them safely.
             </p>
           </div>
 
-          <div>
-            <h4 className="text-sm font-semibold text-foreground mb-3">Directory</h4>
+          <nav aria-label="Directory">
+            <p className="text-sm font-semibold text-foreground mb-3">Directory</p>
             <ul className="space-y-2">
               <li><Link to="/skills/" className="text-xs text-muted-foreground hover:text-primary transition-colors">All Skills</Link></li>
               <li><Link to="/install/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Install Center</Link></li>
@@ -36,10 +36,10 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <h4 className="text-sm font-semibold text-foreground mb-3">Resources</h4>
+          <nav aria-label="Resources">
+            <p className="text-sm font-semibold text-foreground mb-3">Resources</p>
             <ul className="space-y-2">
               <li><Link to="/articles/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Best Skills Lists</Link></li>
               <li><Link to="/tutorials/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Tutorials</Link></li>
@@ -50,17 +50,17 @@ const Footer = () => {
               <li><a href="/#newsletter" className="text-xs text-muted-foreground hover:text-primary transition-colors">Newsletter</a></li>
               <li><a href="/llms.txt" className="text-xs text-muted-foreground hover:text-primary transition-colors">llms.txt</a></li>
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <h4 className="text-sm font-semibold text-foreground mb-3">OpenClaw community</h4>
+          <nav aria-label="OpenClaw community">
+            <p className="text-sm font-semibold text-foreground mb-3">OpenClaw community</p>
             <ul className="space-y-2">
               <li><a href="https://discord.gg/openclaw" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors">Discord</a></li>
               <li><a href="https://t.me/openclawcommunity" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors">Telegram</a></li>
               <li><a href="https://github.com/openclaw" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors">GitHub</a></li>
               <li><a href="https://twitter.com/openclaw" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors">Twitter</a></li>
             </ul>
-          </div>
+          </nav>
         </div>
 
         <div className="border-t border-border pt-6 sm:pt-8 pb-2">
@@ -87,11 +87,11 @@ const Footer = () => {
                     // Same-owner portfolio sites on unrelated topics: shown for transparency,
                     // nofollow so the sitewide footer isn't read as a link scheme.
                     rel="nofollow noopener noreferrer"
-                    className="text-primary/70 hover:text-primary transition-colors"
+                    className="text-primary hover:text-primary transition-colors"
                   >
                     {site.name}
                   </a>
-                  {i < arr.length - 1 && <span className="text-muted-foreground/40 ml-1">·</span>}
+                  {i < arr.length - 1 && <span className="text-muted-foreground ml-1" aria-hidden="true">·</span>}
                 </span>
               ))}
             </div>
@@ -101,7 +101,7 @@ const Footer = () => {
             <p className="text-xs text-muted-foreground">
               © 2026 OpenClaw Skills Hub (ClawSkills). Not affiliated with OpenClaw.{" "}
               <span
-                className="text-muted-foreground/50"
+                className="text-muted-foreground"
                 title={`Commit: ${buildInfo.commit} • Built: ${buildInfo.time}`}
               >
                 v{buildInfo.version}

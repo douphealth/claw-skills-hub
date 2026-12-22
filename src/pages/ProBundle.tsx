@@ -179,7 +179,7 @@ const ProBundle = () => {
         ]}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <section className="py-16 md:py-24 bg-gradient-to-br from-primary/10 via-background to-accent/10">
           <div className="container mx-auto px-4 max-w-4xl text-center">
             <Badge variant="outline" className="mb-5 border-primary/30 text-primary">Skill Safety Kit · one-time ${PRICE}</Badge>
