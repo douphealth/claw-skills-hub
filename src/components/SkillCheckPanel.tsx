@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
+import SkillSearch from "@/components/SkillSearch";
 import checkedSkills from "@/data/generated/checkedSkills.json";
 import { installCommand } from "@/lib/clawhub";
 import { skillPath } from "@/lib/routeUrls";
@@ -12,7 +13,7 @@ const examples = ["knowledge-graph", "deep-research", "pdf-generator"]
   .map((slug) => checkedSkills.find((s) => s.slug === slug))
   .filter((s): s is (typeof checkedSkills)[number] => Boolean(s));
 
-/** A real registry lookup: pick a skill name, see who publishes it and the command for each. */
+/** The checker's front door: type any ClawHub skill, or look at three real names with their publishers. */
 const SkillCheckPanel = () => {
   const [slug, setSlug] = useState(examples[0].slug);
   const [ownerIndex, setOwnerIndex] = useState(0);
@@ -23,6 +24,9 @@ const SkillCheckPanel = () => {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-card/90 shadow-2xl shadow-black/40">
+      <div className="border-b border-border p-5 sm:p-6">
+        <SkillSearch id="home-skill" label="Check any ClawHub skill" suggest />
+      </div>
       <div role="group" aria-label="Example skill" className="flex overflow-x-auto border-b border-border [scrollbar-width:none]">
         {examples.map((s) => (
           <button
@@ -40,7 +44,7 @@ const SkillCheckPanel = () => {
       </div>
 
       <div className="p-5 sm:p-6">
-        <p className="text-lg font-semibold text-foreground">
+        <p className="text-base font-semibold text-foreground">
           {shared ? `${skill.publishers.length} publishers use this name` : "One publisher uses this name"}
         </p>
         <p className="mt-1 text-sm text-muted-foreground">

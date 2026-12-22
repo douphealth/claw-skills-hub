@@ -1,0 +1,20 @@
+{
+  "title": "ClawHub Skill Checker: Is This OpenClaw Skill Safe?",
+  "h1": "Check a ClawHub skill before you install it",
+  "description": "Free live check of any ClawHub skill: every publisher using the name, ClawHub's scan results, real installs and the exact OpenClaw install command.",
+  "intro": "Type a skill name. See everyone who publishes it, what ClawHub's scanners found, and the exact command for the one you want.",
+  "examples": ["weather", "github", "nano-banana-pro", "knowledge-graph", "pdf-generator"],
+  "updated": "2026-12-22",
+  "rules": [
+    { "label": "Do not install", "text": "ClawHub blocked the skill as malware, its moderators flagged it, or its scan or any scanner says malicious." },
+    { "label": "Review first", "text": "ClawHub's scan says suspicious or is missing, a scanner rates the skill critical or recommends against installing it, or it has fewer than 10 installs." },
+    { "label": "No flags", "text": "None of the above. Read its SKILL.md anyway: the checks can miss things." }
+  ],
+  "faqs": [
+    { "question": "Where does the data come from?", "answer": "From ClawHub's public API, read when you run the check and kept for up to an hour. We do not run or audit the skills ourselves, and we are not affiliated with ClawHub or OpenClaw." },
+    { "question": "Why do several publishers share one skill name?", "answer": "ClawHub lets different accounts publish a skill under the same name. The code can be completely different, so install with the owner included: openclaw skills install @owner/name." },
+    { "question": "Does \"No flags\" mean the skill is safe?", "answer": "No. It means ClawHub's scanners and moderators found nothing serious in the latest version and that people have installed it. Read the SKILL.md and any scripts before you give a skill access to your files or accounts." },
+    { "question": "Can I check every skill I already installed?", "answer": "This page checks one name at a time. The clawkit command in our paid Skill Safety Kit audits every installed skill at once. OpenClaw's own free command, openclaw skills verify @owner/name, checks one skill from your terminal." },
+    { "question": "Can my AI agent use this check?", "answer": "Yes. Connect it to our free MCP server at https://openclaw-skillshub.com/mcp and it can call check_openclaw_skill for any ClawHub skill." }
+  ]
+}

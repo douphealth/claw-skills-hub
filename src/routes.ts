@@ -6,6 +6,7 @@ export const NotFound = lazyWithPreload(() => import("./pages/NotFound"));
 export const SkillsDirectory = lazyWithPreload(() => import("./pages/SkillsDirectory"));
 export const CategoryLanding = lazyWithPreload(() => import("./pages/CategoryLanding"));
 export const SkillDetail = lazyWithPreload(() => import("./pages/SkillDetail"));
+export const SkillChecker = lazyWithPreload(() => import("./pages/SkillChecker"));
 export const SkillCompare = lazyWithPreload(() => import("./pages/SkillCompare"));
 export const ArticlesIndex = lazyWithPreload(() => import("./pages/ArticlesIndex"));
 export const ArticlePage = lazyWithPreload(() => import("./pages/ArticlePage"));
@@ -28,6 +29,7 @@ type Preload = (m: RegExpMatchArray) => Promise<unknown>;
 const ROUTES: [RegExp, Preload][] = [
   [/^\/$/, () => Index.preload()],
   [/^\/skills\/?$/, () => SkillsDirectory.preload()],
+  [/^\/check\/?$/, () => SkillChecker.preload()],
   [/^\/skills\/compare\/?$/, () => SkillCompare.preload()],
   [/^\/skills\/[^/]+\/?$/, () => CategoryLanding.preload()],
   [/^\/skills\/[^/]+\/[^/]+\/?$/, () => SkillDetail.preload()],

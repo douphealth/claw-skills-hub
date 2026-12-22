@@ -180,7 +180,8 @@ const RegistrySkillProfile = ({ skill, profile, category, related }: Props) => {
             <Info className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
               Figures and descriptions come from the public ClawHub registry and each listing's SKILL.md, checked on {checked}.
-              We have not installed, run or audited these skills, and this page carries no rating of ours.
+              We have not installed, run or audited these skills, and this page carries no rating of ours.{" "}
+              <Link to={`/check/?skill=${skill.slug}`} className="text-primary underline">See today's scan results</Link>.
             </span>
           </p>
 

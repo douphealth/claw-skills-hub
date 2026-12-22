@@ -26,6 +26,7 @@ const Footer = () => {
           <nav aria-label="Directory">
             <p className="text-sm font-semibold text-foreground mb-3">Directory</p>
             <ul className="space-y-2">
+              <li><Link to="/check/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Check a Skill</Link></li>
               <li><Link to="/skills/" className="text-xs text-muted-foreground hover:text-primary transition-colors">All Skills</Link></li>
               <li><Link to="/install/" className="text-xs text-muted-foreground hover:text-primary transition-colors">Install Center</Link></li>
               {topCategories.map((cat) => (

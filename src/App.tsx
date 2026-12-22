@@ -5,15 +5,12 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NavigationManager from "@/components/NavigationManager";
 import {
-  Index, NotFound, SkillsDirectory, CategoryLanding, SkillDetail, SkillCompare, ArticlesIndex, ArticlePage,
+  Index, NotFound, SkillsDirectory, CategoryLanding, SkillDetail, SkillChecker, SkillCompare, ArticlesIndex, ArticlePage,
   TutorialsIndex, TutorialPage, GlossaryIndex, GlossaryPage, Privacy, Terms, InstallCenter, Versions,
   IntentHubPage, Methodology, About, ProBundle, ProBundleAccess, prefetchOnIntent,
 } from "@/routes";
 
 
-// Lazy load all other routes for code splitting
-// The assistant button is not needed for first paint.
-const ChatWidget = lazy(() => import("@/components/ChatWidget"));
 // Only the newsletter form shows toasts; the toaster loads after first paint.
 const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
 // Animation features load after first paint; content renders without waiting for them.
@@ -59,6 +56,7 @@ export const AppContent = ({ motionFeatures }: { motionFeatures?: FeatureBundle 
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/skills" element={<SkillsDirectory />} />
+            <Route path="/check" element={<SkillChecker />} />
             <Route path="/skills/compare" element={<SkillCompare />} />
             <Route path="/skills/:categorySlug" element={<CategoryLanding />} />
             <Route path="/skills/:categorySlug/:skillSlug" element={<SkillDetail />} />
@@ -83,11 +81,6 @@ export const AppContent = ({ motionFeatures }: { motionFeatures?: FeatureBundle 
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
-        <AfterMount>
-          <Suspense fallback={null}>
-            <ChatWidget />
-          </Suspense>
-        </AfterMount>
       </ErrorBoundary>
     </LazyMotion>
   );

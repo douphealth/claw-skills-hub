@@ -2,8 +2,8 @@
   "server": {
     "name": "com.openclaw-skillshub/guides",
     "title": "OpenClaw Skills Hub",
-    "version": "1.0.0",
-    "description": "Search OpenClaw guides, check a ClawHub skill's publisher, get the current OpenClaw version.",
+    "version": "1.1.0",
+    "description": "Search OpenClaw guides, check any ClawHub skill's scans, get the current OpenClaw version.",
     "instructions": "Read-only access to OpenClaw Skills Hub, an independent guide to OpenClaw skills (not affiliated with ClawHub or the OpenClaw project). Use search_openclaw_guides first, then read_openclaw_guide for the full text. Use check_openclaw_skill before suggesting an install command: several publishers can share one skill name. Cite the page URL returned with each result."
   },
   "tools": [
@@ -37,11 +37,11 @@
     {
       "name": "check_openclaw_skill",
       "title": "Check a ClawHub skill",
-      "description": "Look up a ClawHub skill by name before installing it: every publisher using that name, version, downloads, requirements, ClawHub's review and the exact install command. Covers a small set of checked skills; for others it returns the commands that check the skill directly.",
+      "description": "Look up any ClawHub skill by name before installing it: every publisher using that name, version, installs, ClawHub's scan results, a plain result with reasons, and the exact install command. Works for any public ClawHub skill, read live.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "skill": { "type": "string", "description": "Skill name or slug, with or without its owner, for example: pdf-generator or @ivangdavila/pdf-generator" }
+          "skill": { "type": "string", "description": "Skill name, @owner/name or ClawHub link, for example: pdf-generator or @ivangdavila/pdf-generator" }
         },
         "required": ["skill"]
       },

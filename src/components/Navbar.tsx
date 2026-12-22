@@ -6,6 +6,7 @@ import CommandPalette from "@/components/CommandPalette";
 import logoIcon from "@/assets/logo-icon.png";
 
 const navItems = [
+  { label: "Check a skill", href: "/check/" },
   { label: "Skills", href: "/skills/" },
   { label: "Install", href: "/install/" },
   { label: "Versions", href: "/versions/" },

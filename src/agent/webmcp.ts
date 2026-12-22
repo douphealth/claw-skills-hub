@@ -1,6 +1,7 @@
 // Offers the site's read-only tools to an AI agent working in the visitor's browser (WebMCP).
 // Loaded by main.tsx only when the browser supports it, so other visitors download nothing.
 import manifest from "./tools.json";
+import { lookUpSkill } from "../lib/skillCheckClient";
 import { runTool, ToolInputError, type AgentIndex, type AgentSource } from "./core";
 
 interface ModelContext {
@@ -19,6 +20,7 @@ const get = async (path: string) => {
 let index: Promise<AgentIndex> | undefined;
 const source: AgentSource = {
   index: () => (index ??= get("/agent-index.json").then((r) => r.json()).catch((e) => { index = undefined; throw e; })),
+  check: lookUpSkill,
   page: (path) => get(`${path}index.md`).then((r) => r.text()),
 };
 
