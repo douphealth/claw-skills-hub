@@ -1,0 +1,13 @@
+{
+  "title": "Compare OpenClaw Skills Side by Side",
+  "h1": "Compare two OpenClaw skills",
+  "description": "Put any two ClawHub skills side by side: scan results, installs, downloads, latest version and the exact install command, read live from ClawHub.",
+  "intro": "Any two skills on ClawHub, read live: what the scanners say, how many people installed them and when they were last updated.",
+  "examples": [["@steipete/weather", "@thcjp/weather"], ["pdf-generator", "@awspace/pdf"]],
+  "steps": [
+    "Start with the result. A skill marked \"Do not install\" is out, whatever its download count.",
+    "Compare installs as well as downloads. On ClawHub the two can be far apart: the most popular weather skill has about 27 times more downloads than installs.",
+    "Look at the date of the latest version. A skill that calls an outside service can stop working when nobody updates it.",
+    "Read both SKILL.md files on ClawHub and pick the one that asks for less access."
+  ]
+}

@@ -9,6 +9,7 @@ import categoryGuides from "./src/data/categoryGuides.json";
 import latestRelease from "./src/data/latestRelease.json";
 import installGuide from "./src/data/installGuide.json";
 import about from "./src/data/about.json";
+import checkPage from "./src/data/checkPage.json";
 
 const BASE_URL = "https://openclaw-skillshub.com";
 
@@ -23,11 +24,12 @@ interface SitemapEntry {
 // set by hand here and must be bumped when their copy changes (never the build date: search
 // engines and AI grounding use lastmod, and a date that always says "today" gets ignored).
 const STATIC_LASTMOD: Record<string, string> = {
-  "/skills/compare/": "2026-12-18",
+  "/check/": checkPage.updated,
+  "/skills/compare/": "2026-12-22",
   "/privacy/": "2026-12-20",
   "/terms/": "2026-12-20",
   "/methodology/": "2026-12-20",
-  "/pro-bundle/": "2026-12-20",
+  "/pro-bundle/": "2026-12-22",
 };
 const GLOSSARY_LASTMOD = GLOSSARY_UPDATED; // shared with the visible date on glossary pages
 
@@ -37,6 +39,7 @@ function buildEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     { loc: "/", changefreq: "daily", priority: 1.0 },
     { loc: "/skills/", changefreq: "daily", priority: 0.9 },
+    { loc: "/check/", changefreq: "weekly", priority: 0.9 },
     { loc: "/skills/compare/", changefreq: "weekly", priority: 0.7 },
     { loc: "/articles/", changefreq: "weekly", priority: 0.8 },
     { loc: "/tutorials/", changefreq: "weekly", priority: 0.8 },

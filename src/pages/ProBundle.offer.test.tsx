@@ -38,7 +38,7 @@ describe("Skill Safety Kit offer page", () => {
     vi.stubGlobal("fetch", statusFetch(false));
     await render();
     expect(host.querySelector('a[href="/api/pro-bundle/buy"], a[href^="https://buy.stripe.com"]')).toBeNull();
-    const disabled = [...host.querySelectorAll("button")].filter((b) => b.textContent?.includes("Checkout opens soon"));
+    const disabled = [...host.querySelectorAll("button")].filter((b) => b.textContent?.includes("Checkout is closed"));
     expect(disabled).toHaveLength(2);
     disabled.forEach((b) => expect(b).toBeDisabled());
     expect(product().offers.availability).toBe("https://schema.org/OutOfStock");

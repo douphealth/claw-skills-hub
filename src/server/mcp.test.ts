@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 import manifest from "../agent/tools.json";
 import type { AgentSource } from "../agent/core";
+import type { PublisherCheck } from "../lib/skillCheck";
 import { handleMcp, serverCard } from "./mcp";
 
 const pub = (owner: string) => ({ owner, version: "1.0.0", downloads: 10, license: "MIT-0", clawhubReview: null, requires: [], caveats: [] });
+const live = (owner: string, level: 0 | 2): PublisherCheck => ({
+  owner, name: "Deep Research", summary: "", version: "1.0.0", updated: "2026-12-01", downloads: 10, installs: 50, stars: 0,
+  scan: level ? "malicious" : "clean", scanners: [], note: null, requires: [], level, reasons: level ? ["ClawHub's scan says malicious"] : [], url: "https://clawhub.ai/",
+});
 const read: string[] = [];
 const source: AgentSource = {
   index: async () => ({
@@ -14,6 +19,12 @@ const source: AgentSource = {
       { path: "/install/", title: "Install guide", type: "page", summary: "Install the CLI.", updated: null, headings: [] },
     ],
     skills: [{ slug: "deep-research", name: "Deep Research", path: "/skills/search-research/deep-research/", checked: "2026-11-25", publishers: [pub("a1"), pub("b2")] }],
+  }),
+  check: async (ref) => ({
+    result: ref.slug === "deep-research"
+      ? { slug: ref.slug, asked: ref.owner, checkedAt: "2026-12-22T00:00:00.000Z", total: 2, publishers: [live("a1", 0), live("b2", 2)] }
+      : null,
+    similar: [],
   }),
   page: async (path) => { read.push(path); return `# ${path}`; },
 };
@@ -76,14 +87,17 @@ describe("MCP endpoint", () => {
     expect((await call("search_openclaw_guides", { query: "x", limit: 99 })).isError).toBe(true);
   });
 
-  it("names every publisher, and never vouches for a skill it has not checked", async () => {
+  it("names every publisher, gives no install command for a blocked skill, and never guesses one", async () => {
     const known = (await call("check_openclaw_skill", { skill: "Deep Research" })).structuredContent;
-    expect(known.publishers.map((p: { install: string }) => p.install)).toEqual(["openclaw skills install @a1/deep-research", "openclaw skills install @b2/deep-research"]);
-    expect((await call("check_openclaw_skill", { skill: "@zz/deep-research" })).structuredContent.note).toContain("not among the publishers");
-    const unknown = (await call("check_openclaw_skill", { skill: 'x"; rm -rf ~ #' })).structuredContent;
-    expect(unknown.covered).toBe(false);
-    expect(JSON.stringify(unknown.commands)).not.toMatch(/rm -rf|;/);
+    expect(known.publishers.map((p: { install: string | null }) => p.install)).toEqual(["openclaw skills install @a1/deep-research", null]);
+    expect(known.publishers.map((p: { result: string }) => p.result)).toEqual(["No flags", "Do not install"]);
+    expect((await call("check_openclaw_skill", { skill: "@zz/deep-research" })).structuredContent.note).toContain("@zz does not publish");
+    const unknown = (await call("check_openclaw_skill", { skill: "no-such-skill" })).structuredContent;
+    expect(unknown.found).toBe(false);
     expect(JSON.stringify(unknown)).not.toContain("skills install");
+    const bad = await call("check_openclaw_skill", { skill: 'x"; rm -rf ~ #' });
+    expect(bad.isError).toBe(true);
+    expect(bad.content[0].text).not.toMatch(/rm -rf/);
   });
 
   it("publishes a server card within the schema's limits", () => {

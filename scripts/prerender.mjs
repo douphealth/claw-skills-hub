@@ -271,7 +271,7 @@ const ARTICLE_HEROES = (() => {
   return Object.fromEntries([...block.matchAll(/["']?([\w-]+)["']?\s*:\s*(\w+)\s*,/g)].filter((m) => vars[m[2]]).map((m) => [m[1], vars[m[2]]]));
 })();
 const PAGE_MODULE = [
-  [/^\/$/, 'Index'], [/^\/skills\/$/, 'SkillsDirectory'], [/^\/skills\/compare\/$/, 'SkillCompare'],
+  [/^\/$/, 'Index'], [/^\/skills\/$/, 'SkillsDirectory'], [/^\/skills\/compare\/$/, 'SkillCompare'], [/^\/check\/$/, 'SkillChecker'],
   [/^\/skills\/[^/]+\/$/, 'CategoryLanding'], [/^\/skills\/[^/]+\/[^/]+\/$/, 'SkillDetail'],
   [/^\/articles\/$/, 'ArticlesIndex'], [/^\/articles\/[^/]+\/$/, 'ArticlePage'],
   [/^\/tutorials\/$/, 'TutorialsIndex'], [/^\/tutorials\/[^/]+\/$/, 'TutorialPage'],
@@ -423,7 +423,7 @@ async function main() {
 <p>OpenClaw Skills Hub (formerly ClawSkills) is an independent guide to OpenClaw skills published on <a href="https://clawhub.ai/">ClawHub</a>, the public skill registry. We explain how to install a skill from the right publisher, how to read ClawHub's security scans, and how to build your own. We are not affiliated with ClawHub or the OpenClaw project and do not host skills.</p>
 <p>Install a skill from inside OpenClaw by naming its publisher: <code>openclaw skills install @owner/slug</code>. Check it first with <code>openclaw skills verify @owner/slug</code>. Step-by-step: <a href="/install/">how to install OpenClaw skills</a>.</p>
 <h2>What ClawHub's own data shows</h2>
-<p>In a ${esc(PRO_STATS.snapshot)} snapshot of the ${fmtN(PRO_STATS.skills)} most-downloaded ClawHub skills: ${fmtN(PRO_STATS.sharedSlugSkills)} shared their name with another publisher (the slug <code>${esc(PRO_STATS.mostPublishersSlug)}</code> had ${PRO_STATS.mostPublishers}); ${fmtN(PRO_STATS.scannerDoNotInstall)} had at least one ClawHub scanner rate the latest version critical or "do not install"; ${fmtN(PRO_STATS.okToEvaluate)} passed every check (clean scan, no critical finding, a unique name and real installs). <a href="/pro-bundle/">The OpenClaw Skill Safety Kit ($7.99)</a> runs these checks from the command line; the <a href="/install/">install guide</a> is free.</p>
+<p>In a ${esc(PRO_STATS.snapshot)} snapshot of the ${fmtN(PRO_STATS.skills)} most-downloaded ClawHub skills: ${fmtN(PRO_STATS.sharedSlugSkills)} shared their name with another publisher (the slug <code>${esc(PRO_STATS.mostPublishersSlug)}</code> had ${PRO_STATS.mostPublishers}); ${fmtN(PRO_STATS.scannerDoNotInstall)} had at least one ClawHub scanner rate the latest version critical or "do not install"; ${fmtN(PRO_STATS.okToEvaluate)} passed every check (clean scan, no critical finding and real installs). <a href="/check/">Check any skill free</a>; <a href="/pro-bundle/">the OpenClaw Skill Safety Kit ($7.99)</a> audits everything you installed; the <a href="/install/">install guide</a> is free.</p>
 <p>Latest OpenClaw release: <a href="/versions/">${esc(LATEST.stable.version)}</a> (${esc(LATEST.stable.date)}); ${LATEST.stableLast30} stable releases in the 30 days to ${esc(LATEST.fetched)}.</p>
 <h2>Popular guides</h2>
 <ul>${POPULAR_GUIDES.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}</ul>
@@ -848,16 +848,17 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   const pbLive = process.env.PRO_BUNDLE_LIVE === '1';
   const pbName = 'OpenClaw Skill Safety Kit';
   const pbFaq = [
+    ['Why pay when the checker on this site is free?', "If you check a skill now and then, the free checker is enough: it uses the same rules. The kit is for people who already run many skills or publish their own. It checks everything you installed with one command, works in scripts and CI, and adds the offline catalogue, playbooks and templates."],
     ['What exactly do I download?', `A zip file with four folders: tools (clawkit.mjs), catalog (the ${pb.skills}-skill catalogue as an offline web page and CSV files), guides (three Markdown playbooks) and templates (three SKILL.md starter skills). You download it straight after paying.`],
     ['Does it include skills?', "No. Skills are free on ClawHub and you should install them from there with the owner-qualified command. The kit helps you choose and check them; it does not repackage other people's skills."],
-    ['Does a good verdict mean a skill is safe?', "No. The verdict summarises ClawHub's scanners, moderation, copycat publishers and install counts, and lists the reasons. It tells you where to look, not that there is nothing to find."],
+    ['Does a good verdict mean a skill is safe?', "No. The verdict summarises ClawHub's scanners, moderation and install counts, and lists the reasons. It tells you where to look, not that there is nothing to find."],
     ['What do I need to run clawkit?', "Node.js 18 or newer on macOS, Linux or Windows, and an internet connection to reach ClawHub's public API. No account, API key or install step."],
     ['Can I get a refund?', "Yes. Reply to your Stripe receipt within 14 days of buying and we refund the full $7.99, no questions asked. The download link stops working once the refund goes through."],
     ['Is this made by OpenClaw or ClawHub?', "No. OpenClaw Skills Hub is an independent site. The kit uses ClawHub's public API and documentation and links to them as sources."],
   ];
   writeRoute('/pro-bundle', injectMeta(template, {
     title: `${pbName}: check ClawHub skills before you install ($7.99)`,
-    description: `clawkit checks any ClawHub skill's publisher, scanners and copycats in seconds. Plus a catalogue of the ${pb.skills} most-downloaded skills with scan results, playbooks and SKILL.md templates. $7.99 one-time download.`,
+    description: `Audit every OpenClaw skill you installed with one command. Plus the ${pb.skills.toLocaleString('en-US')} most-downloaded ClawHub skills with scan results, playbooks and SKILL.md templates. $7.99 once.`,
     canonical: `${BASE_URL}/pro-bundle/`,
     jsonLd: [
       {
@@ -900,15 +901,26 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
   }));
   count++;
 
-  // Skills compare
-  writeRoute('/skills/compare', injectMeta(template, {
-    title: 'Compare OpenClaw Skills Side by Side',
-    description: 'Compare documented OpenClaw skills by category, rating, security status, version, and installation command.',
-    canonical: `${BASE_URL}/skills/compare/`,
-    jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Compare OpenClaw Skills", description: "Compare documented OpenClaw skills by available directory signals.", url: `${BASE_URL}/skills/compare/` },
-    bodyContent: `<h1>Compare OpenClaw Skills</h1><p>Use the comparison tool to evaluate documented OpenClaw skills side by side. Available directory signals include category, rating, security status, version, description, and installation command.</p><h2>How comparison works</h2><ol><li>Select two documented skills from the directory.</li><li>Compare their descriptions, categories, ratings, security status, and versions.</li><li>Review each installation command and the linked detail page before installing.</li></ol><p>Skill ratings and security labels are directory signals, not guarantees. Review the individual skill page and source information before installation.</p><p><a href="/skills/">Browse the documented skills directory</a> or <a href="/methodology/">see where our skill data comes from</a>.</p>`
-  }));
-  count++;
+  // Free tools. React renders their bodies (src/pages/SkillChecker.tsx, SkillCompare.tsx) from the same JSON.
+  for (const [route, file] of [['/check', 'checkPage.json'], ['/skills/compare', 'comparePage.json']]) {
+    const t = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'src', 'data', file), 'utf8'));
+    const faqs = t.faqs || [];
+    writeRoute(route, injectMeta(template, {
+      title: t.title,
+      description: t.description,
+      canonical: `${BASE_URL}${route}/`,
+      jsonLd: [
+        {
+          "@context": "https://schema.org", "@type": "WebApplication", name: t.h1, description: t.description, url: `${BASE_URL}${route}/`,
+          applicationCategory: "SecurityApplication", operatingSystem: "Any", isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${BASE_URL}/#organization` },
+        },
+        ...(faqs.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }] : []),
+      ],
+      bodyContent: `<h1>${esc(t.h1)}</h1><p>${esc(t.intro)}</p>${faqs.map((f) => `<h2>${esc(f.question)}</h2><p>${esc(f.answer)}</p>`).join('')}`
+    }));
+    count++;
+  }
 
   // Installation Center
   // Install guide: same source as src/pages/InstallCenter.tsx (src/data/installGuide.json).

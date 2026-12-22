@@ -1,14 +1,14 @@
 {
- "snapshot": "25 November 2026",
+ "snapshot": "22 December 2026",
  "skills": 1000,
- "sharedSlugSkills": 310,
- "copycatSlugs": 308,
+ "sharedSlugSkills": 314,
+ "copycatSlugs": 312,
  "mostPublishersSlug": "weather",
  "mostPublishers": 9,
- "scannerDoNotInstall": 389,
- "scanSuspicious": 486,
- "okToEvaluate": 273,
- "reviewFirst": 727,
+ "scannerDoNotInstall": 385,
+ "scanSuspicious": 482,
+ "okToEvaluate": 413,
+ "reviewFirst": 587,
  "doNotInstall": 0,
  "categories": 14
 }

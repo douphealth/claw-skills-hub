@@ -20,6 +20,7 @@ const urls = [
   `${BASE}/glossary/`,
   `${BASE}/privacy/`,
   `${BASE}/terms/`,
+  `${BASE}/check/`,
   `${BASE}/skills/compare/`,
 ];
 
