@@ -13,7 +13,7 @@ const fail = (message) => {
 
 const read = (file) => fs.readFileSync(path.join(dist, file), "utf8");
 const canonicalFrom = (html) => html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1] ?? "";
-const firstH1From = (html) => html.match(/<h1[^>]*>([^<]*)<\/h1>/i)?.[1]?.trim() ?? "";
+const firstH1From = (html) => html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").trim() ?? "";
 
 if (!fs.existsSync(dist) || !fs.existsSync(dataPath)) {
   fail("Build output or .prerender-data.json is missing; run npm run build first.");
@@ -21,12 +21,9 @@ if (!fs.existsSync(dist) || !fs.existsSync(dataPath)) {
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
   const sitemap = read("sitemap.xml");
   const redirects = fs.existsSync(path.join(dist, "_redirects")) ? read("_redirects") : "";
-  const skills = data.skills ?? [];
+  // Skills without registry data were retired in Dec 2026 and redirect to their category guide.
+  const skills = (data.skills ?? []).filter((s) => s.registry);
   const categories = data.categories ?? [];
-
-  if (!redirects.includes("/skills/:category/:skill /skills/:category/:skill/ 301")) {
-    fail("Dynamic skill 301 redirect rule is missing from dist/_redirects.");
-  }
 
   for (const skill of skills) {
     const route = `/skills/${skill.categorySlug}/${skill.slug}/`;
@@ -35,6 +32,7 @@ if (!fs.existsSync(dist) || !fs.existsSync(dataPath)) {
       fail(`Missing prerendered skill route: ${route}`);
       continue;
     }
+    if (!redirects.includes(`\n${route.slice(0, -1)} ${route} 301`)) fail(`No trailing-slash 301 for ${route}`);
 
     const html = read(file);
     const canonical = canonicalFrom(html);

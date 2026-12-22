@@ -198,5 +198,5 @@
 /skills/search-research/arxiv-explorer /articles/best-search-research-skills-openclaw/ 301
 /skills/search-research/arxiv-explorer/ /articles/best-search-research-skills-openclaw/ 301
 
-# Canonicalize dynamic skill detail URLs before the SPA renders.
-/skills/:category/:skill /skills/:category/:skill/ 301
+# Replaced by the generated guide index (Dec 2026).
+/ai-context.md /llms.txt 301
