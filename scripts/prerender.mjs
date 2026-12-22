@@ -833,6 +833,7 @@ ${HOMEPAGE_FAQS.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).j
       }],
       bodyContent: `<h1>About OpenClaw Skills Hub</h1><p>${esc(ab.meta.intro)}</p>`
         + ab.sections.map((s) => `<h2>${esc(s.title)}</h2>${s.paragraphs.map((x) => `<p>${esc(x)}</p>`).join('')}`).join('')
+        + `<p>${esc(ab.founder.name)}: ${ab.founder.links.map((l) => `<a href="${l.url}" rel="me">${esc(l.label)}</a>`).join(' · ')}</p>`
         + `<h2>Contact and corrections</h2><p>Email <a href="mailto:${ab.email}">${ab.email}</a> with the page address and what changed.</p>`
         + `<p><a href="/methodology/">How we check skills</a> · <a href="/install/">Install a skill safely</a> · <a href="/skills/">Skill directory</a></p>`
     }));
