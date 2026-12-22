@@ -51,6 +51,7 @@ const SkillsDirectory = () => {
         jsonLd={[bJsonLd, listJsonLd]}
       />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-15" />
@@ -104,15 +105,9 @@ const SkillsDirectory = () => {
               All ({documentedSkills.length})
             </Button>
             {categories.map((cat) => (
-              <Link key={cat.slug} to={categoryPath(cat.slug)}>
-                <Button
-                  variant={activeCategory === cat.slug ? "default" : "outline"}
-                  size="sm"
-                  className="rounded-full text-xs"
-                >
-                  {cat.name}
-                </Button>
-              </Link>
+              <Button key={cat.slug} asChild variant={activeCategory === cat.slug ? "default" : "outline"} size="sm" className="rounded-full text-xs">
+                <Link to={categoryPath(cat.slug)}>{cat.name}</Link>
+              </Button>
             ))}
           </motion.div>
         </div>
@@ -139,9 +134,9 @@ const SkillsDirectory = () => {
                     </Badge>
                     <span className="text-xs text-muted-foreground">{registryBadge(skill)}</span>
                   </div>
-                  <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  <h2 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
                     {skill.name}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 flex-1">
                     {skill.description}
                   </p>
@@ -166,6 +161,8 @@ const SkillsDirectory = () => {
           )}
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

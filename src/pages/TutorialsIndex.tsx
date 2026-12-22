@@ -41,6 +41,7 @@ const TutorialsIndex = () => {
         jsonLd={[bJsonLd, listJsonLd]}
       />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-15" />
@@ -107,6 +108,8 @@ const TutorialsIndex = () => {
           </div>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

@@ -70,15 +70,13 @@ const SkillRow = ({ skill, index }: { skill: Skill; index: number }) => {
             <div className="flex items-center gap-2 glass rounded-lg px-3 py-2 flex-1">
               <Terminal className="w-4 h-4 text-primary shrink-0" />
               <code className="text-xs font-mono text-muted-foreground truncate">{skill.installCmd}</code>
-              <button onClick={handleCopy} className="ml-auto shrink-0">
+              <button type="button" onClick={handleCopy} aria-label="Copy the install command" className="ml-auto shrink-0 p-1">
                 {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground hover:text-primary" />}
               </button>
             </div>
-            <Link to={skillPath(skill.categorySlug, skill.slug)}>
-              <Button size="sm" variant="outline" className="text-xs whitespace-nowrap">
-                Full Review <ArrowRight className="w-3 h-3 ml-1" />
-              </Button>
-            </Link>
+            <Button asChild size="sm" variant="outline" className="text-xs whitespace-nowrap">
+              <Link to={skillPath(skill.categorySlug, skill.slug)}>Full profile <ArrowRight className="w-3 h-3 ml-1" aria-hidden="true" /></Link>
+            </Button>
           </div>
         </div>
       </div>
@@ -96,10 +94,12 @@ const IntentHubPage = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
+        <main id="main-content">
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Page Not Found</h1>
-          <Link to="/skills/"><Button>Browse All Skills</Button></Link>
+          <Button asChild><Link to="/skills/">Browse All Skills</Link></Button>
         </div>
+        </main>
         <Footer />
       </div>
     );
@@ -129,6 +129,7 @@ const IntentHubPage = () => {
         jsonLd={jsonLd}
       />
       <Navbar />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="relative pt-28 pb-16 overflow-hidden">
@@ -235,6 +236,7 @@ const IntentHubPage = () => {
       )}
 
       <NewsletterSection />
+      </main>
       <Footer />
     </div>
   );

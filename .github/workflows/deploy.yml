@@ -67,6 +67,8 @@ jobs:
         with:
           name: dist
           path: dist/
+          # Without this the .well-known folder is dropped and its files are 404 in production.
+          include-hidden-files: true
   
   deploy:
     needs: build

@@ -23,18 +23,19 @@ const CommandPalette = () => {
   return (
     <>
       <button
+        type="button"
         onClick={() => {
           setRequested(true);
           setOpen(true);
         }}
         onMouseEnter={() => setRequested(true)}
         onFocus={() => setRequested(true)}
-        className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-muted-foreground bg-secondary/50 border border-border hover:border-primary/40 transition-colors"
+        className="flex items-center gap-2 rounded-lg border-border p-2 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground lg:border lg:bg-secondary/50 lg:px-3 lg:py-1.5"
         aria-label="Search skills, articles and tutorials"
       >
-        <Search className="w-3.5 h-3.5" />
-        <span>Search…</span>
-        <kbd className="ml-2 px-1.5 py-0.5 text-[10px] font-mono rounded bg-muted border border-border">⌘K</kbd>
+        <Search className="h-5 w-5 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+        <span className="hidden lg:inline">Search…</span>
+        <kbd className="ml-2 hidden xl:inline px-1.5 py-0.5 text-[10px] font-mono rounded bg-muted border border-border">⌘K</kbd>
       </button>
       {requested && (
         <Suspense fallback={null}>

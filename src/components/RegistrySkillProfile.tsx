@@ -155,7 +155,7 @@ const RegistrySkillProfile = ({ skill, profile, category, related }: Props) => {
       />
       <Navbar />
 
-      <main className="container mx-auto px-6 pt-28 pb-24">
+      <main id="main-content" className="container mx-auto px-6 pt-28 pb-24">
         <Breadcrumb className="mb-6">
           <BreadcrumbList>
             <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>

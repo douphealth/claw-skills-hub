@@ -56,13 +56,13 @@ async function loadData() {
 function generate({ skills, categories, articles, tutorials, glossaryEntries }) {
   const today = new Date().toISOString().slice(0, 10);
   const lines = [];
-  lines.push('# OpenClaw Complete Skill Catalog & Knowledge Base');
+  lines.push('# OpenClaw Skills Hub: skill profiles, guides and definitions');
   lines.push(`> Last updated: ${today}`);
   const registrySkills = skills.filter((s) => s.registry);
   lines.push(`> Skill profiles checked against the ClawHub registry: ${registrySkills.length} | Categories: ${categories.length} | Articles: ${articles.length} | Tutorials: ${tutorials.length} | Glossary terms: ${glossaryEntries.length}`);
   lines.push('');
   lines.push('## Site Information');
-  lines.push('- Name: ClawSkills');
+  lines.push('- Name: OpenClaw Skills Hub (also: ClawSkills)');
   lines.push(`- URL: ${BASE_URL}`);
   lines.push('- Purpose: Independent guides to OpenClaw skills: owner-specific install commands, ClawHub security scans explained, tutorials');
   lines.push('- Install a skill: `openclaw skills install @owner/slug` (several publishers can share a slug, so name the owner)');
@@ -72,7 +72,6 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('- Framework: OpenClaw (open-source, MIT license, 390K+ GitHub stars as of December 2026; date-based releases such as 2026.12.14)');
   lines.push('- Supported OS: macOS, Linux, Windows (PowerShell installer or WSL2). Node 24.16+ or 26.1+ for npm installs.');
   lines.push('- Supported LLMs: OpenAI, Anthropic, Google, Mistral, Cohere, Ollama');
-  lines.push('- Status labels: Verified, Community, Unreviewed (as recorded in each skill\'s data)');
   lines.push('');
   lines.push('## Install Guide (5 steps)');
   lines.push('1. Install OpenClaw: `curl -fsSL https://openclaw.ai/install.sh | bash` (macOS/Linux/WSL2) or `iwr -useb https://openclaw.ai/install.ps1 | iex` (Windows PowerShell), then `openclaw onboard --install-daemon`.');
@@ -92,7 +91,7 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('');
 
   for (const cat of categories) {
-    lines.push(`## ${cat.name} (${cat.count} skills)`);
+    lines.push(`## ${cat.name}`);
     lines.push(cat.description);
     lines.push('');
     // Only skills rebuilt from ClawHub registry data are described; other records are unverified.
@@ -110,7 +109,7 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('## Articles & Guides');
   lines.push('');
   for (const a of articles) {
-    lines.push(`- [${a.title}](${BASE_URL}/articles/${a.slug}): ${a.metaDescription}`);
+    lines.push(`- [${a.title}](${BASE_URL}/articles/${a.slug}/): ${a.metaDescription}`);
   }
   lines.push('');
   lines.push('---');
@@ -118,7 +117,7 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('## Tutorials');
   lines.push('');
   for (const t of tutorials) {
-    lines.push(`- [${t.title}](${BASE_URL}/tutorials/${t.slug}): ${t.metaDescription} (${t.difficulty})`);
+    lines.push(`- [${t.title}](${BASE_URL}/tutorials/${t.slug}/): ${t.metaDescription} (${t.difficulty})`);
   }
   lines.push('');
   lines.push('---');
@@ -126,16 +125,15 @@ function generate({ skills, categories, articles, tutorials, glossaryEntries }) 
   lines.push('## Glossary');
   lines.push('');
   for (const g of glossaryEntries) {
-    lines.push(`- **${g.term}**: ${g.shortDefinition} → ${BASE_URL}/glossary/${g.slug}`);
+    lines.push(`- **${g.term}**: ${g.shortDefinition} → ${BASE_URL}/glossary/${g.slug}/`);
   }
   lines.push('');
   lines.push('---');
   lines.push('');
   lines.push('## Contact & Links');
   lines.push(`- Website: ${BASE_URL}`);
-  lines.push('- GitHub: https://github.com/openclaw');
-  lines.push('- Twitter/X: https://twitter.com/openclaw');
-  lines.push('- Discord: https://discord.gg/openclaw');
+  lines.push('- Email: hello@openclaw-skillshub.com');
+  lines.push('- The OpenClaw project itself (not us): https://github.com/openclaw');
   lines.push('');
   return lines.join('\n');
 }

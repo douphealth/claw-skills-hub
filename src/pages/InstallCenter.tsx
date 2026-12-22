@@ -97,6 +97,7 @@ const InstallCenter = () => {
     <div className="min-h-screen bg-background">
       <SEOHead title={guide.title} description={guide.description} canonical="https://openclaw-skillshub.com/install/" jsonLd={jsonLd} />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0">
@@ -349,6 +350,7 @@ const InstallCenter = () => {
       </section>
 
       <SemanticRelated />
+      </main>
       <Footer />
     </div>
   );

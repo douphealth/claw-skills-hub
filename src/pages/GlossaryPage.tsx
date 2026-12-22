@@ -23,10 +23,12 @@ const GlossaryPage = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
+        <main id="main-content">
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Term Not Found</h1>
-          <Link to="/glossary/"><Button>Browse Glossary</Button></Link>
+          <Button asChild><Link to="/glossary/">Browse Glossary</Link></Button>
         </div>
+        </main>
         <Footer />
       </div>
     );
@@ -52,6 +54,7 @@ const GlossaryPage = () => {
         jsonLd={jsonLdArray}
       />
       <Navbar />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="relative pt-28 pb-16 overflow-hidden">
@@ -132,7 +135,7 @@ const GlossaryPage = () => {
               <div className="grid sm:grid-cols-2 gap-4">
                 {relatedEntries.map((re) => (
                   <Link key={re.slug} to={`/glossary/${re.slug}/`} className="group glass rounded-xl p-5 card-hover">
-                    <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors mb-2">{re.term}</h4>
+                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors mb-2">{re.term}</h3>
                     <p className="text-sm text-muted-foreground line-clamp-2">{re.shortDefinition}</p>
                     <span className="inline-flex items-center gap-1 text-xs text-primary mt-3">Read more <ArrowRight className="w-3 h-3" /></span>
                   </Link>
@@ -145,6 +148,7 @@ const GlossaryPage = () => {
 
       <SemanticRelated />
       <NewsletterSection />
+      </main>
       <Footer />
     </div>
   );

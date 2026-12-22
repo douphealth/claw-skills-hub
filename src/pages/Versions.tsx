@@ -95,6 +95,7 @@ const Versions = () => {
     <div className="min-h-screen bg-background">
       <SEOHead title={guide.title} description={guide.description} canonical="https://openclaw-skillshub.com/versions/" jsonLd={jsonLd} />
       <Navbar />
+      <main id="main-content">
 
       <section className="pt-28 pb-10">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
@@ -240,6 +241,7 @@ const Versions = () => {
       </section>
 
       <SemanticRelated />
+      </main>
       <Footer />
     </div>
   );

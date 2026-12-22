@@ -31,11 +31,11 @@ const SkillDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="container mx-auto px-6 pt-32 text-center">
+      <main id="main-content" className="container mx-auto px-6 pt-32 text-center">
         <h1 className="text-4xl font-bold text-foreground mb-4">Skill Not Found</h1>
         <p className="text-muted-foreground mb-8">The skill you're looking for doesn't exist or has been removed.</p>
-        <Link to="/skills/"><Button>Browse All Skills</Button></Link>
-      </div>
+        <Button asChild><Link to="/skills/">Browse All Skills</Link></Button>
+      </main>
       <Footer />
     </div>
   );

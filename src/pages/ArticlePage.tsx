@@ -80,10 +80,12 @@ const ArticlePage = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
+        <main id="main-content">
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Article Not Found</h1>
-          <Link to="/articles/"><Button>Browse All Articles</Button></Link>
+          <Button asChild><Link to="/articles/">Browse All Articles</Link></Button>
         </div>
+        </main>
         <Footer />
       </div>
     );
@@ -124,6 +126,7 @@ const ArticlePage = () => {
         jsonLd={allJsonLd}
       />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden">
         {articleHeroImages[article.slug] ? (
@@ -323,7 +326,7 @@ const ArticlePage = () => {
             {otherArticles.map((a) => (
               <Link key={a.slug} to={`/articles/${a.slug}/`} className="group glass rounded-xl p-4 sm:p-5 card-hover">
                 <Badge variant="outline" className="text-[10px] mb-2 sm:mb-3 border-border text-muted-foreground">{a.tag}</Badge>
-                <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors mb-1.5 sm:mb-2 line-clamp-2">{a.title}</h4>
+                <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors mb-1.5 sm:mb-2 line-clamp-2">{a.title}</h3>
                 <span className="flex items-center gap-1 text-[10px] text-muted-foreground"><Clock className="w-2.5 h-2.5" />{a.readTime}</span>
               </Link>
             ))}
@@ -332,6 +335,7 @@ const ArticlePage = () => {
       </section>
 
       <NewsletterSection />
+      </main>
       <Footer />
     </div>
   );

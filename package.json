@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/generate-data-split.mjs && vite",
-    "build": "node scripts/refresh-releases-ci.mjs && node scripts/generate-data-split.mjs && vite build && node scripts/extract-data.mjs && node scripts/generate-llms-full.mjs && node scripts/prerender.mjs && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/ssr-inject.mjs && node scripts/generate-slash-redirects.mjs && node scripts/generate-indexnow-urls.mjs",
+    "build": "node scripts/refresh-releases-ci.mjs && node scripts/generate-data-split.mjs && vite build && node scripts/extract-data.mjs && node scripts/generate-llms-full.mjs && node scripts/prerender.mjs && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/ssr-inject.mjs && node scripts/generate-agent-files.mjs && node scripts/generate-slash-redirects.mjs && node scripts/generate-indexnow-urls.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

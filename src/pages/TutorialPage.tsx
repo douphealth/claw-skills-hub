@@ -30,10 +30,12 @@ const TutorialPage = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
+        <main id="main-content">
         <div className="container mx-auto px-6 pt-32 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Tutorial Not Found</h1>
-          <Link to="/tutorials/"><Button>Browse All Tutorials</Button></Link>
+          <Button asChild><Link to="/tutorials/">Browse All Tutorials</Link></Button>
         </div>
+        </main>
         <Footer />
       </div>
     );
@@ -56,6 +58,7 @@ const TutorialPage = () => {
         jsonLd={[tJsonLd, bJsonLd]}
       />
       <Navbar />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="relative pt-28 pb-16 overflow-hidden">
@@ -120,7 +123,7 @@ const TutorialPage = () => {
               {tutorial.sections.map((section, i) => (
                 <li key={i}>
                   <a href={`#section-${i}`} className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-                    <span className="text-xs text-primary/60 font-mono w-5">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-xs text-primary font-mono w-5">{String(i + 1).padStart(2, "0")}</span>
                     {section.heading}
                   </a>
                 </li>
@@ -189,7 +192,7 @@ const TutorialPage = () => {
             {otherTutorials.map((t) => (
               <Link key={t.slug} to={`/tutorials/${t.slug}/`} className="group glass rounded-xl p-5 card-hover">
                 <Badge className={`text-[10px] mb-3 ${difficultyColor[t.difficulty]}`}>{t.difficulty}</Badge>
-                <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-2">{t.title}</h4>
+                <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-2">{t.title}</h3>
                 <span className="flex items-center gap-1 text-[10px] text-muted-foreground"><Clock className="w-2.5 h-2.5" />{t.readTime}</span>
               </Link>
             ))}
@@ -199,6 +202,7 @@ const TutorialPage = () => {
 
       <SemanticRelated />
       <NewsletterSection />
+      </main>
       <Footer />
     </div>
   );

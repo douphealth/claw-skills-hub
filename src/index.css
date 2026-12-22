@@ -47,6 +47,7 @@
 
 @layer base {
   :root {
+    color-scheme: dark;
     --background: 220 20% 4%;
     --foreground: 180 10% 92%;
 
@@ -63,7 +64,7 @@
     --secondary-foreground: 180 10% 85%;
 
     --muted: 220 15% 12%;
-    --muted-foreground: 215 12% 50%;
+    --muted-foreground: 215 14% 68%;
 
     --accent: 174 80% 38%;
     --accent-foreground: 220 20% 4%;
@@ -193,4 +194,21 @@
 section + section + section, footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 800px;
+}
+
+/* Links inside running text are underlined: colour alone does not mark them for colour-blind readers
+   (WCAG 1.4.1). Buttons and cards inside a paragraph keep their own look. */
+main p a:not(.inline-flex), main dd a:not(.inline-flex), main .tl-dr a, main td a {
+  text-decoration-line: underline;
+  text-decoration-color: hsl(var(--primary) / 0.5);
+  text-underline-offset: 3px;
+}
+main p a:hover, main td a:hover { text-decoration-color: currentColor; }
+
+/* Source lists: at least 24px per link (WCAG 2.5.8). */
+main ul.space-y-1 > li > a { display: inline-block; padding-block: 0.25rem; }
+
+main { scroll-margin-top: 4rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

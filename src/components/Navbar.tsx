@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { m as motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -13,98 +12,68 @@ const navItems = [
   { label: "Articles", href: "/articles/" },
   { label: "Tutorials", href: "/tutorials/" },
   { label: "Glossary", href: "/glossary/" },
-  { label: "Pro Bundle", href: "/pro-bundle/", highlight: true },
 ];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <motion.nav
-      // Visible in the server-rendered first paint; no slide-in after hydration.
-      initial={false}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 right-0 z-50 glass-strong"
-    >
-      <div className="container mx-auto flex items-center justify-between h-16 px-6">
-        <Link to="/" className="flex items-center gap-2.5">
-          <img src={logoIcon} alt="OpenClaw Skills Hub logo" className="w-8 h-8 rounded-lg" />
-          <span className="text-lg font-bold text-foreground">
-            Claw<span className="text-primary">Skills</span>
+    <nav aria-label="Main" className="fixed left-0 right-0 top-0 z-50 border-b border-border bg-background/90 backdrop-blur-lg">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
+      <div className="container mx-auto flex h-16 items-center justify-between gap-6 px-4 sm:px-6">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5">
+          <img src={logoIcon} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
+          <span className="whitespace-nowrap text-base font-bold tracking-tight text-foreground">
+            OpenClaw <span className="text-primary">Skills Hub</span>
           </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-6 lg:flex xl:gap-8">
           {navItems.map((item) => (
-            <Link
-              key={item.label}
-              to={item.href}
-              className={`text-sm transition-colors duration-200 ${
-                item.highlight
-                  ? "text-primary font-semibold hover:text-primary/80"
-                  : "text-muted-foreground hover:text-primary"
-              }`}
-            >
+            <Link key={item.href} to={item.href} className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
               {item.label}
-              {item.highlight && <span className="ml-1 text-xs">🔥</span>}
             </Link>
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <CommandPalette />
-          <Link to="/skills/">
-            <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium">
-              Explore Skills
-            </Button>
-          </Link>
+          <Button asChild size="sm" className="hidden font-semibold lg:inline-flex">
+            <Link to="/pro-bundle/">Safety Kit</Link>
+          </Button>
+          <button
+            type="button"
+            className="-mr-2 p-2 text-muted-foreground lg:hidden"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+          </button>
         </div>
-
-        <button
-          type="button"
-          className="md:hidden text-muted-foreground p-2 -m-2"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-nav"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
-        </button>
       </div>
 
       {isOpen && (
-        <motion.div
-          id="mobile-nav"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          className="md:hidden glass-strong border-t border-border"
-        >
-          <div className="px-6 py-4 flex flex-col gap-3">
+        <div id="mobile-nav" className="border-t border-border bg-background px-4 pb-6 pt-2 sm:px-6 lg:hidden">
+          <ul className="divide-y divide-border">
             {navItems.map((item) => (
-              <Link
-                key={item.label}
-                to={item.href}
-                className={`text-sm py-2 ${
-                  item.highlight
-                    ? "text-primary font-semibold"
-                    : "text-muted-foreground hover:text-primary"
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.label}
-                {item.highlight && <span className="ml-1 text-xs">🔥</span>}
-              </Link>
+              <li key={item.href}>
+                <Link to={item.href} className="block py-3 text-base text-foreground" onClick={() => setIsOpen(false)}>{item.label}</Link>
+              </li>
             ))}
-            <Link to="/skills/" onClick={() => setIsOpen(false)}>
-              <Button size="sm" className="bg-primary text-primary-foreground mt-2 w-full">
-                Explore Skills
-              </Button>
-            </Link>
-          </div>
-        </motion.div>
+          </ul>
+          <Button asChild className="mt-4 w-full font-semibold">
+            <Link to="/pro-bundle/" onClick={() => setIsOpen(false)}>Safety Kit</Link>
+          </Button>
+        </div>
       )}
-    </motion.nav>
+    </nav>
   );
 };
 

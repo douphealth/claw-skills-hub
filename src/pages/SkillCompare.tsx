@@ -64,6 +64,7 @@ const SkillCompare = () => {
     <div className="min-h-screen bg-background">
       <SEOHead title={title} description={desc} canonical="https://openclaw-skillshub.com/skills/compare/" jsonLd={bJsonLd} />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-15" />
@@ -156,6 +157,8 @@ const SkillCompare = () => {
           </div>
         </section>
       ) : null}
+
+      </main>
 
       <Footer />
     </div>

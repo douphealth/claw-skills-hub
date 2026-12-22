@@ -42,6 +42,7 @@ const ArticlesIndex = () => {
         jsonLd={[bJsonLd, listJsonLd, pageJsonLd]}
       />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-15" />
@@ -114,6 +115,8 @@ const ArticlesIndex = () => {
           </div>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

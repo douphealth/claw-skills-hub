@@ -1,9 +1,16 @@
 import { useState } from "react";
-import { m as motion } from "framer-motion";
-import { Mail, Zap, CheckCircle, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+
+// Describes the form to AI agents in the browser (declarative WebMCP). An agent may fill it in; without
+// `toolautosubmit` the visitor still has to press Subscribe.
+const agentForm = {
+  toolname: "subscribe_starter_series",
+  tooldescription: "Fill in the sign-up form for the free four-part OpenClaw skills email series. The visitor reviews and submits it.",
+};
+const agentEmail = { toolparamdescription: "The visitor's own email address, only if they gave it for this purpose." };
 
 const NewsletterSection = () => {
   const [email, setEmail] = useState("");
@@ -49,79 +56,47 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section id="newsletter" className="relative py-32">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative glass rounded-3xl p-10 md:p-16 text-center overflow-hidden max-w-4xl mx-auto"
-        >
-          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full bg-glow opacity-[0.06] blur-[100px]" />
-
-          <div className="relative z-10">
-            <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
-              {status === "success" ? (
-                <CheckCircle className="w-7 h-7 text-green-500" />
-              ) : (
-                <Zap className="w-7 h-7 text-primary" />
-              )}
-            </div>
-
-            {status === "success" ? (
-              <>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-                  You're almost in! 🎉
-                </h2>
-                <p className="text-muted-foreground text-lg max-w-lg mx-auto">
-                  Check your inbox and click the confirmation link. Once confirmed, you'll receive the four-part OpenClaw skills starter series.
-                </p>
-              </>
-            ) : (
-              <>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-                  OpenClaw Skills Starter Series
-                </h2>
-                <p className="text-muted-foreground text-lg mb-8 max-w-lg mx-auto">
-                  Get four concise emails covering skill discovery, security checks, practical workflows, and essential resources.
-                </p>
-
-                <form
-                  onSubmit={handleSubmit}
-                  className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-                >
-                  <div className="relative flex-1">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                    <Input
-                      type="email"
-                      placeholder="your@email.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      disabled={status === "loading"}
-                      className="pl-10 bg-secondary border-border h-11 text-foreground placeholder:text-muted-foreground"
-                    />
-                  </div>
-                  <Button
-                    type="submit"
-                    disabled={status === "loading"}
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold h-11 px-6"
-                  >
-                    {status === "loading" ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      "Subscribe"
-                    )}
-                  </Button>
-                </form>
-
-                <p className="text-xs text-muted-foreground mt-4">
-                  Free forever. Unsubscribe anytime. No spam.
-                </p>
-              </>
-            )}
+    <section id="newsletter" className="border-t border-border bg-card/40 py-16 sm:py-24" aria-labelledby="newsletter-heading">
+      <div className="container mx-auto grid items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16" aria-live="polite">
+        {status === "success" ? (
+          <div>
+            <h2 id="newsletter-heading" className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">Check your inbox</h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
+              Click the confirmation link in the email we just sent. After that you'll receive the four-part OpenClaw skills starter series.
+            </p>
           </div>
-        </motion.div>
+        ) : (
+          <>
+            <div>
+              <h2 id="newsletter-heading" className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">OpenClaw Skills Starter Series</h2>
+              <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
+                Four short emails on finding skills, checking them, using them in real work, and the resources worth keeping.
+              </p>
+            </div>
+            <form onSubmit={handleSubmit} {...agentForm}>
+              <label htmlFor="newsletter-email" className="mb-2 block text-sm font-medium text-foreground">Email address</label>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Input
+                  id="newsletter-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  disabled={status === "loading"}
+                  className="h-12 flex-1 border-border bg-background text-base text-foreground placeholder:text-muted-foreground"
+                  {...agentEmail}
+                />
+                <Button type="submit" disabled={status === "loading"} className="h-12 min-w-32 px-7 text-base font-semibold">
+                  {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" aria-label="Subscribing" /> : "Subscribe"}
+                </Button>
+              </div>
+              <p className="mt-3 text-sm text-muted-foreground">Free. We email a confirmation link first; unsubscribe at any time.</p>
+            </form>
+          </>
+        )}
       </div>
     </section>
   );

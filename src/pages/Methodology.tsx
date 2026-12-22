@@ -85,6 +85,7 @@ const Methodology = () => {
         jsonLd={jsonLd}
       />
       <Navbar />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-20" />
@@ -164,6 +165,7 @@ const Methodology = () => {
       </div>
 
       <NewsletterSection />
+      </main>
       <Footer />
     </div>
   );

@@ -7,6 +7,7 @@ const Terms = () => {
     <div className="min-h-screen bg-background">
       <SEOHead title="Terms of Use" description="OpenClaw Skills Hub terms of use. Rules and guidelines for using the OpenClaw skills directory." canonical="https://openclaw-skillshub.com/terms/" />
       <Navbar />
+      <main id="main-content">
       <section className="pt-28 pb-16">
         <div className="container mx-auto px-6 max-w-3xl">
           <h1 className="text-4xl font-bold text-foreground mb-8">Terms of Use</h1>
@@ -41,6 +42,7 @@ const Terms = () => {
           </div>
         </div>
       </section>
+      </main>
       <Footer />
     </div>
   );

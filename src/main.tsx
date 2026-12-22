@@ -37,6 +37,13 @@ window.addEventListener("unhandledrejection", (event) => {
 
 window.sessionStorage.removeItem(CHUNK_RELOAD_FLAG);
 
+// AI agents in the browser (WebMCP): offer the site's read-only tools where the browser supports them.
+const { modelContext } = document as Document & { modelContext?: Parameters<typeof import("./agent/webmcp").registerWebMcpTools>[0] };
+if (modelContext) {
+  const ready = import("./agent/webmcp").then((m) => m.registerWebMcpTools(modelContext)).catch(() => undefined);
+  modelContext.waitForToolsUntil?.(ready);
+}
+
 const root = document.getElementById("root")!;
 if (root.hasAttribute("data-ssr")) {
   // The page was rendered by React at build time (scripts/ssr-inject.mjs) and is already on screen.

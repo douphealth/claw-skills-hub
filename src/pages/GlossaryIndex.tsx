@@ -25,6 +25,7 @@ const GlossaryIndex = () => {
         jsonLd={bJsonLd}
       />
       <Navbar />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="relative pt-28 pb-16 overflow-hidden">
@@ -90,6 +91,8 @@ const GlossaryIndex = () => {
           </div>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>
