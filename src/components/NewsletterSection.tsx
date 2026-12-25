@@ -51,7 +51,9 @@ const NewsletterSection = () => {
       toast.success(data.message || "Check your inbox!");
     } catch (err) {
       setStatus("idle");
-      toast.error(err instanceof Error ? err.message : "Something went wrong. Try again.");
+      // Only our own errors have words for a visitor; "Failed to fetch" does not.
+      toast.error(err instanceof Error && err.name === "Error" ? err.message
+        : err instanceof SyntaxError ? "Something went wrong. Try again." : "No connection. Check your internet and try again.");
     }
   };
 

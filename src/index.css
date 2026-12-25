@@ -209,6 +209,28 @@ main p a:hover, main td a:hover { text-decoration-color: currentColor; }
 main ul.space-y-1 > li > a { display: inline-block; padding-block: 0.25rem; }
 
 main { scroll-margin-top: 4rem; }
+
+/* On a small screen the assistant's round button lay on the page's own first button ("Browse skills"). */
+@media (max-width: 639px), (max-height: 480px) {
+  .assistant-button[data-at-top="true"] { display: none; }
+}
+
+/* Touch screens: 44px to hit, and 16px letters in fields, or an iPhone zooms in. A mouse keeps the dense look. */
+@media (pointer: coarse) {
+  :root :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { min-height: 44px; font-size: 16px; }
+  :root :is(nav, main, [role="dialog"]) button, main a.inline-flex.whitespace-nowrap, nav a.flex { min-height: 44px; }
+  :root button:has(> svg:only-child) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
+  nav > div button { min-width: 44px; justify-content: center; }
+  [aria-labelledby="documented"] a.font-semibold { padding-block: 12px; margin-block: -12px; }
+  [aria-labelledby="article-sources"] a { display: inline-block; padding-block: 11px; }
+  main summary:not(.flex) { padding-block: 10px; }
+  main :is(a.block.py-1, a.block.py-0\.5) { padding-block: 10px; }
+  main a.inline-flex:not(.whitespace-nowrap), main nav li a, main ul.space-y-1 > li > a { padding-block: 12px; }
+  main nav li a { display: inline-block; }
+  nav[aria-label="breadcrumb"] a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  footer ul.space-y-2 > li { margin-block: 0 !important; }
+  footer :is(nav li a, span > a, .gap-4 > a) { display: inline-block; padding-block: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

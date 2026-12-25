@@ -8,7 +8,7 @@ const Footer = () => {
   const topCategories = categories.slice(0, 5);
 
   return (
-    <footer className="border-t border-border py-10 sm:py-12">
+    <footer /* pb-24: room for the round assistant button, which lay on "Privacy" and "Terms" */ className="border-t border-border pb-24 pt-10 sm:pt-12">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-10">
           <div className="col-span-2 md:col-span-1">

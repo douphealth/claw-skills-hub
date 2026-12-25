@@ -162,13 +162,13 @@ const Versions = () => {
       <section className="pb-12" aria-labelledby="commands">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
           <h2 id="commands" className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2"><Terminal className="w-5 h-5 text-primary" /> Check, update or pin your version</h2>
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {commands.map((c) => (
               <div key={c.task}>
                 <p className="text-xs font-semibold text-muted-foreground mb-1.5">{c.task}</p>
                 <div className="flex items-center gap-2 rounded-lg bg-background/70 border border-border p-3">
                   <code className="font-mono text-xs sm:text-sm text-foreground flex-1 overflow-x-auto whitespace-nowrap">{c.cmd}</code>
-                  <button onClick={() => copy(c.cmd)} aria-label={`Copy command: ${c.cmd}`} className="text-muted-foreground hover:text-foreground shrink-0">
+                  <button onClick={() => copy(c.cmd)} aria-label={`Copy command: ${c.cmd}`} className="-my-3 -mr-3 p-3.5 text-muted-foreground hover:text-foreground shrink-0">
                     {copied === c.cmd ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>

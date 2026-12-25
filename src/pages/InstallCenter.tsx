@@ -39,7 +39,7 @@ const CommandLine = ({ cmd, copied, onCopy }: { cmd: string; copied: boolean; on
     <code className="font-mono text-xs sm:text-sm text-foreground flex-1 overflow-x-auto whitespace-nowrap">{cmd}</code>
     <button
       onClick={() => onCopy(cmd)}
-      className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
+      className="-my-3 -mr-3 p-3.5 text-muted-foreground hover:text-foreground transition-colors shrink-0"
       aria-label={`Copy command: ${cmd}`}
     >
       {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
@@ -248,7 +248,7 @@ const InstallCenter = () => {
           </div>
 
           <h3 className="text-lg font-semibold text-foreground mt-8 mb-3">Update, list and remove skills</h3>
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {guide.lifecycle.map((item) => (
               <div key={item.task}>
                 <p className="text-xs font-semibold text-muted-foreground mb-1.5">{item.task}</p>
@@ -287,7 +287,7 @@ const InstallCenter = () => {
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
           <h2 id="documented" className="text-2xl font-bold text-foreground mb-2">Install commands for documented skills</h2>
           <p className="text-muted-foreground mb-5 text-sm">Most-downloaded publisher on ClawHub for each name. Check the skill page for the other publishers before you pick one.</p>
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {documentedSkills.map(({ skill, top, owners }) => {
               const cmd = installCommand(top.owner, skill.slug);
               return (
