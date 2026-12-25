@@ -120,6 +120,7 @@ const SkillsDirectory = () => {
             {filtered.map((skill, i) => (
               <motion.div
                 key={skill.slug}
+                className="min-w-0"
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(i * 0.03, 0.3) }}

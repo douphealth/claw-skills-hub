@@ -14,6 +14,15 @@ import checkedSkills from "@/data/generated/checkedSkills.json";
 import articles from "@/data/generated/articleIndex.json";
 import tutorials from "@/data/generated/tutorialIndex.json";
 import { skillPath } from "@/lib/routeUrls";
+import { searchFilter } from "@/lib/searchFilter";
+
+/** Pages that are neither a skill nor an article. The words are what people type to find them. */
+const GUIDES = [
+  { path: "/install/", title: "Install OpenClaw skills from ClawHub", words: ["command not found", "clawhub", "cli", "npm", "error", "fix", "setup"] },
+  { path: "/versions/", title: "OpenClaw versions and release history", words: ["update", "latest", "release", "beta", "changelog", "upgrade"] },
+  { path: "/skills/compare/", title: "Compare two skills", words: ["versus", "vs", "difference"] },
+  { path: "/glossary/", title: "Glossary", words: ["meaning", "definition", "what is", "terms"] },
+];
 
 interface Props {
   open: boolean;
@@ -34,10 +43,24 @@ const CommandPaletteDialog = ({ open, setOpen }: Props) => {
 
   return (
     
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog open={open} onOpenChange={setOpen} filter={searchFilter} title="Search skills, articles and tutorials">
         <CommandInput placeholder="Search skills, articles, tutorials…" />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty className="px-4 py-6 text-center text-sm">
+            <p>Nothing found. Try one word, such as “gmail” or “install”.</p>
+            <p className="mt-2 text-muted-foreground">We cover a small part of ClawHub. To search every skill: <code>openclaw skills search "word"</code></p>
+          </CommandEmpty>
+
+          <CommandGroup heading="Guides">
+            {GUIDES.map((guide) => (
+              <CommandItem key={guide.path} value={guide.title} keywords={guide.words} onSelect={() => go(guide.path)}>
+                <BookOpen className="mr-2 h-4 w-4 text-primary" />
+                <span>{guide.title}</span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+
+          <CommandSeparator />
 
           <CommandGroup heading="Skills">
             {topSkills.map((skill) => (
