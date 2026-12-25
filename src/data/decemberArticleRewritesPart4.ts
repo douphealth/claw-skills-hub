@@ -65,7 +65,7 @@ export const decemberArticleRewritesPart4: Record<string, ArticleRewrite> = {
       },
       {
         heading: "Step 5: keep it cheap in the prompt",
-        content: "Every eligible skill is listed in each session's system prompt: about 97 characters of overhead plus its `name`, `description` and location. The whole block is capped by `skills.limits.maxSkillsPromptChars`; past the cap, descriptions are shortened or dropped. A sharp one-line description is the single biggest lever for both cost and correct triggering: say what the skill does and when to use it, as in the template above.\n\nKeep long reference material in separate files and point to it with `{baseDir}`, so the agent reads it only when the skill runs. [[How to write a SKILL.md|/articles/how-to-write-skill-md/]] covers instruction style in more depth.",
+        content: "Every eligible skill is listed in each session's system prompt: about 97 characters of overhead plus its `name`, `description` and location. The whole block is capped by `skills.limits.maxSkillsPromptChars`; past the cap, descriptions are shortened or dropped. A sharp one-line description helps with both cost and correct triggering: say what the skill does and when to use it, as in the template above.\n\nKeep long reference material in separate files and point to it with `{baseDir}`, so the agent reads it only when the skill runs. [[How to write a SKILL.md|/articles/how-to-write-skill-md/]] covers instruction style in more depth.",
       },
       {
         heading: "Step 6: publish to ClawHub",

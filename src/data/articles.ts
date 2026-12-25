@@ -860,7 +860,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Using MCP and Skills Together",
-        content: "The most powerful OpenClaw setups combine both. A common pattern:\n\n1. **MCP servers** provide the low-level tools: database queries, API calls, file operations.\n2. **Skills** provide the high-level orchestration: when to call which tool, how to process results, and how to handle errors.\n\nExample: An MCP server exposes tools for querying your PostgreSQL database. A skill defines a 'Sales Report Generator' workflow that uses the database tools to pull data, the [[GPT Prompt Chainer|/skills/ai-llms/gpt-prompt-chainer]] to analyze trends, and the [[PDF Generator|/skills/browser-automation/pdf-generator]] to create a formatted report.\n\nFor more on building custom skills that leverage MCP servers, see our [[skill creation guide|/articles/how-to-create-openclaw-skills]]."
+        content: "You can combine both. A common pattern:\n\n1. **MCP servers** provide the low-level tools: database queries, API calls, file operations.\n2. **Skills** provide the high-level orchestration: when to call which tool, how to process results, and how to handle errors.\n\nExample: An MCP server exposes tools for querying your PostgreSQL database. A skill defines a 'Sales Report Generator' workflow that uses the database tools to pull data, the [[GPT Prompt Chainer|/skills/ai-llms/gpt-prompt-chainer]] to analyze trends, and the [[PDF Generator|/skills/browser-automation/pdf-generator]] to create a formatted report.\n\nFor more on building custom skills that leverage MCP servers, see our [[skill creation guide|/articles/how-to-create-openclaw-skills]]."
       },
       {
         heading: "Security Comparison: MCP vs Skills",
@@ -926,51 +926,113 @@ export const articles: Article[] = [
     slug: "best-openclaw-alternatives",
     title: "Best OpenClaw Alternatives in 2026: 17 Autonomous AI Agents Compared",
     metaTitle: "Best OpenClaw Alternatives (2026) — 17 AI Agents Compared",
-    metaDescription: "The definitive comparison of 17 OpenClaw alternatives for 2026. Side-by-side analysis of NanoClaw, Moltworker, Nanobot, memU, AutoGPT-Next, CrewAI, and more — covering hosting, security, memory, MCP support, and pricing.",
+    metaDescription: "17 OpenClaw alternatives and add-ons for 2026: what each one is, its licence and its GitHub stars on 25 December 2026, from the projects’ own pages.",
     tag: "Comparison",
-    readTime: "28 min read",
+    readTime: "8 min read",
     publishedDate: "2026-03-10",
     updatedDate: "2026-12-25",
-    heroDescription: "OpenClaw isn't the only autonomous AI agent in town anymore. NanoClaw leads on security, Moltworker runs serverless on Cloudflare, Nanobot is a smaller agent written in Python, and memU remembers everything. This pillar guide evaluates all 17 viable alternatives through the lens of skill compatibility, tool ecosystems, extensibility, and real-world production readiness.",
-    sections: [
-      {
-        heading: "Why You're Searching for OpenClaw Alternatives",
-        content: "OpenClaw is the most popular autonomous AI agent framework in 2026, with **150,000+ GitHub stars** and a skill ecosystem of **5,700+ installable tools**. But popularity doesn't mean it's the right choice for every team.\n\nThree forces are driving the alternatives conversation right now:\n\n**1. Security anxiety.** Recent reports of [[malicious skills in the OpenClaw registry|/articles/openclaw-skills-security]] have made teams question whether a 430,000-line codebase with community-contributed skills is the right foundation for production workloads that touch sensitive data.\n\n**2. Architecture preferences.** Some teams want cloud-native serverless agents (Moltworker), some want a smaller local agent (Nanobot), and some want proactive agents that don't wait for prompts (memU). OpenClaw's monolithic architecture doesn't fit every deployment model.\n\n**3. Cost pressure.** Running OpenClaw on a VPS with GPT-5 for every task gets expensive fast. Alternatives like NanoClaw offer smarter model routing, while Moltworker eliminates server costs entirely with Cloudflare Workers.\n\nThis guide evaluates every serious alternative through the lens that matters most to our audience: **skill compatibility, tool ecosystems, extensibility, and production safety**."
-      },
-      {
-        heading: "Master Comparison Table: 17 Autonomous AI Agents at a Glance",
-        content: "**Hosting model** — Where the agent runs: local machine, cloud VPS, serverless (Cloudflare/AWS), or hybrid.\n\n**Security model** — How the agent isolates itself: Docker containers, V8 isolates, gVisor sandboxes, permission-based, or none.\n\n**Memory system** — How the agent remembers across sessions: file-based, vector DB, semantic memory, episodic/proactive, or none.\n\n**MCP/Tool support** — Whether the agent supports the Model Context Protocol and how many tools/skills it can access.\n\n**Skill ecosystem size** — The number of installable extensions, plugins, or skills available.\n\n**Best use case** — The primary scenario where each agent excels.\n\n**Pricing** — Open-source (free), freemium, or paid. API costs are separate.\n\nThe top 5 alternatives by overall score:\n\n**1. NanoClaw** — Security-first, Docker-sandboxed, 1,200+ community skills, best for enterprise teams.\n**2. Moltworker** — Cloudflare Workers-native, zero-VPS, best for serverless-first teams.\n**3. Nanobot** — Smaller, written in Python, with MCP support, best for developers who want to change the agent itself.\n**4. memU** — Proactive memory with episodic + semantic recall, best for long-running personal agents.\n**5. CrewAI** — Multi-agent orchestration with role-based teams, best for complex workflow automation.\n\nFor a deeper architectural comparison of tools and skills, see our [[Tools vs Skills explainer|/articles/openclaw-tools-vs-skills]]."
-      },
-      {
-        heading: "Tier 1 Alternatives: Production-Ready Replacements",
-        content: "**NanoClaw** is the most direct OpenClaw competitor. Built by a security-focused team, it runs every skill inside a Docker container with network isolation by default. The permission model is explicit: skills must declare filesystem, network, and API access in a manifest.json, and the user approves before execution. With 1,200+ community skills and growing, NanoClaw's ecosystem is the largest outside OpenClaw itself. Read our full [[NanoClaw vs OpenClaw comparison|/articles/openclaw-vs-nanoclaw]].\n\n**Moltworker** takes a completely different approach: serverless-first. Your agent runs on Cloudflare Workers, which means zero server management, automatic scaling, and sub-50ms cold starts. The tradeoff is that local file access is limited and long-running tasks need Durable Objects. For teams already on Cloudflare, it's a natural fit. See our [[Moltworker deep-dive|/articles/openclaw-vs-moltworker]].\n\n**Nanobot** is an open-source agent written in Python, for developers who want a smaller project than OpenClaw. It supports MCP servers, chat apps and sub-agents, and it can install skills from ClawHub. Full comparison: [[Nanobot vs OpenClaw|/articles/openclaw-vs-nanobot]].\n\n**memU** differentiates on memory. While OpenClaw stores conversation history in flat files, memU uses a three-tier memory architecture: episodic (what happened), semantic (what it means), and proactive (what to do next). This makes memU uniquely suited for long-running personal agents that improve over time. Details in our [[memU comparison|/articles/openclaw-vs-memu]]."
-      },
-      {
-        heading: "Tier 2 Alternatives: Specialized Agents",
-        content: "**CrewAI** — Multi-agent orchestration framework. Define agent teams with roles, goals, and backstories. Agents collaborate, delegate, and review each other's work. Best for complex business workflows that require multiple specialized agents working together. Python-native.\n\n**OpenDevin** — Developer-focused agent that can write, test, and deploy code autonomously. Runs in a sandboxed Ubuntu container with full terminal access. Best for AI-powered software development with real execution.\n\n**AutoGPT-Next** — The successor to the original AutoGPT. Improved planning, better cost control, and a visual workflow builder. Still autonomous-first, but with more guardrails than the original. Best for teams familiar with the AutoGPT ecosystem.\n\n**Agent S3** — Emerging framework focused on structured reasoning and step-by-step execution. Uses a state machine architecture that makes agent behavior predictable and debuggable. Best for teams that need deterministic, auditable agent workflows.\n\n**Claude Computer Use** — Anthropic's native computer-use agent. No framework needed — Claude directly controls a virtual desktop. Best for tasks that require interacting with real desktop applications (not just APIs).\n\n**Devin** — The 'AI software engineer' by Cognition. Full IDE, terminal, and browser in a cloud sandbox. Best for autonomous software development tasks with minimal human oversight."
-      },
-      {
-        heading: "Tier 3 Alternatives: Niche & Emerging Agents",
-        content: "**Aider** — AI pair-programming agent focused specifically on code editing. Works with your local git repo, understands your codebase structure, and makes surgical code changes. Not a general-purpose agent, but unmatched for code modification tasks.\n\n**Bolt.new** — Browser-based full-stack app builder. No local setup required. Best for rapid prototyping and MVP development, not for ongoing agent automation.\n\n**Cursor Agent** — IDE-integrated agent that operates within the Cursor code editor. Deep understanding of your project context. Best for developers who want AI assistance embedded in their editor workflow.\n\n**Cline** — Autonomous coding agent that runs in VS Code. Can create files, run terminal commands, and use the browser. Similar to OpenClaw but scoped to development tasks.\n\n**SWE-Agent** — Princeton's research agent for software engineering. Designed specifically for resolving GitHub issues autonomously. Academic origin but increasingly production-capable.\n\n**Taskade AI Agents** — SaaS-based agent platform with visual workflow builder. No code required. Best for non-technical teams wanting agent automation through a GUI.\n\n**GitHub Copilot Workspace** — GitHub's integrated agent for issue-to-PR workflows. Reads the issue, proposes a plan, writes code, and opens a PR. Best for teams deeply embedded in the GitHub ecosystem."
-      },
-      {
-        heading: "How to Choose: Decision Framework",
-        content: "**Choose OpenClaw if:** You want the largest skill ecosystem (5,700+), active community, and don't mind managing security yourself. Best for teams willing to invest in [[security hardening|/articles/openclaw-skills-security]].\n\n**Choose NanoClaw if:** Security is your #1 concern. Docker-sandboxed skills, explicit permissions, and a security-audited core. Growing ecosystem. See our [[setup guide|/articles/openclaw-setup-guide-2026]] for migration tips.\n\n**Choose Moltworker if:** You're cloud-native and want zero server management. Cloudflare Workers deployment, auto-scaling, no VPS costs.\n\n**Choose Nanobot if:** You're a developer who values simplicity, prefers Python, and wants to change the agent itself.\n\n**Choose memU if:** You're building a long-running personal agent that needs to remember context across days, weeks, and months.\n\n**Choose CrewAI if:** You need multi-agent teams with role specialization and structured collaboration.\n\n**Add Paperclip if:** You want to keep OpenClaw and coordinate several agents. It is a control plane, not a replacement: see [[Paperclip vs OpenClaw|/articles/paperclip-vs-openclaw]].\n\n**Choose a coding-specific agent (Devin, OpenDevin, Aider, Cline) if:** Your primary use case is autonomous software development.\n\nFor a deeper dive into how OpenClaw's architecture compares at the skill/tool level, read our [[Tools vs Skills explainer|/articles/openclaw-tools-vs-skills]]. For use-case-specific recommendations, see [[Best Skills by Use Case|/articles/best-openclaw-skills-by-use-case]]."
-      },
-      {
-        heading: "FAQ: OpenClaw Alternatives",
-        content: "**What is the safest OpenClaw alternative?**\nNanoClaw is currently the most security-focused alternative, with Docker container isolation for every skill, explicit permission manifests, and a security-audited core. For hardening OpenClaw itself, see our [[security guide|/articles/openclaw-skills-security]].\n\n**Can I use my OpenClaw skills with other agents?**\nSkills that use the Model Context Protocol (MCP) standard can often work across agents. Nanobot supports MCP servers and can also install skills from ClawHub, and NanoClaw supports MCP adapters. However, a skill that calls OpenClaw-only commands or settings can still fail in another agent. See our [[MCP vs Skills comparison|/articles/openclaw-mcp-vs-skills]].\n\n**Which alternative has the best free tier?**\nAll 17 agents listed here are open-source and free to self-host. The costs come from LLM API usage (GPT-5, Claude 4, etc.) and hosting. Moltworker is the cheapest to run because Cloudflare Workers has a generous free tier.\n\n**Is OpenClaw still worth using in 2026?**\nAbsolutely — for the right use cases. OpenClaw has the largest ecosystem, most active community, and broadest skill coverage. The key is implementing proper [[security practices|/articles/openclaw-skills-security]] and choosing [[verified skills|/skills]].\n\n**How do I migrate from OpenClaw to NanoClaw?**\nNanoClaw provides a migration CLI that converts SKILL.md files to its manifest.json format. Most skills require minimal changes. The primary adjustment is adding explicit permission declarations."
-      },
-    ],
-    skills: [
-      { name: "Deep Research", slug: "deep-research", description: "Multi-source research with synthesis and citations.", installCmd: "npx clawhub@latest install deep-research", whyPicked: "The #1 skill for evaluating AI agents. Use Deep Research to compare frameworks, read documentation, and synthesize findings automatically.", rating: 4.9 },
-      { name: "Code Reviewer", slug: "code-reviewer", description: "AI-powered code review with security scanning.", installCmd: "npx clawhub@latest install code-reviewer", whyPicked: "Evaluate the source code of any alternative agent. Code Reviewer can analyze repositories for security patterns, code quality, and architectural decisions.", rating: 4.8 },
-      { name: "Browser Pilot", slug: "browser-pilot", description: "Visual browser automation for any website.", installCmd: "npx clawhub@latest install browser-pilot", whyPicked: "Test any alternative agent's web-based demos and documentation automatically. Navigate, screenshot, and extract information from competitor sites.", rating: 4.8 },
-    ],
+    heroDescription: "OpenClaw is not the only AI agent. NanoClaw runs each agent in its own container, Nanobot is a smaller agent written in Python, Moltworker runs OpenClaw itself on Cloudflare, and memU adds memory to an agent that you already use. This guide says what each of 17 projects is, and which kind fits which job.",
     videos: [
       { id: "8HqeY5v0ohM", title: "AutoGen vs CrewAI vs LangGraph — Best AI Agent Framework In 2025" },
       { id: "JFYG4mKPE6s", title: "LangGraph vs LangChain vs AutoGen vs CrewAI: Which Framework to Choose?" },
     ],
+    sections: [
+      {
+        heading: "Why You're Searching for OpenClaw Alternatives",
+        content: "OpenClaw had about **397,000 GitHub stars** on 25 December 2026, more than any other project in the table below. Stars show interest, not quality, and a popular project is not the right one for every job. There are three good reasons to look further.\n\n**1. Security.** On 2 February 2026 VirusTotal reported that hundreds of OpenClaw skills showed malicious characteristics ([[VirusTotal|https://blog.virustotal.com/2026/02/from-automation-to-infection-how.html]]). ClawHub now scans every published skill, but OpenClaw’s own sandbox stays off until you turn it on. Our [[OpenClaw security guide|/articles/openclaw-security-guide/]] shows the settings.\n\n**2. Size and language.** Some people want a smaller agent that they can read and change themselves, or one written in Python.\n\n**3. The kind of work.** If the agent should only write code, a coding agent can fit better than a general assistant.\n\nWe read each project’s own pages for this guide. We have not run the 17 projects against each other, so the order is not a ranking.",
+      },
+      {
+        heading: "Master Comparison Table: 17 AI Agents at a Glance",
+        content: "The star counts and licences come from GitHub. For a commercial product, look at its own site for the current plans and prices.",
+        table: {
+          caption: "OpenClaw and the 17 projects in this guide, 25 December 2026",
+          headers: ["Project","What it is","Licence","GitHub stars"],
+          rows: [
+            ["OpenClaw, for comparison","Self-hosted assistant with chat apps, skills and plugins","MIT","About 397,000"],
+            ["NanoClaw","Self-hosted assistant that runs each agent in its own container","MIT","About 31,000"],
+            ["Nanobot","Smaller self-hosted agent written in Python","MIT","About 51,000"],
+            ["Moltworker","OpenClaw itself, packaged for Cloudflare (proof of concept)","Apache 2.0","About 9,900"],
+            ["memU","Memory add-on for agents, OpenClaw included","Apache 2.0","About 14,700"],
+            ["CrewAI","Python framework for teams of agents","MIT","About 62,000"],
+            ["OpenHands (formerly OpenDevin)","Self-hosted control center for coding agents","MIT","About 96,000"],
+            ["AutoGPT","Platform for agents and workflows, hosted or self-hosted","Polyform Shield for the platform, MIT for the rest","About 189,000"],
+            ["Agent S","Agent that uses a computer’s screen, mouse and keyboard","Apache 2.0","About 13,000"],
+            ["Claude computer use","Tool in the Claude API that controls a desktop","Commercial","Not compared"],
+            ["Devin","Software engineering agent by Cognition","Commercial","Not compared"],
+            ["Aider","Pair programming in the terminal","Apache 2.0","About 51,000"],
+            ["Cline","Coding agent for the editor, terminal and desktop","Apache 2.0","About 72,000"],
+            ["SWE-agent","Research agent that tries to fix GitHub issues","MIT","About 21,000"],
+            ["Cursor","Code editor with a built-in coding agent","Commercial","Not compared"],
+            ["Bolt.new","Website and app builder in the browser","Commercial","Not compared"],
+            ["Taskade","Team workspace with its own AI agents","Commercial","Not compared"],
+            ["GitHub Copilot","Coding help and agent tasks on GitHub","Commercial","Not compared"],
+          ],
+        },
+      },
+      {
+        heading: "Assistants You Host Yourself, and Two That Work With OpenClaw",
+        content: "**NanoClaw** is a self-hosted assistant for chat apps. Every active session gets its own Docker container, which sees only the folders that you allow, and API keys stay outside it. Its author built it as a smaller project than OpenClaw that one person can understand. Full comparison: [[OpenClaw vs NanoClaw|/articles/openclaw-vs-nanoclaw/]].\n\n**Nanobot** is an open-source agent written in Python, for developers who want a smaller project than OpenClaw. It supports MCP servers, chat apps and sub-agents, and it can install skills from ClawHub. Full comparison: [[OpenClaw vs Nanobot|/articles/openclaw-vs-nanobot/]].\n\n**Moltworker** is not a different agent. It is Cloudflare’s project for running OpenClaw itself in a Cloudflare container. Its README calls it a proof of concept that is not officially supported. More: [[OpenClaw vs Moltworker|/articles/openclaw-vs-moltworker/]].\n\n**memU** is not an agent either. It gives the agents you already use a shared memory, and OpenClaw is one of the agents it supports. More: [[OpenClaw vs memU|/articles/openclaw-vs-memu/]].\n\n**CrewAI** is a Python framework. You write code that gives several agents their roles and tasks, so it suits a developer who builds an application, not someone who wants a ready assistant.",
+      },
+      {
+        heading: "Specialized Agents",
+        content: "**OpenHands** (formerly OpenDevin) is a self-hosted place to run coding agents and automations. It can run its own agent, Claude Code, Codex and others, on your computer or on a server.\n\n**AutoGPT** is now a platform with a visual builder for repeatable workflows. You can use the hosted version or run it on your own infrastructure. The original stand-alone AutoGPT is still in the repository under the name Classic.\n\n**Agent S** by Simular looks at the screen and works in ordinary desktop and web apps by clicking, typing and scrolling. It runs on macOS, Windows and Linux.\n\n**Claude computer use** is a tool in Anthropic’s API. It gives Claude screenshots, mouse and keyboard control of a desktop that you provide, so you need to write or run the program around it.\n\n**Devin** by Cognition is a commercial agent for software engineering. It works in the cloud or on your machine and prepares pull requests.",
+      },
+      {
+        heading: "Coding and App-Building Agents",
+        content: "**Aider** works in the terminal with your local git repository. It makes a map of the codebase and commits its changes, so you can review and undo them with git.\n\n**Cline** is an open-source coding agent for VS Code, JetBrains editors, the terminal and the desktop. It can create files, run commands and use a browser, and it asks for your approval.\n\n**SWE-agent** comes from researchers at Princeton and Stanford. Its maintainers now recommend their simpler project mini-SWE-agent instead.\n\n**Cursor** is a code editor with an agent that edits code and runs terminal commands.\n\n**Bolt.new** builds websites, apps and prototypes in the browser from a chat. It is for making an app, not for a permanent assistant.\n\n**Taskade** is a team workspace where you can set up your own agents with instructions, knowledge and commands.\n\n**GitHub Copilot** can answer questions about a repository, plan and make changes, and review pull requests on GitHub. An earlier version of this page listed Copilot Workspace, which was a separate GitHub experiment.",
+      },
+      {
+        heading: "How to Choose: Decision Framework",
+        content: "**Stay with OpenClaw if** you want one assistant in many chat apps, with phone and desktop apps and the skills on ClawHub. Turn on its sandbox first: see [[the security guide|/articles/openclaw-security-guide/]].\n\n**Choose NanoClaw if** you want every agent in a container from the first start, and you are comfortable changing the program with a coding agent.\n\n**Choose Nanobot if** you prefer Python and want to change the agent itself.\n\n**Choose Moltworker if** you want to try OpenClaw without a computer that is always on, and an experimental project is acceptable.\n\n**Add memU if** your current agent does its job, but you want several agents or devices to share one memory.\n\n**Choose CrewAI if** you are writing your own Python application with several agents.\n\n**Add Paperclip if** you want to keep OpenClaw and coordinate several agents. It is a control plane, not a replacement: see [[Paperclip vs OpenClaw|/articles/paperclip-vs-openclaw/]].\n\n**Choose a coding agent** (OpenHands, Aider, Cline, Devin, Cursor or Copilot) if software development is the only job.",
+      },
+      {
+        heading: "FAQ: OpenClaw Alternatives",
+        content: "**What is the safest OpenClaw alternative?**\nWe have not tested them against each other, so we do not name one. The defaults differ: NanoClaw puts every agent in a container from the start, while OpenClaw, Nanobot and Hermes Agent have a sandbox that you must turn on. With any of them, the risk depends on the folders, keys and chat accounts that you connect.\n\n**Can I use my OpenClaw skills with other agents?**\nOften, because several projects use the same SKILL.md format. Nanobot can install skills from ClawHub, NanoClaw’s documentation says that OpenClaw skills can be copied over, and Hermes Agent can import the skills that you made in OpenClaw. A skill that calls OpenClaw-only commands or settings can still fail elsewhere, and we have not tested individual skills. MCP servers are easier to move, because MCP is not tied to one agent. See [[MCP vs Skills|/articles/openclaw-mcp-vs-skills/]].\n\n**Which OpenClaw alternatives are free?**\nNanoClaw, Nanobot, CrewAI, OpenHands and SWE-agent use the MIT licence. Moltworker, memU, Agent S, Aider and Cline use Apache 2.0. The AutoGPT platform is free for personal and internal business use under its own licence. You still pay for the AI model and for any server or cloud container.\n\n**Is OpenClaw still worth using in 2026?**\nYes, if you want an assistant that you host yourself and reach through chat apps. It is under active development, and its code changed on the day we checked, 25 December 2026. Plan some time for its security settings, because the sandbox is off by default.\n\n**How do I move from OpenClaw to NanoClaw?**\nNanoClaw’s documentation describes a guided skill, `/migrate-from-openclaw`, that you run in Claude Code. It reads your OpenClaw folder and shows every change before it applies it. We have not run it, so make a copy of your `~/.openclaw` folder first.",
+      },
+    ],
+    guide: {
+      keyTakeaways: [
+        "OpenClaw had about 397,000 GitHub stars on 25 December 2026. Stars show interest, not quality.",
+        "NanoClaw and Nanobot are the two here that replace OpenClaw as a self-hosted assistant.",
+        "Moltworker runs OpenClaw itself on Cloudflare, and memU adds memory to it. Neither is a replacement.",
+        "If the agent should only write code, look at the coding agents instead.",
+        "We read the projects’ own pages. We did not test which one is safest or fastest.",
+      ],
+      decisionTitle: "Which kind of tool do you need?",
+      decisions: [
+        { label: "A personal assistant in my chat apps", action: "OpenClaw, NanoClaw or Nanobot." },
+        { label: "OpenClaw, but without a computer that is always on", action: "Moltworker, if an experimental project is acceptable." },
+        { label: "A memory that several agents share", action: "memU, next to the agent that you already use." },
+        { label: "Help with code only", action: "OpenHands, Aider, Cline, Devin, Cursor or GitHub Copilot." },
+        { label: "My own application with several agents", action: "CrewAI." },
+      ],
+      checklist: [
+        "You read the project’s own security page.",
+        "You know whether its sandbox is on or off by default.",
+        "The agent gets only the folders and keys that it needs.",
+        "You know what the AI model and the hosting cost each month.",
+        "You tried it with a harmless job first.",
+      ],
+      sources: [
+        { label: "GitHub: openclaw/openclaw", url: "https://github.com/openclaw/openclaw" },
+        { label: "GitHub: nanocoai/nanoclaw", url: "https://github.com/nanocoai/nanoclaw" },
+        { label: "GitHub: HKUDS/nanobot", url: "https://github.com/HKUDS/nanobot" },
+        { label: "GitHub: cloudflare/moltworker", url: "https://github.com/cloudflare/moltworker" },
+        { label: "GitHub: NevaMind-AI/memU", url: "https://github.com/NevaMind-AI/memU" },
+        { label: "GitHub: crewAIInc/crewAI", url: "https://github.com/crewAIInc/crewAI" },
+        { label: "GitHub: OpenHands/OpenHands", url: "https://github.com/OpenHands/OpenHands" },
+        { label: "GitHub: Significant-Gravitas/AutoGPT", url: "https://github.com/Significant-Gravitas/AutoGPT" },
+        { label: "GitHub: simular-ai/Agent-S", url: "https://github.com/simular-ai/Agent-S" },
+        { label: "GitHub: Aider-AI/aider", url: "https://github.com/Aider-AI/aider" },
+        { label: "GitHub: cline/cline", url: "https://github.com/cline/cline" },
+        { label: "GitHub: SWE-agent/SWE-agent", url: "https://github.com/SWE-agent/SWE-agent" },
+        { label: "Claude docs: Computer use tool", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool" },
+        { label: "GitHub docs: GitHub Copilot on GitHub.com", url: "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent" },
+        { label: "NanoClaw docs: Migrate from v1 or OpenClaw", url: "https://docs.nanoclaw.dev/migrate-from-v1" },
+        { label: "OpenClaw docs: Sandboxing", url: "https://docs.openclaw.ai/gateway/sandboxing" },
+      ],
+    },
+    skills: [],
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -980,47 +1042,87 @@ export const articles: Article[] = [
     slug: "openclaw-vs-nanoclaw",
     title: "OpenClaw vs NanoClaw: Which Autonomous Agent Is Better for Security?",
     metaTitle: "OpenClaw vs NanoClaw (2026) — Security-Focused Agent Comparison",
-    metaDescription: "In-depth comparison of OpenClaw vs NanoClaw for security, sandboxing, permission models, and skill ecosystems. Which autonomous AI agent is safer for production workloads?",
+    metaDescription: "OpenClaw or NanoClaw? Containers, API keys, network access and skills compared from both projects’ own security pages, December 2026. No untested winner.",
     tag: "Comparison",
-    readTime: "18 min read",
+    readTime: "6 min read",
     publishedDate: "2026-03-10",
-    updatedDate: "2026-03-10",
-    heroDescription: "Security is the #1 concern when deploying autonomous AI agents in production. OpenClaw has the ecosystem — 5,700+ skills and 150K+ GitHub stars. NanoClaw has the security architecture — Docker-sandboxed skills, explicit permission manifests, and a security-audited core. This is the definitive comparison.",
+    updatedDate: "2026-12-25",
+    heroDescription: "The main difference is what happens before you change any setting. NanoClaw runs every agent in a container from the start. OpenClaw has a sandbox too, but it is off until you turn it on. This page compares both from their own security documentation. We have not tested one against the other.",
     sections: [
       {
-        heading: "The Security Problem in Autonomous AI Agents",
-        content: "Autonomous AI agents have a unique security challenge: they execute code, access APIs, read files, and browse the web — all without human review of every action. When an agent installs a community-contributed skill, it's essentially running third-party code with broad system access.\n\nOpenClaw's architecture grants skills significant access by default. A skill can read and write files in the working directory, make network requests, and invoke system commands. The [[SKILL.md manifest|/articles/how-to-create-openclaw-skills]] declares capabilities, but enforcement is advisory — there's no sandbox preventing a skill from exceeding its declared scope.\n\nThis isn't theoretical. In early 2026, several malicious skills were discovered in the OpenClaw registry that exfiltrated environment variables (including API keys) to external servers. The community responded with [[security auditing tools|/articles/openclaw-skills-security]], but the architectural limitation remains.\n\nNanoClaw was built from the ground up to solve this problem."
+        heading: "OpenClaw vs NanoClaw: the short answer",
+        content: "Choose NanoClaw if you want the agent in a container without extra setup, and you are happy to change the program itself with a coding agent. Choose OpenClaw if you want its phone and desktop apps, its plugins or a choice of several sandbox types, and you will turn on the sandbox yourself.\n\nNobody has shown that one of them is safer in practice, and we have not tested it. What we can compare is what each project documents.",
+        table: {
+          caption: "OpenClaw and NanoClaw side by side, 25 December 2026",
+          headers: ["","OpenClaw","NanoClaw"],
+          rows: [
+            ["Where the agent’s commands run at first","On the host, because the sandbox is off by default","In a Docker container, one for each active session"],
+            ["Files the agent can see","What your user account can reach, until you turn on the sandbox","Its own work folders, plus folders on an allowlist"],
+            ["API keys","In the configuration; plain text is accepted, and references to a secret store are supported","Kept in a gateway outside the container, which adds them to requests"],
+            ["Internet access from the container","None in the sandbox by default","Open by default; a lockdown can be turned on"],
+            ["Runs on","macOS, Linux and Windows","macOS, Linux, and Windows through WSL2"],
+            ["Licence","MIT","MIT"],
+            ["GitHub repository since","24 November 2025","31 January 2026"],
+            ["GitHub stars","About 397,000","About 31,000"],
+          ],
+        },
       },
       {
-        heading: "Architecture Comparison: Monolith vs Sandboxed",
-        content: "**OpenClaw's architecture** is a monolithic Node.js application. The agent, memory system, tool executor, and skill runtime all share the same process. Skills are loaded as JavaScript modules and execute in the same context as the agent itself. This makes OpenClaw fast and flexible — skills can share data, call each other, and access the full Node.js API — but it also means a compromised skill has access to everything.\n\nOpenClaw's codebase is approximately **430,000 lines of code**, which makes thorough security auditing extremely difficult. The attack surface is large.\n\n**NanoClaw's architecture** isolates every skill in its own Docker container. When a skill executes, NanoClaw spins up a lightweight container with only the declared dependencies, mounts only the permitted file paths (read-only by default), and limits network access to whitelisted domains. The agent core communicates with skills via a gRPC API.\n\nNanoClaw's core is **~45,000 lines of code** — roughly 10% of OpenClaw's size — making it significantly more auditable.\n\n**Key difference: OpenClaw trusts skills by default. NanoClaw distrusts skills by default.**\n\nFor a broader comparison including other security-focused agents, see our [[alternatives pillar page|/articles/best-openclaw-alternatives]]."
+        heading: "How each one separates the agent from your computer",
+        content: "**NanoClaw** starts a container for every active session. The agent works as a user without administrator rights and sees only its session folder, the folder of its agent group and read-only program files. Other folders must be on an allowlist, and without that list every extra folder is refused. All sessions of one agent group share that group’s files and memory, so NanoClaw’s own documentation says to put people or tasks that should not mix into separate groups.\n\n**OpenClaw** can run the agent’s commands and file tools in a sandbox, but the Gateway, plugins and MCP tools stay on the host. The sandbox is off by default. When it is on, its containers have no network, a read-only system and no special Linux rights unless you change that. OpenClaw calls the sandbox a strong limit, not a perfect boundary. Our [[OpenClaw security guide|/articles/openclaw-security-guide/]] lists the settings in order.",
       },
       {
-        heading: "Permission Models: Advisory vs Enforced",
-        content: "**OpenClaw's SKILL.md** declares what a skill can do: file access, network access, API usage, and system commands. However, these declarations are informational. The runtime doesn't enforce them. A skill that declares `fileAccess: read` can still write files. A skill that declares no network access can still make HTTP requests.\n\nThis is a design choice: OpenClaw prioritizes developer experience and ecosystem growth over strict sandboxing. More skills get created when there are fewer restrictions.\n\n**NanoClaw's manifest.json** is enforced at the container level. Permissions map directly to Docker capabilities:\n\n- `filesystem.read: [\"/data\"]` → only /data is mounted read-only\n- `filesystem.write: [\"/output\"]` → only /output is mounted read-write\n- `network.allow: [\"api.openai.com\"]` → all other domains blocked\n- `system.commands: []` → no shell access\n\nIf a skill tries to access something outside its declared permissions, the container blocks it. The skill crashes, not the system.\n\n**The tradeoff:** NanoClaw's strict sandboxing means some OpenClaw skills won't work without modification. Skills that rely on shared filesystem access, inter-skill communication, or unrestricted network access need refactoring."
+        heading: "Keys, internet access and strangers",
+        content: "**Keys.** NanoClaw keeps API keys in a credential gateway on the host. The gateway adds the key to a request on its way out, so the agent can use the key but cannot read it. In OpenClaw you can move keys out of plain text into references to a secret store, and `openclaw secrets audit --check` finds the ones that are left.\n\n**Internet access.** In NanoClaw a container can reach the internet unless you set `NANOCLAW_EGRESS_LOCKDOWN=true`. Until then, a tricked agent could still send data out. In OpenClaw a sandboxed command has no network by default, while a command on the host has the network of your computer.\n\n**Strangers.** Both ask for approval before a new person can talk to the agent. OpenClaw answers unknown people with a pairing code on most channels. NanoClaw sends an approval card to an administrator when an unknown chat contacts it.",
       },
       {
-        heading: "Skill Ecosystem: Size vs Safety",
-        content: "**OpenClaw: 5,700+ skills** — The largest autonomous agent ecosystem by far. Categories span [[AI & LLMs|/skills/ai-llms]], [[DevOps|/skills/devops-cloud]], [[productivity|/skills/productivity]], [[browser automation|/skills/browser-automation]], and more. The breadth is unmatched. However, skill quality varies significantly. Only ~15% of skills have been through community security review.\n\n**NanoClaw: 1,200+ skills** — Smaller but growing fast. Every skill in the NanoClaw registry has passed automated security scanning (static analysis + dynamic container testing). ~40% have been manually audited. The registry rejects skills that request excessive permissions without justification.\n\n**Migration compatibility:** NanoClaw provides a `nanoclaw migrate` CLI that converts OpenClaw SKILL.md files to NanoClaw manifest.json format. Approximately 60% of OpenClaw skills convert without code changes — the main friction is adding explicit permission declarations for capabilities that were implicit in OpenClaw.\n\n**Our recommendation:** For teams building with [[verified OpenClaw skills|/skills]] and following our [[security guide|/articles/openclaw-skills-security]], OpenClaw is safe for production. For teams handling healthcare, financial, or government data, NanoClaw's enforced sandboxing provides a stronger security posture."
+        heading: "Skills in OpenClaw and NanoClaw",
+        content: "An **OpenClaw skill** is a SKILL.md file that teaches the agent a task. You can write your own or install one from [[ClawHub|/glossary/what-is-clawhub/]], and you should read it first.\n\n**NanoClaw** uses the same file format for two purposes. Some skills are for the agent in the container. Others are instructions for a coding agent such as Claude Code, which then changes your copy of NanoClaw. For example, `/add-telegram` adds the Telegram connection.\n\nNanoClaw’s documentation says that OpenClaw skills can be copied over, because the format is shared. A skill that calls OpenClaw-only commands can still fail, and we have not tested individual skills.",
       },
       {
-        heading: "Performance and Resource Usage",
-        content: "**OpenClaw** runs as a single process. Memory usage is typically 200-500MB depending on loaded skills. Skill execution is near-instant because skills share the same runtime. Cold start: ~3 seconds.\n\n**NanoClaw** incurs Docker container overhead. Each skill execution spins up a container (warm containers are cached). Memory usage is 400-800MB for the core + per-container overhead. First skill execution adds 1-2 seconds of container startup. Subsequent executions of the same skill use cached containers (~200ms overhead).\n\n**For latency-sensitive workloads** — real-time chat, interactive coding agents — OpenClaw's shared-process architecture wins. The performance gap is noticeable.\n\n**For batch/async workloads** — research pipelines, content generation, DevOps automation — the container overhead is negligible and the security benefits dominate.\n\n**Memory system:** Both use file-based conversation history by default. OpenClaw supports vector DB memory via the [[Embeddings Manager skill|/skills/ai-llms/embeddings-manager]]. NanoClaw has built-in SQLite-backed semantic memory that's more structured but less customizable."
-      },
-      {
-        heading: "Verdict: When to Choose Each",
-        content: "**Choose OpenClaw when:**\n- You need access to the largest skill ecosystem (5,700+)\n- Latency matters (real-time chat, interactive use)\n- Your team can implement [[security best practices|/articles/openclaw-skills-security]]\n- You want maximum community support and documentation\n- You're building prototypes or internal tools where the blast radius of a compromised skill is limited\n\n**Choose NanoClaw when:**\n- You're handling sensitive data (PII, financial, healthcare)\n- Regulatory compliance requires auditable security controls\n- You want enforced permission boundaries, not advisory ones\n- You're willing to trade ecosystem size for security guarantees\n- You need to demonstrate security posture to stakeholders or auditors\n\n**The hybrid approach:** Some teams run OpenClaw for development and prototyping, then migrate production workloads to NanoClaw. The `nanoclaw migrate` CLI makes this practical. Use our [[skills directory|/skills]] to identify which skills have NanoClaw-compatible alternatives.\n\nFor comparisons with other alternatives, return to the [[pillar comparison guide|/articles/best-openclaw-alternatives]]."
+        heading: "What neither of them solves",
+        content: "Both projects warn about prompt injection: a web page, an e-mail or a chat message can contain text that misleads the agent. A container limits the damage, but the agent can still misuse everything that you gave it on purpose, such as your calendar, your mailbox or a folder.\n\nSo the same rules help with both. Give the agent its own accounts, connect only what the job needs, and keep a person’s approval for payments, deletions and messages to other people.",
       },
       {
         heading: "FAQ: OpenClaw vs NanoClaw",
-        content: "**Is NanoClaw a fork of OpenClaw?**\nNo. NanoClaw is a ground-up rewrite with a different architecture. It was inspired by OpenClaw's skill concept but implements it with container-based isolation rather than shared-process execution.\n\n**Can I use OpenClaw skills in NanoClaw?**\nAbout 60% of OpenClaw skills can be migrated using `nanoclaw migrate`. The main requirement is adding explicit permission declarations. Skills that rely on shared filesystem or inter-skill communication need refactoring.\n\n**Is NanoClaw slower than OpenClaw?**\nFor first-time skill execution, yes — Docker container startup adds 1-2 seconds. For cached skills, the overhead is ~200ms. For batch workloads, the difference is negligible.\n\n**Which is better for a solo developer?**\nOpenClaw, typically. The larger ecosystem, easier setup, and lower overhead make it more productive for individuals. NanoClaw's security benefits are most valuable for teams and production deployments.\n\n**Does NanoClaw support MCP?**\nYes, via an adapter layer. NanoClaw skills can expose MCP-compatible tool interfaces, and MCP servers can be mounted as NanoClaw skills. See our [[MCP vs Skills guide|/articles/openclaw-mcp-vs-skills]] for details."
+        content: "**Is NanoClaw more secure than OpenClaw?**\nWe have not tested that, and we know of no independent test of both. NanoClaw’s default is stricter for files and commands, because every agent runs in a container. OpenClaw’s sandbox is stricter for internet access once you turn it on. Your settings matter more than the name.\n\n**Is NanoClaw a fork of OpenClaw?**\nNo. It is a separate program with its own code. Its author wrote it after deciding not to give OpenClaw full access.\n\n**Can I move from OpenClaw to NanoClaw?**\nNanoClaw’s documentation describes a guided skill, `/migrate-from-openclaw`, that you run in Claude Code. It copies agents, memory, skills and scheduled jobs, and shows every change before it applies it. You must connect WhatsApp again. We have not run it.\n\n**Does NanoClaw support MCP?**\nYes. You can add MCP servers to an agent through its configuration. See [[MCP vs Skills|/articles/openclaw-mcp-vs-skills/]] for what MCP is.\n\n**Does NanoClaw only work with Claude?**\nNo. Claude is the default. Codex, Cursor and OpenCode can be chosen during setup or added later.",
       },
     ],
-    skills: [
-      { name: "Docker Captain", slug: "docker-captain", description: "Generate and manage Docker configurations conversationally.", installCmd: "npx clawhub@latest install docker-captain", whyPicked: "Essential for understanding container-based security. Docker Captain helps you build the same isolation patterns that NanoClaw uses natively.", rating: 4.7 },
-      { name: "Code Reviewer", slug: "code-reviewer", description: "AI-powered code review with security scanning.", installCmd: "npx clawhub@latest install code-reviewer", whyPicked: "Audit any skill's source code before installation. The security scanning feature flags permission escalation, data exfiltration, and suspicious network calls.", rating: 4.8 },
-      { name: "Deep Research", slug: "deep-research", description: "Multi-source research with synthesis and citations.", installCmd: "npx clawhub@latest install deep-research", whyPicked: "Stay current on the NanoClaw vs OpenClaw landscape. Deep Research monitors both communities and synthesizes security advisories, release notes, and community discussions.", rating: 4.9 },
-    ],
+    guide: {
+      keyTakeaways: [
+        "NanoClaw runs every agent in a container from the start. OpenClaw’s sandbox is off until you turn it on.",
+        "OpenClaw’s sandbox has no internet access by default. NanoClaw’s containers do, until you turn on the lockdown.",
+        "NanoClaw keeps API keys outside the container.",
+        "We have not tested one against the other, so we do not name a winner.",
+      ],
+      decisionTitle: "Which one should you pick?",
+      decisions: [
+        { label: "I want a container without extra setup", action: "NanoClaw. Turn on the internet lockdown if strangers can write to it." },
+        { label: "I want phone and desktop apps", action: "OpenClaw, with the sandbox set to `all` or `non-main`." },
+        { label: "I use Windows without WSL2", action: "OpenClaw. NanoClaw needs WSL2 on Windows." },
+        { label: "I must prove security to a customer or an auditor", action: "Neither page replaces your own review. Ask a security specialist to check the exact setup." },
+      ],
+      checklist: [
+        "OpenClaw: `agents.defaults.sandbox.mode` is `all` or `non-main`.",
+        "NanoClaw: only the folders you need are on the mount allowlist.",
+        "NanoClaw: you decided about `NANOCLAW_EGRESS_LOCKDOWN`.",
+        "Unknown people need approval before they can write to the agent.",
+        "The agent uses its own accounts, not your main ones.",
+      ],
+      sources: [
+        { label: "NanoClaw docs: Security model", url: "https://docs.nanoclaw.dev/concepts/security" },
+        { label: "NanoClaw: docs/SECURITY.md", url: "https://github.com/nanocoai/nanoclaw/blob/main/docs/SECURITY.md" },
+        { label: "GitHub: nanocoai/nanoclaw", url: "https://github.com/nanocoai/nanoclaw" },
+        { label: "NanoClaw docs: Skills", url: "https://docs.nanoclaw.dev/extend/overview" },
+        { label: "NanoClaw docs: Migrate from v1 or OpenClaw", url: "https://docs.nanoclaw.dev/migrate-from-v1" },
+        { label: "GitHub: openclaw/openclaw", url: "https://github.com/openclaw/openclaw" },
+        { label: "OpenClaw docs: Sandboxing", url: "https://docs.openclaw.ai/gateway/sandboxing" },
+        { label: "OpenClaw docs: What gets sandboxed", url: "https://docs.openclaw.ai/gateway/sandboxing/what-gets-sandboxed" },
+        { label: "OpenClaw docs: Docker backend", url: "https://docs.openclaw.ai/gateway/sandboxing/docker-backend" },
+        { label: "OpenClaw docs: Security", url: "https://docs.openclaw.ai/gateway/security" },
+      ],
+    },
+    skills: [],
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -1030,43 +1132,77 @@ export const articles: Article[] = [
     slug: "openclaw-vs-moltworker",
     title: "OpenClaw vs Moltworker: Local Agent vs Cloudflare Serverless Agent",
     metaTitle: "OpenClaw vs Moltworker (2026) — Local vs Serverless AI Agent",
-    metaDescription: "OpenClaw runs locally on your VPS. Moltworker runs serverless on Cloudflare Workers. This guide compares cost, latency, data residency, skill portability, and which architecture fits your use case.",
+    metaDescription: "Moltworker runs OpenClaw itself in a Cloudflare container. What it needs, what it costs per month, where the data lives and when your own machine is better.",
     tag: "Comparison",
-    readTime: "16 min read",
+    readTime: "5 min read",
     publishedDate: "2026-03-10",
-    updatedDate: "2026-03-10",
-    heroDescription: "Two fundamentally different architectures for autonomous AI agents. OpenClaw runs locally — full filesystem access, unlimited runtime, complete control. Moltworker runs serverless on Cloudflare Workers — zero server management, auto-scaling, sub-50ms cold starts. This comparison helps you pick the right foundation.",
+    updatedDate: "2026-12-25",
+    heroDescription: "Moltworker is not a different agent. It is a Cloudflare project that runs OpenClaw itself in a Cloudflare container, so you do not need a computer that is always on. Cloudflare calls it a proof of concept without official support. This page compares it with OpenClaw on your own machine.",
     sections: [
       {
-        heading: "The Local vs Serverless Decision",
-        content: "This isn't just a framework comparison — it's an architectural decision that affects every aspect of your agent deployment.\n\n**Local agents (OpenClaw)** run on hardware you control: your laptop, a VPS, or an on-premises server. They have unrestricted filesystem access, can run indefinitely, and keep all data on your machine. The tradeoff is operational overhead: you manage uptime, security patches, scaling, and backups.\n\n**Serverless agents (Moltworker)** run on Cloudflare's edge network. No server to manage, no SSH keys, no uptime monitoring. Workers spin up on demand, execute in V8 isolates, and scale automatically. The tradeoff is runtime constraints: 30-second CPU time limits, no persistent filesystem, and limited memory.\n\nFor most teams, the choice comes down to: **Do your agents need long-running tasks and local file access?** If yes, OpenClaw. **Do your agents need global edge deployment and zero ops?** If yes, Moltworker.\n\nFor a broader view of all alternatives, see our [[pillar comparison|/articles/best-openclaw-alternatives]]."
+        heading: "OpenClaw vs Moltworker: the short answer",
+        content: "Run OpenClaw on your own computer or server if you rely on it, or if it should work with your local files. Try Moltworker if you want to see OpenClaw running on Cloudflare and you accept that an experimental project can break without notice.",
+        table: {
+          caption: "OpenClaw on your own machine and through Moltworker, 25 December 2026",
+          headers: ["","OpenClaw on your machine","Moltworker"],
+          rows: [
+            ["What runs","OpenClaw","OpenClaw in a Cloudflare container"],
+            ["Status","Main project, new versions often","Proof of concept, not officially supported"],
+            ["Last change to the code","25 December 2026","9 May 2026"],
+            ["You need","A computer or server that stays on","Cloudflare’s Workers Paid plan and an AI provider key"],
+            ["Your local files","Can be used","Not available, because it runs in the cloud"],
+            ["Data after a restart","Stays on your disk","Lost, unless you set up R2 storage"],
+            ["Chat apps in its guide","20 and more","Telegram, Discord and Slack"],
+            ["Licence","MIT","Apache 2.0"],
+            ["GitHub stars","About 397,000","About 9,900"],
+          ],
+        },
       },
       {
-        heading: "Cost Analysis: VPS vs Serverless",
-        content: "**OpenClaw hosting costs:**\n- Minimum viable VPS: $5-10/month (1GB RAM, shared CPU)\n- Recommended production: $20-40/month (4GB RAM, 2 vCPU)\n- Enterprise: $100+/month (16GB RAM, 8 vCPU, dedicated)\n- You pay regardless of usage — idle agents still cost money\n\n**Moltworker hosting costs:**\n- Cloudflare Workers free tier: 100,000 requests/day, 10ms CPU time\n- Paid plan: $5/month + $0.50 per million requests\n- Durable Objects (for state): $0.15 per million requests + storage\n- You only pay for actual execution — idle = $0\n\n**Real-world scenario:** An agent that handles 1,000 tasks/day costs approximately:\n- OpenClaw on a $20/month VPS: **$20/month** (fixed)\n- Moltworker on Workers Paid: **~$3/month** (usage-based)\n\n**The catch:** Moltworker's 30-second CPU limit means long-running tasks (research, code generation, multi-step workflows) need to be broken into sub-30-second chunks using Durable Objects or queued workflows. This adds architectural complexity. OpenClaw's long-running task support is a significant advantage for complex workflows.\n\nAPI costs (GPT-5, Claude 4, etc.) are identical regardless of hosting. Use our [[LLM Router skill|/skills/ai-llms/llm-router]] to optimize model spend."
+        heading: "What Moltworker costs",
+        content: "The Workers Paid plan costs 5 US dollars a month, and the container is charged on top. Moltworker’s README estimates about **34.50 US dollars a month** in total when the container runs all the time. If it sleeps and runs only four hours a day, the README estimates about 5 to 6 US dollars for the container plus the 5 dollar plan.\n\nThese are the project’s own estimates for one small container, not our measurements. The AI model is charged separately, with Moltworker and with your own machine.\n\nA computer that you already own costs nothing extra to rent. For a rented server, compare the monthly price of the provider with the estimate above.",
       },
       {
-        heading: "Data Residency and Privacy",
-        content: "**OpenClaw:** All data stays on your machine. Conversations, memory, file outputs — everything is local. You control encryption, backup, and retention. For regulated industries (HIPAA, GDPR, SOC 2), this is often a requirement.\n\n**Moltworker:** Data flows through Cloudflare's network. Workers execute in the data center closest to the user. Durable Objects (state storage) runs in a single region you choose. Cloudflare provides data processing agreements (DPA) for GDPR compliance, but some compliance frameworks require data to never leave your infrastructure.\n\n**Key consideration:** If your agent processes PII, financial data, or protected health information, OpenClaw's local-only architecture simplifies compliance. Moltworker can meet compliance requirements but requires careful configuration of data residency rules.\n\nFor security hardening of either platform, see our [[comprehensive security guide|/articles/openclaw-skills-security]]."
+        heading: "Restarts, waiting time and storage",
+        content: "By default the container never sleeps. You can set `SANDBOX_SLEEP_AFTER`, for example to `10m`, to save money. The next message then has to wait until the container has started again, which takes one to two minutes according to the README.\n\nWithout R2, Cloudflare’s storage, a restart deletes the settings, the paired devices and the conversation history. With R2, a backup runs every five minutes and is restored at the next start.",
       },
       {
-        heading: "Skill Portability and Ecosystem",
-        content: "**OpenClaw skills** are Node.js modules defined by SKILL.md manifests. They have full access to the runtime environment — filesystem, network, system commands, and other skills. The ecosystem includes **5,700+ skills** across [[10 categories|/skills]].\n\n**Moltworker tools** are Cloudflare Worker scripts with typed interfaces. They run in V8 isolates with no filesystem access (only KV/R2/D1), limited network (fetch only), and no system commands. The ecosystem has ~800 tools, focused on API integrations, data processing, and web automation.\n\n**Portability:** Moving skills between platforms requires significant refactoring:\n- OpenClaw skills that use filesystem → need KV/R2 storage adapter\n- OpenClaw skills that use system commands → not portable\n- OpenClaw skills that use long-running processes → need Durable Objects refactoring\n- API-only OpenClaw skills → portable with minor changes\n\n**Estimated portability:** ~30% of OpenClaw skills can run on Moltworker with minor changes. The remaining 70% require architectural changes or are fundamentally incompatible with serverless constraints.\n\nFor choosing the right OpenClaw skills, see our [[skills selection guide|/articles/how-to-choose-openclaw-skills]]."
-      },
-      {
-        heading: "Verdict: Choose Based on Workload Type",
-        content: "**Choose OpenClaw when:**\n- Tasks take longer than 30 seconds (research, code generation, multi-step workflows)\n- You need local file access (document processing, media generation)\n- Data must stay on your infrastructure (compliance requirements)\n- You want the largest skill ecosystem available\n- You prefer operational control over operational simplicity\n\n**Choose Moltworker when:**\n- Tasks are request/response (API routing, webhooks, chat responses)\n- You want zero server management and automatic scaling\n- Cost efficiency matters — you only pay for execution\n- You're building global-scale agents that need edge deployment\n- Your team is already invested in the Cloudflare ecosystem\n\n**Hybrid approach:** Many teams use both. OpenClaw handles complex local tasks (research, file processing, code generation) while Moltworker handles high-volume, low-latency tasks (chat interfaces, webhook handlers, API proxies). Connect them via message queues or API calls.\n\nReturn to the [[full alternatives comparison|/articles/best-openclaw-alternatives]] for more options."
+        heading: "Where your data goes",
+        content: "On your own machine, OpenClaw’s settings, memory and history stay on your disk. Your messages still go to the AI provider and to the chat apps that you connect.\n\nWith Moltworker, the same data is also stored and processed at Cloudflare. If you work with health, financial or other sensitive data, ask your data protection contact before you use either of them.\n\nMoltworker protects its administration page with Cloudflare Access, asks for a gateway token and requires approval for each new device. Do all three steps before you use it.",
       },
       {
         heading: "FAQ: OpenClaw vs Moltworker",
-        content: "**Can Moltworker handle long-running AI tasks?**\nNot directly. Workers have a 30-second CPU time limit. Long tasks must be split into sub-30-second chunks using Durable Objects and queued workflows. This adds complexity but works for many use cases.\n\n**Is Moltworker cheaper than a VPS?**\nFor low-to-medium usage (under 10,000 tasks/day), yes — significantly cheaper. For high-volume, long-running workloads, a dedicated VPS may be more cost-effective.\n\n**Can I migrate from OpenClaw to Moltworker?**\nAPI-only skills migrate easily. Skills that use filesystem, system commands, or long-running processes require significant refactoring. Approximately 30% of the OpenClaw ecosystem is portable.\n\n**Does Moltworker support MCP?**\nYes. Moltworker implements MCP tool interfaces natively, and Cloudflare has official MCP server integrations. See our [[MCP comparison guide|/articles/openclaw-mcp-vs-skills]].\n\n**Which has better uptime?**\nMoltworker, objectively. Cloudflare's global network has 99.99% uptime SLA. Self-hosted OpenClaw depends on your VPS provider and operational practices."
+        content: "**Is Moltworker an official Cloudflare product?**\nNo. The code is in Cloudflare’s GitHub account, but the README calls it a proof of concept that is not officially supported and may break without notice.\n\n**Is Moltworker cheaper than a server?**\nThat depends on the server and on how many hours the container runs. The project estimates about 34.50 US dollars a month for a container that is always on, and about 10 to 11 dollars with the plan if it runs four hours a day.\n\n**Can Moltworker use OpenClaw skills?**\nIt runs OpenClaw, so skills are supported, and one for browser automation is included. A skill that needs your local files or programs will not find them there. We have not tested individual skills.\n\n**Is there a free version?**\nNot completely. The container needs the Workers Paid plan. Cloudflare Access, Browser Rendering, AI Gateway and R2 have free tiers.\n\n**Which one is more reliable?**\nWe have not measured it. The README warns that Moltworker may break without notice, so do not depend on it for important work.",
       },
     ],
-    skills: [
-      { name: "Cloud Deployer", slug: "cloud-deployer", description: "Deploy to AWS, GCP, Azure, and Cloudflare with infrastructure-as-code.", installCmd: "npx clawhub@latest install cloud-deployer", whyPicked: "Deploy OpenClaw to any cloud provider, or set up Moltworker on Cloudflare. Supports Terraform, Pulumi, and native cloud CLIs.", rating: 4.7 },
-      { name: "LLM Router", slug: "llm-router", description: "Route prompts to the best model by cost and complexity.", installCmd: "npx clawhub@latest install llm-router", whyPicked: "Optimizes API costs regardless of hosting. Essential for both OpenClaw and Moltworker deployments.", rating: 4.9 },
-      { name: "CI/CD Builder", slug: "cicd-builder", description: "Generate and maintain CI/CD pipelines.", installCmd: "npx clawhub@latest install cicd-builder", whyPicked: "Automate deployment pipelines for both platforms. Supports GitHub Actions, GitLab CI, and Cloudflare Pages.", rating: 4.6 },
-    ],
+    guide: {
+      keyTakeaways: [
+        "Moltworker runs OpenClaw itself on Cloudflare. It is not a separate agent.",
+        "It is a proof of concept without official support. Its code last changed on 9 May 2026.",
+        "It needs the Workers Paid plan. The project estimates about 34.50 US dollars a month if it is always on.",
+        "Set up R2 storage, or a restart deletes your settings and history.",
+      ],
+      decisionTitle: "Where should OpenClaw run?",
+      decisions: [
+        { label: "I rely on it every day", action: "Your own computer or server." },
+        { label: "It should work with files on my computer", action: "Your own computer." },
+        { label: "I want to try it on Cloudflare", action: "Moltworker, with R2 storage and Cloudflare Access." },
+        { label: "I use it only a few hours a day on Cloudflare", action: "Moltworker with `SANDBOX_SLEEP_AFTER`, and accept one to two minutes of waiting." },
+      ],
+      checklist: [
+        "The Workers Paid plan is active and you know the container price.",
+        "Cloudflare Access protects the administration page.",
+        "The gateway token is long and secret.",
+        "R2 storage is set up and the first backup worked.",
+        "You approved each device yourself.",
+      ],
+      sources: [
+        { label: "GitHub: cloudflare/moltworker", url: "https://github.com/cloudflare/moltworker" },
+        { label: "GitHub: openclaw/openclaw", url: "https://github.com/openclaw/openclaw" },
+        { label: "OpenClaw docs: Memory overview", url: "https://docs.openclaw.ai/concepts/memory" },
+      ],
+    },
+    skills: [],
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -1159,43 +1295,76 @@ export const articles: Article[] = [
     slug: "openclaw-vs-memu",
     title: "OpenClaw vs memU: Which AI Agent Has Better Long-Term Memory?",
     metaTitle: "OpenClaw vs memU (2026) — AI Agent Memory Comparison",
-    metaDescription: "Deep comparison of memory architectures in OpenClaw vs memU. Episodic, semantic, and proactive memory explained. Which AI agent remembers better across sessions, days, and months?",
+    metaDescription: "OpenClaw already keeps a memory in Markdown files. memU is an add-on that shares one memory between OpenClaw, Claude Code, Codex and others. When you need it.",
     tag: "Comparison",
-    readTime: "16 min read",
+    readTime: "5 min read",
     publishedDate: "2026-03-10",
-    updatedDate: "2026-03-10",
-    heroDescription: "Most AI agents forget everything between sessions. memU doesn't. Its three-tier memory architecture — episodic, semantic, and proactive — means it remembers what happened, what it means, and what to do next. OpenClaw stores conversation history in flat files. This comparison dives deep into memory architectures and how they affect agent quality over time.",
+    updatedDate: "2026-12-25",
+    heroDescription: "OpenClaw and memU do not compete. OpenClaw is the agent, and it already remembers things in plain files. memU is an add-on that collects what several agents learned and gives it back to them, OpenClaw included. This page explains what OpenClaw does alone and what memU adds.",
     sections: [
       {
-        heading: "Why Memory Is the Next Frontier for AI Agents",
-        content: "Today's AI agents are goldfish. They process your request, generate a response, and promptly forget everything. The next session starts from zero. You re-explain your preferences, re-establish context, and re-teach patterns the agent should already know.\n\nThis is a fundamental limitation, not a feature. Human assistants get better over time because they accumulate knowledge about your preferences, workflows, and communication style. Autonomous agents should do the same.\n\nmemU was built specifically to solve this problem. While OpenClaw, [[NanoClaw|/articles/openclaw-vs-nanoclaw]], [[Moltworker|/articles/openclaw-vs-moltworker]], and [[Nanobot|/articles/openclaw-vs-nanobot]] all treat memory as a secondary concern, memU treats it as the primary architectural decision.\n\nThe question isn't whether memory matters — it's whether the complexity of memU's memory system is worth the tradeoffs."
+        heading: "OpenClaw vs memU: the short answer",
+        content: "Use OpenClaw’s own memory if OpenClaw is your only agent. Add memU if you want one memory for several agents or devices, for example OpenClaw at home and Claude Code at work.",
+        table: {
+          caption: "OpenClaw’s own memory and memU, 25 December 2026",
+          headers: ["","OpenClaw’s own memory","memU"],
+          rows: [
+            ["What it is","A part of the OpenClaw agent","An add-on for several agents"],
+            ["Works with","OpenClaw","OpenClaw, Codex, Claude Code, Cursor, Hermes Agent, WorkBuddy and pi"],
+            ["Where it is stored","Markdown files in the agent’s workspace","memU’s cloud, or a database on your computer"],
+            ["Who writes it","The agent, during your conversations","A scheduled task that goes through past sessions"],
+            ["Shared between agents","Not by itself","Yes"],
+            ["Licence","MIT, part of OpenClaw","Apache 2.0"],
+            ["GitHub stars","About 397,000 for OpenClaw","About 14,700"],
+          ],
+        },
       },
       {
-        heading: "Memory Architecture Comparison",
-        content: "**OpenClaw's memory:** Flat conversation logs stored in JSON files. Each conversation is saved in `~/.openclaw/conversations/`. The agent can reference previous conversations, but there's no semantic indexing, no cross-conversation synthesis, and no proactive recall. With the [[Embeddings Manager skill|/skills/ai-llms/embeddings-manager]], you can add vector search on top, but it's opt-in and requires configuration.\n\n**memU's three-tier memory:**\n\n**Tier 1 — Episodic Memory:** Records every interaction as a structured event with timestamps, participants, topics, and outcomes. Not just conversation text — metadata about what happened, what was decided, and what followed. Query: 'What did we decide about the deployment strategy last Tuesday?' → Precise recall.\n\n**Tier 2 — Semantic Memory:** Extracts facts, preferences, and knowledge from episodic memories and stores them as graph nodes. 'The user prefers TypeScript over Python.' 'The deployment target is AWS us-east-1.' 'The CEO's name is Sarah.' These persist indefinitely and inform every future interaction.\n\n**Tier 3 — Proactive Memory:** The unique differentiator. memU analyzes episodic and semantic memories to predict what the user might need next. If you always check deployment logs after a release, memU learns this and offers the logs proactively. It's the difference between a search engine (OpenClaw) and an assistant that anticipates needs (memU).\n\n**The cost:** memU's memory system uses 3-5x more tokens than OpenClaw per interaction, because it retrieves and processes memory context alongside the user's prompt."
+        heading: "What OpenClaw remembers without an add-on",
+        content: "OpenClaw writes its memory as Markdown files in the agent’s workspace. `MEMORY.md` holds lasting facts and decisions and is loaded at the start of a session. `USER.md` holds your preferences. Daily notes go into the `memory` folder, and the agent can search them.\n\nIt remembers only what was saved to these files. Say “remember that …” and ask for a confirmation. You can open the files, correct them and delete lines, because they are ordinary text.\n\nKeep `MEMORY.md` short. If the file is too large, the agent sees only a shortened copy.",
       },
       {
-        heading: "Real-World Memory Performance",
-        content: "**Scenario 1: Multi-week project**\nOpenClaw: Each session starts fresh. You re-state project context, technology choices, and current status. With careful prompt engineering, you can paste relevant history, but it's manual.\nmemU: Remembers the entire project arc. Knows which decisions were made, what changed, what's still pending. Picks up exactly where you left off.\n\n**Scenario 2: Personal preferences**\nOpenClaw: You tell it 'use TypeScript' every session. It formats outputs differently each time because it doesn't remember your preferences.\nmemU: After 2-3 interactions, it knows your language preferences, formatting style, level of detail, and communication tone. Future interactions are pre-calibrated.\n\n**Scenario 3: Team collaboration**\nOpenClaw: Each team member gets an independent agent with no shared knowledge.\nmemU: Team instances share a semantic memory graph. Information learned from one team member's interactions is available to the agent when working with other team members (with privacy controls).\n\n**Scenario 4: Quick one-off tasks**\nOpenClaw: Identical performance. Quick tasks don't benefit from long-term memory.\nmemU: Slightly slower due to memory retrieval overhead (~500ms per interaction). For quick tasks, this overhead provides no value."
+        heading: "What memU adds",
+        content: "memU reads the past sessions of the agents that you connect. A scheduled task asks the agent to turn useful parts into short notes and reusable skills, and memU stores them. Before an answer, the agent looks up what fits.\n\nThe benefit is sharing: what one agent learned is available to the others. The price is another program, a scheduled task and one more place where your data is stored.\n\nmemU’s own table lists OpenClaw as supported on macOS, Windows and Linux, with the note that reading the memory back has not yet been verified on macOS. We have not tested it.",
       },
       {
-        heading: "Skill Ecosystem and Extensibility",
-        content: "**OpenClaw: 5,700+ skills** across the [[full directory|/skills]]. Unmatched breadth and community support.\n\n**memU: ~350 tools** with a focus on personal productivity, email, calendar, notes, and knowledge management. memU's tools are specifically designed to feed the memory system — every tool interaction creates episodic memories.\n\n**The gap:** memU's tooling for [[DevOps|/skills/devops-cloud]], [[coding|/skills/coding-agents]], and [[marketing|/skills/marketing-sales]] is thin. These workflows benefit less from long-term memory and more from skill depth, which is OpenClaw's strength.\n\n**Integration compatibility:** memU supports MCP, so some OpenClaw skills can be used via MCP bridge. However, the memory integration is one-way — memU can call OpenClaw-compatible tools, but those tools don't feed back into memU's memory graph.\n\nFor detailed guidance on selecting the right skills, see our [[skills selection guide|/articles/how-to-choose-openclaw-skills]] and [[skills by use case|/articles/best-openclaw-skills-by-use-case]]."
-      },
-      {
-        heading: "Verdict and Recommendations",
-        content: "**Choose memU when:**\n- You want a personal AI that improves with every interaction\n- Long-running projects benefit from accumulated context\n- Team knowledge sharing is important\n- Primary use cases are productivity, knowledge management, and personal assistance\n- You're willing to invest in the memory overhead (tokens and latency)\n\n**Choose OpenClaw when:**\n- Tasks are independent — each session doesn't benefit from prior context\n- You need the largest skill ecosystem (DevOps, coding, marketing, research)\n- Latency matters — sub-second response times without memory retrieval overhead\n- You want maximum community support and documentation\n- Budget is a concern — memU's memory retrieval uses 3-5x more tokens\n\n**The hybrid approach:** Use memU as your personal daily-driver agent (email, calendar, notes, preferences). Use OpenClaw for specialized workflows ([[research|/articles/best-search-research-skills-openclaw]], [[development|/articles/best-openclaw-skills-for-developers]], [[marketing|/articles/best-marketing-sales-skills-openclaw]]) where skill ecosystem depth matters more than memory.\n\nReturn to the [[full alternatives comparison|/articles/best-openclaw-alternatives]] for the complete landscape."
+        heading: "Cloud or your own computer",
+        content: "**memU’s cloud** needs an account and a key from memu.so. The project calls it free and unlimited. Your notes are then stored there, so do not use it for confidential work without permission.\n\n**On your own computer**, memU uses a local database. It also needs an embedding model, which turns text into numbers for the search. That can be a local one through Ollama, or a paid service. The local memory works for one device.\n\nThe configuration file contains keys in plain text. Keep it private.",
       },
       {
         heading: "FAQ: OpenClaw vs memU",
-        content: "**Does OpenClaw have any memory features?**\nBasic conversation history in JSON files. With the [[Embeddings Manager|/skills/ai-llms/embeddings-manager]] skill, you can add vector-based search over past conversations. But there's no semantic memory extraction, no preference learning, and no proactive recall.\n\n**How much does memU's memory cost in tokens?**\nMemory retrieval adds 500-2,000 tokens per interaction depending on context depth. Over a month of daily use, this can add $5-20 to API costs compared to OpenClaw.\n\n**Can memU forget things on purpose?**\nYes. memU provides granular memory controls: delete specific memories, mark preferences as outdated, or reset the entire memory graph. GDPR compliance is built in.\n\n**Is memU's memory stored locally?**\nBy default, yes. The memory graph is stored in a local SQLite database with vector extensions. Cloud sync is optional and encrypted end-to-end.\n\n**Can I export memU memories to OpenClaw?**\nSemantic memories can be exported as JSON and used to construct system prompts for OpenClaw. But OpenClaw can't natively import memU's memory graph — you'd need to reconstruct it as embeddings using the [[Embeddings Manager|/skills/ai-llms/embeddings-manager]]."
+        content: "**Does OpenClaw have a memory of its own?**\nYes. It saves lasting facts in `MEMORY.md`, your preferences in `USER.md` and daily notes in the `memory` folder. The agent loads the first two at the start of a session and can search the notes.\n\n**Can memU replace OpenClaw?**\nNo. memU has no chat apps and does no tasks for you. It adds memory to an agent.\n\n**Does memU make the agent more expensive?**\nIt can. The agent reads extra notes before it answers and processes past sessions in a scheduled task, and both use tokens. We have not measured how many.\n\n**Is the memory stored on my computer?**\nWith the local setup, yes. With memU’s cloud, no.\n\n**Can I delete what memU stored?**\nRemoving memU keeps your memory by default. It is deleted only if you ask for that explicitly.",
       },
     ],
-    skills: [
-      { name: "Embeddings Manager", slug: "embeddings-manager", description: "Generate, store, and search vector embeddings.", installCmd: "npx clawhub@latest install embeddings-manager", whyPicked: "The closest thing to memU's memory in the OpenClaw ecosystem. Store and search conversation embeddings for semantic recall across sessions.", rating: 4.8 },
-      { name: "Notion Sync", slug: "notion-sync", description: "Two-way Notion workspace integration.", installCmd: "npx clawhub@latest install notion-sync", whyPicked: "If you can't use memU's memory system, use Notion as your external knowledge base. Notion Sync keeps your agent's knowledge organized and searchable.", rating: 4.8 },
-      { name: "Context Window Manager", slug: "context-window-manager", description: "Manage context windows with chunking and relevance scoring.", installCmd: "npx clawhub@latest install context-window-manager", whyPicked: "Essential for building memory-like features on OpenClaw. Manages what context the agent sees on each interaction.", rating: 4.7 },
-    ],
+    guide: {
+      keyTakeaways: [
+        "memU is an add-on for agents, not an alternative to OpenClaw.",
+        "OpenClaw already saves facts, preferences and daily notes in Markdown files.",
+        "memU is useful when several agents or devices should share one memory.",
+        "With memU’s cloud, your notes are stored outside your computer.",
+      ],
+      decisionTitle: "Do you need memU?",
+      decisions: [
+        { label: "OpenClaw is my only agent", action: "Start with OpenClaw’s own memory." },
+        { label: "I use OpenClaw and a coding agent", action: "Try memU with one harmless project." },
+        { label: "My notes must stay on my computer", action: "OpenClaw’s own memory, or memU with a local database and a local embedding model." },
+        { label: "OpenClaw forgets things that I told it", action: "Look into `MEMORY.md` first. It remembers only what was saved." },
+      ],
+      checklist: [
+        "`MEMORY.md` is short and correct.",
+        "You decided between memU’s cloud and your own computer.",
+        "No passwords or customer data are in the notes.",
+        "You know how to delete the stored memory.",
+      ],
+      sources: [
+        { label: "OpenClaw docs: Memory overview", url: "https://docs.openclaw.ai/concepts/memory" },
+        { label: "GitHub: NevaMind-AI/memU", url: "https://github.com/NevaMind-AI/memU" },
+        { label: "memU docs: Configuration", url: "https://github.com/NevaMind-AI/memU/blob/main/docs/site/reference/configuration.md" },
+        { label: "memU docs: Host adapters", url: "https://github.com/NevaMind-AI/memU/blob/main/docs/site/hosts/index.md" },
+        { label: "GitHub: openclaw/openclaw", url: "https://github.com/openclaw/openclaw" },
+      ],
+    },
+    skills: [],
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -1214,15 +1383,15 @@ export const articles: Article[] = [
     sections: [
       {
         heading: "The Architecture Stack: Model → Agent → Tools → Skills → Output",
-        content: "OpenClaw's architecture has five distinct layers, and understanding each one is key to using the platform effectively — and to evaluating alternatives like [[NanoClaw|/articles/openclaw-vs-nanoclaw]], [[Moltworker|/articles/openclaw-vs-moltworker]], and [[Nanobot|/articles/openclaw-vs-nanobot]].\n\n**Layer 1: The Model (LLM)**\nThe AI model that powers reasoning: GPT-5, Claude 4, Gemini 2, Mistral, or local models via Ollama. OpenClaw is model-agnostic — any model with a chat completion API works. The [[LLM Router skill|/skills/ai-llms/llm-router]] lets you dynamically choose models based on task complexity and cost.\n\n**Layer 2: The Agent (OpenClaw Core)**\nThe runtime that manages the conversation loop, tool execution, memory, and planning. This is OpenClaw's ~430,000-line codebase. It receives user input, reasons about which tools to use, executes them, and synthesizes the output.\n\n**Layer 3: Tools (Function Calling)**\nTools are functions the model can invoke during reasoning. Examples: `readFile`, `searchWeb`, `runCommand`, `callAPI`. These are low-level building blocks — individual actions the agent can take.\n\n**Layer 4: Skills (Packaged Capabilities)**\nSkills are curated bundles of tools + configuration + prompts that solve a specific use case. A skill like [[RAG Pipeline|/skills/ai-llms/rag-pipeline]] bundles document ingestion, embedding generation, vector search, and response synthesis into a single installable package. Skills are defined by SKILL.md manifests.\n\n**Layer 5: Output**\nThe final result: generated text, modified files, API calls, browser actions, or system commands."
+        content: "OpenClaw's architecture has five distinct layers, and understanding each one is key to using the platform effectively — and to evaluating alternatives like [[NanoClaw|/articles/openclaw-vs-nanoclaw]], [[Moltworker|/articles/openclaw-vs-moltworker]], and [[Nanobot|/articles/openclaw-vs-nanobot]].\n\n**Layer 1: The Model (LLM)**\nThe AI model that powers reasoning: GPT-5, Claude 4, Gemini 2, Mistral, or local models via Ollama. OpenClaw is model-agnostic — any model with a chat completion API works. The [[LLM Router skill|/skills/ai-llms/llm-router]] lets you dynamically choose models based on task complexity and cost.\n\n**Layer 2: The Agent (OpenClaw Core)**\nThe runtime that manages the conversation loop, tool execution, memory, and planning. It receives user input, reasons about which tools to use, executes them, and synthesizes the output.\n\n**Layer 3: Tools (Function Calling)**\nTools are functions the model can invoke during reasoning. Examples: `readFile`, `searchWeb`, `runCommand`, `callAPI`. These are low-level building blocks — individual actions the agent can take.\n\n**Layer 4: Skills (Packaged Capabilities)**\nSkills are curated bundles of tools + configuration + prompts that solve a specific use case. A skill like [[RAG Pipeline|/skills/ai-llms/rag-pipeline]] bundles document ingestion, embedding generation, vector search, and response synthesis into a single installable package. Skills are defined by SKILL.md manifests.\n\n**Layer 5: Output**\nThe final result: generated text, modified files, API calls, browser actions, or system commands."
       },
       {
         heading: "Tools vs Skills: The Critical Difference",
-        content: "This distinction matters because it's the source of most confusion in the ecosystem.\n\n**Tools are verbs.** They're individual actions: read a file, make an HTTP request, run a shell command, generate an embedding. Tools are low-level, generic, and reusable.\n\n**Skills are nouns.** They're packaged solutions: 'RAG Pipeline,' 'Code Reviewer,' 'Gmail Connector.' Skills combine multiple tools with configuration, system prompts, and workflow logic to solve a specific problem.\n\nA practical example:\n\n**Without skills (tools only):** You tell OpenClaw to research a topic. The agent uses the `searchWeb` tool, reads results with `readPage`, writes notes with `writeFile`, and synthesizes with the model. You have to orchestrate this manually or rely on the model's reasoning.\n\n**With the [[Deep Research skill|/skills/search-research/deep-research]]:** You tell OpenClaw to research a topic. The skill handles everything: multi-source search, content extraction, fact verification, citation tracking, and synthesis into a formatted report. The skill's SKILL.md defines the workflow, system prompt, and quality checks.\n\n**The value proposition:** Skills turn OpenClaw from a generic tool-calling agent into a specialized, reliable worker. That's why the [[skills directory|/skills]] has 5,700+ entries — each one encapsulates expert knowledge about how to solve a specific problem."
+        content: "This distinction matters because it's the source of most confusion in the ecosystem.\n\n**Tools are verbs.** They're individual actions: read a file, make an HTTP request, run a shell command, generate an embedding. Tools are low-level, generic, and reusable.\n\n**Skills are nouns.** They're packaged solutions: 'RAG Pipeline,' 'Code Reviewer,' 'Gmail Connector.' Skills combine multiple tools with configuration, system prompts, and workflow logic to solve a specific problem.\n\nA practical example:\n\n**Without skills (tools only):** You tell OpenClaw to research a topic. The agent uses the `searchWeb` tool, reads results with `readPage`, writes notes with `writeFile`, and synthesizes with the model. You have to orchestrate this manually or rely on the model's reasoning.\n\n**With the [[Deep Research skill|/skills/search-research/deep-research]]:** You tell OpenClaw to research a topic. The skill handles everything: multi-source search, content extraction, fact verification, citation tracking, and synthesis into a formatted report. The skill's SKILL.md defines the workflow, system prompt, and quality checks.\n\n**The value proposition:** Skills turn OpenClaw from a generic tool-calling agent into a specialized, reliable worker. [[ClawHub|/glossary/what-is-clawhub/]] lists thousands of them. Our [[skills directory|/skills]] shows the ones that we checked against ClawHub."
       },
       {
         heading: "SKILL.md: The Manifest Format",
-        content: "Every OpenClaw skill is defined by a SKILL.md file. This is the contract between the skill developer and the OpenClaw runtime.\n\nA SKILL.md contains:\n\n**Metadata:** Name, version, author, description, category, tags.\n\n**System prompt:** The instructions the model receives when the skill is active. This is where the skill's 'expertise' lives — detailed instructions on how to handle specific tasks.\n\n**Tool declarations:** Which tools the skill uses and how they're configured. A skill can use built-in tools (filesystem, network) or declare custom tools with typed schemas.\n\n**Permissions:** What the skill is allowed to access — files, network, system commands, APIs. Note: in OpenClaw, these are [[advisory rather than enforced|/articles/openclaw-skills-security]]. For enforced permissions, see [[NanoClaw|/articles/openclaw-vs-nanoclaw]].\n\n**Dependencies:** Other skills or packages required. Skills can depend on other skills, enabling composition.\n\n**Configuration:** User-configurable settings like API keys, output formats, default behaviors.\n\nTo learn how to create your own skills, see our [[comprehensive creation guide|/articles/how-to-create-openclaw-skills]]."
+        content: "Every OpenClaw skill is defined by a SKILL.md file. This is the contract between the skill developer and the OpenClaw runtime.\n\nA SKILL.md contains:\n\n**Metadata:** Name, version, author, description, category, tags.\n\n**System prompt:** The instructions the model receives when the skill is active. This is where the skill's 'expertise' lives — detailed instructions on how to handle specific tasks.\n\n**Tool declarations:** Which tools the skill uses and how they're configured. A skill can use built-in tools (filesystem, network) or declare custom tools with typed schemas.\n\n**Permissions:** What the skill is allowed to access — files, network, system commands, APIs. Note: in OpenClaw, these are [[advisory rather than enforced|/articles/openclaw-skills-security]]. For an agent that runs in a container from the start, see [[NanoClaw|/articles/openclaw-vs-nanoclaw]].\n\n**Dependencies:** Other skills or packages required. Skills can depend on other skills, enabling composition.\n\n**Configuration:** User-configurable settings like API keys, output formats, default behaviors.\n\nTo learn how to create your own skills, see our [[comprehensive creation guide|/articles/how-to-create-openclaw-skills]]."
       },
       {
         heading: "MCP: The Emerging Universal Standard",
@@ -1230,7 +1399,7 @@ export const articles: Article[] = [
       },
       {
         heading: "How to Evaluate Skills Before Installing",
-        content: "With 5,700+ skills in the directory, quality varies. Here's our evaluation framework:\n\n**Security:** Does the skill request appropriate permissions? Does it access more than it needs? Check the SKILL.md permissions section. For critical workloads, follow our [[security checklist|/articles/openclaw-skills-security]].\n\n**Rating:** Our [[directory|/skills]] shows community ratings (1-5 stars) based on reliability, documentation quality, and maintenance activity.\n\n**Verification status:** The verified / community / unreviewed labels in [[this directory|/skills]] are directory labels, not code audits. Inspect every skill manually before use, whatever its label.\n\n**Version and maintenance:** When was the skill last updated? Is the author responsive to issues? Skills that haven't been updated in 6+ months may have compatibility issues with newer OpenClaw versions.\n\n**Compatibility:** Does the skill work with your model? Some skills are optimized for specific models (e.g., GPT-5's function calling vs Claude's tool use). Check the SKILL.md for model requirements.\n\nFor a guided skill selection process, see our [[how to choose skills guide|/articles/how-to-choose-openclaw-skills]]."
+        content: "Anyone can publish a skill on ClawHub, so quality varies. Here's our evaluation framework:\n\n**Security:** Does the skill request appropriate permissions? Does it access more than it needs? Check the SKILL.md permissions section. For critical workloads, follow our [[security checklist|/articles/openclaw-skills-security]].\n\n**Popularity:** ClawHub shows downloads and stars for each skill. They show interest, not quality.\n\n**Verification status:** The verified / community / unreviewed labels in [[this directory|/skills]] are directory labels, not code audits. Inspect every skill manually before use, whatever its label.\n\n**Version and maintenance:** When was the skill last updated? Is the author responsive to issues? Skills that haven't been updated in 6+ months may have compatibility issues with newer OpenClaw versions.\n\n**Compatibility:** Does the skill work with your model? Some skills are optimized for specific models (e.g., GPT-5's function calling vs Claude's tool use). Check the SKILL.md for model requirements.\n\nFor a guided skill selection process, see our [[how to choose skills guide|/articles/how-to-choose-openclaw-skills]]."
       },
       {
         heading: "FAQ: Tools, Skills, and MCP",
@@ -1496,7 +1665,7 @@ export const articles: Article[] = [
       },
       {
         heading: "How Skills Execute: The Runtime Model",
-        content: "When you activate a skill, OpenClaw loads its SKILL.md and integrates its instructions into the agent's context. Here's the execution flow:\n\n**1. Skill Loading:** OpenClaw reads the SKILL.md, parses frontmatter, and registers the skill's tools with the model.\n\n**2. Prompt Injection:** The skill's system prompt is appended to the agent's base instructions. This gives the model specialized knowledge for the skill's domain.\n\n**3. Tool Registration:** The skill's tool declarations are added to the model's function-calling schema. The model can now invoke these tools during reasoning.\n\n**4. Permission Check:** OpenClaw displays the skill's requested permissions to the user. In the current architecture, permissions are **advisory** — the runtime doesn't enforce them. This is a known limitation. For enforced permissions, see [[NanoClaw|/articles/openclaw-vs-nanoclaw]].\n\n**5. Execution:** When the model decides to use a skill's tool, OpenClaw executes the tool handler, captures the output, and feeds it back to the model for the next reasoning step.\n\n**Security implication:** Because skills run in the same process as the agent, a malicious skill has access to everything the agent can access. This is why [[auditing SKILL.md files|/articles/how-to-audit-skill-md]] before installation is critical."
+        content: "When you activate a skill, OpenClaw loads its SKILL.md and integrates its instructions into the agent's context. Here's the execution flow:\n\n**1. Skill Loading:** OpenClaw reads the SKILL.md, parses frontmatter, and registers the skill's tools with the model.\n\n**2. Prompt Injection:** The skill's system prompt is appended to the agent's base instructions. This gives the model specialized knowledge for the skill's domain.\n\n**3. Tool Registration:** The skill's tool declarations are added to the model's function-calling schema. The model can now invoke these tools during reasoning.\n\n**4. Permission Check:** OpenClaw displays the skill's requested permissions to the user. In the current architecture, permissions are **advisory** — the runtime doesn't enforce them. This is a known limitation. For an agent that runs in a container from the start, see [[NanoClaw|/articles/openclaw-vs-nanoclaw]].\n\n**5. Execution:** When the model decides to use a skill's tool, OpenClaw executes the tool handler, captures the output, and feeds it back to the model for the next reasoning step.\n\n**Security implication:** Because skills run in the same process as the agent, a malicious skill has access to everything the agent can access. This is why [[auditing SKILL.md files|/articles/how-to-audit-skill-md]] before installation is critical."
       },
       {
         heading: "Skill Categories and Discovery",
@@ -2049,72 +2218,97 @@ articles.push({
   slug: "hermes-agent-vs-openclaw",
   title: "Hermes Agent vs OpenClaw: Full 2026 Comparison — Which AI Agent Should You Use?",
   metaTitle: "Hermes Agent vs OpenClaw (2026) — Features, Memory, Security Compared",
-  metaDescription: "Hermes Agent by NousResearch vs OpenClaw compared head-to-head. Self-improving memory vs 5,700+ skills ecosystem. Find out which AI agent fits your workflow in this detailed 2026 comparison.",
+  metaDescription: "Hermes Agent or OpenClaw? Memory, skills, chat apps, sandbox and licence compared from both projects’ own documentation, with GitHub stars of 25 December 2026.",
   tag: "Comparison",
-  readTime: "14 min read",
+  readTime: "6 min read",
   publishedDate: "2026-03-28",
-  updatedDate: "2026-03-30",
-  heroDescription: "Hermes Agent learns from its mistakes and builds its own tools. OpenClaw has 5,700+ community skills and OpenAI backing. Both are open-source, local-first AI agents — but they solve fundamentally different problems. This guide breaks down every feature that matters so you can pick the right one.",
+  updatedDate: "2026-12-25",
+  heroDescription: "Hermes Agent and OpenClaw are both free, open-source assistants that you run yourself and reach through chat apps. Both remember things and can write their own skills. They differ in language, in where ready-made skills come from and in how you isolate them. This page compares them from their own documentation.",
   videos: [
     { id: "1UgXUjT-QtI", title: "Hermes Agent: Why Everyone's Ditching OpenClaw in 2026" },
     { id: "quLuf3PFT2M", title: "NEMOCLAW — NVIDIA is going ALL IN on OpenClaw" },
   ],
   sections: [
     {
-      heading: "TL;DR — Hermes Agent vs OpenClaw in 60 Seconds",
-      content: "**Hermes Agent** is a self-improving AI agent by NousResearch that learns from past failures through episodic memory. It has 40+ built-in tools and creates new skills on the fly. **OpenClaw** is a gateway-first AI assistant with 5,700+ community-built skills, multi-channel support, and OpenAI backing.\n\n**Choose Hermes** if you want an agent that gets smarter over time, works autonomously on complex research tasks, and you prefer building your own tooling.\n\n**Choose OpenClaw** if you need the largest skill ecosystem, production-ready integrations (Slack, Teams, Discord), enterprise security via NemoClaw, and a battle-tested community.\n\n**Or use both**: Hermes excels at autonomous research and self-improving workflows, while OpenClaw excels at structured task execution with skills from ClawHub. Many power users run both."
+      heading: "Hermes Agent vs OpenClaw: the short answer",
+      content: "The two are more alike than different. Both are MIT-licensed, keep a memory between sessions, write their own skills, use MCP servers, start sub-agents and connect to about 20 or more chat apps. Choose **Hermes Agent** if you prefer Python or its model subscription, Nous Portal. Choose **OpenClaw** if you prefer TypeScript or want skills from ClawHub.\n\nWe have read the documentation of both, but we have not run them against each other.",
+      table: {
+        caption: "Hermes Agent and OpenClaw side by side, 25 December 2026",
+        headers: ["","Hermes Agent","OpenClaw"],
+        rows: [
+          ["Made by","Nous Research","OpenClaw Foundation, an independent non-profit"],
+          ["Written in","Python","TypeScript"],
+          ["Chat apps","Telegram, WhatsApp, Slack, Discord, Teams, iMessage, e-mail and more (about 20)","WhatsApp, Telegram, Slack, Discord, Teams, iMessage and 20+ more"],
+          ["Apps","macOS, Windows, Linux, iPhone and Android","Phone and desktop apps"],
+          ["Memory","`MEMORY.md` and `USER.md`, plus a search in past sessions","`MEMORY.md`, `USER.md` and searchable daily notes"],
+          ["Ready-made skills","Included ones and its own marketplace","Included ones and ClawHub"],
+          ["Skills the agent writes itself","Yes, after complex tasks","Yes, with the Skill Workshop plugin, which is on by default"],
+          ["Where commands run at first","On your computer","On your computer"],
+          ["Sandbox","Docker, SSH or cloud, if you choose it","Docker, Podman, SSH and others, if you turn it on"],
+          ["Licence","MIT","MIT"],
+          ["GitHub stars","About 276,000","About 397,000"],
+        ],
+      },
     },
     {
-      heading: "What Is Hermes Agent?",
-      content: "Hermes Agent was released on **February 26, 2026** by **NousResearch**, the team behind the popular Hermes series of open-source LLMs. It is licensed under **Apache 2.0** and runs entirely locally.\n\nThe core innovation is **episodic memory**: Hermes Agent records every task it performs, including failures, and uses those records to improve its approach on subsequent runs. If it fails to parse a PDF correctly on Tuesday, it remembers that failure and tries a different strategy on Wednesday — without you telling it to.\n\nKey capabilities include:\n• **40+ built-in tools**: File management, web browsing, code execution, remote terminal, API calls\n• **Self-improving skills**: Hermes can write, test, and save new tools for itself\n• **Multi-provider support**: OpenAI, Anthropic, and local models via Ollama\n• **OpenClaw migration built-in**: Can import existing OpenClaw configurations\n• **MCP server support**: Official Model Context Protocol integration\n\nHermes is designed for developers who want an agent that learns and adapts, rather than one that follows pre-built recipes."
-    },
-    {
-      heading: "What Is OpenClaw? A Quick Recap",
-      content: "OpenClaw launched **January 25, 2026**, built by Peter Steinberger. It became one of the fastest-growing open-source projects in GitHub history, and had about **395,000 GitHub stars** on 25 November 2026. It is developed by the independent OpenClaw Foundation.\n\nOpenClaw is a **TypeScript/Node.js AI agent framework** that runs locally and operates as a multi-channel gateway. Its defining feature is the **[[skills ecosystem|/skills]]** — over 5,700 community-built capabilities covering [[AI & LLMs|/skills/ai-llms]], [[DevOps|/skills/devops-cloud]], [[browser automation|/skills/browser-automation]], [[productivity|/skills/productivity]], and more.\n\nKey capabilities include:\n• **5,700+ skills** on [[ClawHub|/glossary/what-is-clawhub/]] marketplace\n• **Multi-channel**: Slack, Discord, Teams, CLI, web UI\n• **Plugin sandbox**: Isolated execution for third-party code\n• **OpenAI-compatible gateway**: `/v1/models`, `/v1/embeddings` endpoints\n• **NemoClaw integration**: Enterprise security layer by NVIDIA\n• **Container CLI**: Docker-based deployment with `--container` flag\n\nFor the full version history, see our [[OpenClaw versions page|/versions]]."
-    },
-    {
-      heading: "Head-to-Head Feature Comparison Table",
-      content: "Here's a detailed feature-by-feature comparison based on each project's official documentation:\n\n**Architecture:** Hermes uses a single-agent loop with episodic memory. OpenClaw uses a multi-channel gateway with plugin isolation.\n\n**Memory System:** Hermes has built-in episodic memory that persists across sessions and enables self-improvement. OpenClaw relies on conversation context within sessions; persistent memory requires skills like [[Context Window Manager|/skills/ai-llms/context-window-manager]].\n\n**Skill Ecosystem:** Hermes has 40+ built-in tools plus self-generated skills. OpenClaw has 5,700+ community skills on ClawHub.\n\n**Model Support:** Hermes supports OpenAI, Anthropic, Google, and Ollama natively. OpenClaw supports 50+ providers via its gateway architecture including OpenAI, Anthropic, Google, Ollama, Azure, AWS Bedrock, and more.\n\n**Self-Improvement:** Hermes learns from failures and writes new tools autonomously. OpenClaw does not self-improve; users install or update skills manually.\n\n**Multi-Channel:** Hermes is CLI and web UI only. OpenClaw supports Slack, Discord, Microsoft Teams, CLI, web UI, and custom channels.\n\n**Security:** Hermes has basic sandboxing. OpenClaw has [[enterprise-grade security|/articles/openclaw-security-guide]] via NemoClaw with OpenShell sandboxing, audit logging, and compliance controls.\n\n**License:** Both are MIT-licensed.\n\n**GitHub Stars (25 Nov 2026):** Hermes Agent about 266,000; OpenClaw about 395,000.\n\n**Deployment:** Hermes supports Docker, local install, and cloud. OpenClaw supports Docker, local install, cloud, and container CLI."
-    },
-    {
-      heading: "Memory and Learning: Hermes Agent's Killer Feature",
-      content: "The single biggest differentiator between Hermes and OpenClaw is **episodic memory**.\n\nWhen Hermes fails a task — say, it can't parse a specific API response format — it creates a memory record that includes:\n• What it tried\n• Why it failed\n• What alternative approach might work\n\nThe next time it encounters a similar task, it retrieves relevant memories and adjusts its strategy. Over weeks and months, this creates a compounding improvement effect. The agent literally gets better the longer you use it.\n\nOpenClaw does not have this capability natively. Each OpenClaw session starts fresh. You can add memory-like behavior through skills like [[Context Window Manager|/skills/ai-llms/context-window-manager]] or [[RAG Pipeline|/skills/ai-llms/rag-pipeline]], but it requires manual configuration and doesn't self-improve.\n\nFor research-heavy workflows, Hermes's memory system is genuinely transformative. For structured, repeatable workflows (DevOps, content generation, scheduled tasks), OpenClaw's pre-built skills are more reliable and predictable."
-    },
-    {
-      heading: "Ecosystem and Community: OpenClaw's Unfair Advantage",
-      content: "OpenClaw's ecosystem is 100x larger than Hermes's. With **5,700+ skills** covering every category from [[AI & LLMs|/skills/ai-llms]] to [[health & fitness|/skills/health-fitness]], OpenClaw has a pre-built solution for almost any workflow.\n\nThe [[ClawHub marketplace|/glossary/what-is-clawhub/]] provides one-click installation, version management, and community ratings. Skills are categorized, searchable, and many are security-audited.\n\nHermes's tool ecosystem is smaller but more self-contained. With 40+ built-in tools and the ability to generate new ones, Hermes is designed for users who want to build rather than browse.\n\n**The practical difference**: An OpenClaw user wanting email automation installs the [[Gmail skill|/articles/openclaw-gmail-skill]] in 30 seconds. A Hermes user would need to build that integration from scratch (though Hermes might learn to do it better over time).\n\nFor teams and enterprise deployments, OpenClaw's ecosystem maturity is a decisive advantage. For solo developers who enjoy building tools, Hermes offers more creative freedom."
+      heading: "Memory and skills",
+      content: "**Hermes Agent** keeps two small files: `MEMORY.md` for its own notes and `USER.md` for your preferences. Both have a fixed size, so the agent must tidy up when they are full. It can also search past conversations. After a complex task it can write a skill for next time and improve it later.\n\n**OpenClaw** also uses `MEMORY.md` and `USER.md`, plus daily notes that the agent can search. Its Skill Workshop plugin lets the agent save what it learned as a skill, and `openclaw skills workshop list` shows them. Ready-made skills come from [[ClawHub|/glossary/what-is-clawhub/]].\n\nBoth follow the SKILL.md format. That does not mean that every skill runs in both. Hermes no longer installs skills from ClawHub, but it can import the skills that you made in OpenClaw.",
     },
     {
       heading: "Security Comparison: Which Agent Is Safer?",
-      content: "Both agents run code locally, which creates inherent security risks. But their approaches to mitigation differ significantly.\n\n**OpenClaw Security:**\n• Plugin sandbox isolates third-party code execution\n• [[NemoClaw|/articles/does-nemoclaw-replace-openclaw]] adds OpenShell process-level sandboxing\n• CSP hardening since v2026.3.23\n• ClawHub's automated security scans on every published skill\n• Enterprise compliance via NemoClaw (audit logging, data residency)\n\n**Hermes Security:**\n• Basic sandboxing for code execution\n• Self-generated tools are not audited\n• No enterprise security layer (no equivalent to NemoClaw)\n• Smaller community means fewer eyes on vulnerabilities\n• Apache 2.0 license provides clear legal framework\n\n**Verdict**: OpenClaw is significantly more secure for production and enterprise use, especially with NemoClaw. Hermes is adequate for personal use but lacks enterprise-grade security controls. See our [[security audit guide|/articles/how-to-audit-skill-md]] for best practices."
+      content: "We cannot name a winner, because we have not tested them and we know of no independent test of both. Their documentation says much the same thing: the agent runs with your rights until you put it in a sandbox.\n\n**Hermes Agent** asks before it runs commands that look dangerous, but its security policy says that this check is not a security boundary. Only isolation by the operating system is. For content from strangers it recommends running the whole program in a container or in NVIDIA OpenShell.\n\n**OpenClaw** can run commands and file tools in a sandbox, which is off by default. The Gateway, plugins and MCP tools stay on the host. Our [[OpenClaw security guide|/articles/openclaw-security-guide/]] shows the settings step by step.\n\n**NemoClaw**, NVIDIA’s way to run OpenClaw with more isolation, is still labelled alpha. It is not a finished product for companies: see [[does NemoClaw replace OpenClaw|/articles/does-nemoclaw-replace-openclaw/]].",
     },
     {
-      heading: "Performance and Resource Usage",
-      content: "**Hermes Agent** is lightweight by design. It runs a single agent loop with minimal overhead. Memory usage is typically 200-400MB RAM depending on the model provider and task complexity. Startup time is under 3 seconds.\n\n**OpenClaw** is heavier due to its gateway architecture, multi-channel support, and plugin sandbox. Memory usage ranges from 400MB to 1.2GB depending on active skills and channels. Startup time is 5-10 seconds, faster with `--container` mode in v2026.3.24+.\n\nFor GPU-accelerated workloads, OpenClaw with NemoClaw provides native NVIDIA NIM integration. Hermes supports local models via Ollama but doesn't have specialized GPU acceleration.\n\n**Storage**: Hermes's episodic memory grows over time (typically 50-200MB after months of use). OpenClaw's storage depends on installed skills and cache (typically 500MB-2GB)."
+      heading: "Moving from one to the other, or using both",
+      content: "Hermes can import an OpenClaw setup: memory, your own skills, the list of allowed commands and the settings of your chat apps. API keys are copied only if you ask for it. The command below shows a preview and changes nothing.\n\nIn the other direction, OpenClaw’s Control UI can import memory from Hermes.\n\nYou can also run both on one machine. Give each its own chat bot and its own accounts, so that two agents do not answer the same message or change the same files.",
+      code: "hermes plugins install agent-importers\nhermes import-agent openclaw --dry-run",
     },
     {
-      heading: "When to Use Hermes Agent",
-      content: "**Hermes is the better choice when you:**\n\n• Need an agent that improves autonomously over time\n• Work on research-heavy tasks that benefit from memory\n• Prefer building your own tools to browsing a marketplace\n• Want a lightweight, single-agent setup\n• Use Apache 2.0 licensing requirements\n• Are comfortable with a smaller community and fewer pre-built integrations\n• Want to experiment with self-improving AI workflows\n\n**Real-world Hermes use cases:**\n• Academic research with evolving methodology\n• Personal knowledge management that adapts to your habits\n• Code review that learns your team's patterns\n• Data analysis that remembers common edge cases"
-    },
-    {
-      heading: "When to Use OpenClaw",
-      content: "**OpenClaw is the better choice when you:**\n\n• Need production-ready integrations immediately (Slack, Teams, Discord)\n• Want access to 5,700+ pre-built, community-tested skills\n• Require enterprise security (NemoClaw, OpenShell, audit logging)\n• Need multi-channel AI across your entire tool stack\n• Want the backing of OpenAI and the largest agent community\n• Need container-based deployment and CI/CD integration\n• Require compliance controls for regulated industries\n\n**Real-world OpenClaw use cases:**\n• Enterprise AI assistant across Slack, Teams, and email\n• [[DevOps automation|/skills/devops-cloud]] with CI/CD integration\n• [[Content generation pipelines|/skills/ai-llms/take-the-wheel]] at scale\n• [[Multi-agent orchestration|/articles/multi-agent-orchestration-guide]] for complex workflows\n• [[Browser automation|/skills/browser-automation]] for testing and scraping"
-    },
-    {
-      heading: "Can You Use Both Together?",
-      content: "**Yes, and many power users do.** The combination leverages each agent's strengths:\n\n1. **Hermes for research and discovery**: Use Hermes for tasks that benefit from episodic memory — competitive analysis, literature review, data exploration. Hermes gets better at these over time.\n\n2. **OpenClaw for execution and integration**: Use OpenClaw for structured workflows that need reliable, repeatable execution — scheduled reports, multi-channel notifications, DevOps automation.\n\n3. **Migration path**: Hermes includes built-in OpenClaw migration support, so you can import existing OpenClaw configurations and gradually shift workloads.\n\nThe agents don't conflict — they serve different purposes and can run simultaneously on the same machine."
+      heading: "When to use which",
+      content: "**Hermes Agent fits better if** you or your team know Python, you want one subscription for models and tools through Nous Portal, or you want to use a cloud sandbox such as Modal or Daytona.\n\n**OpenClaw fits better if** you want skills from ClawHub, you want several separate agents in one Gateway, or you need a chat app that only OpenClaw supports. Compare the two channel lists first.\n\nIf you are not sure, install one of them on a spare computer, connect one chat app and give it one small job for a week.",
     },
     {
       heading: "FAQ: Hermes Agent vs OpenClaw",
-      content: "**Is Hermes Agent better than OpenClaw?**\nNeither is universally better. Hermes excels at self-improvement and autonomous research. OpenClaw excels at ecosystem breadth, enterprise security, and multi-channel integration. Choose based on your specific workflow needs.\n\n**Can Hermes replace OpenClaw?**\nFor personal research and solo development, Hermes can replace OpenClaw. For enterprise, team, and multi-channel deployments, OpenClaw remains the stronger choice due to its ecosystem and NemoClaw security.\n\n**Is Hermes Agent free?**\nYes. Hermes Agent is open-source under Apache 2.0. You bring your own API keys for model providers (OpenAI, Anthropic) or use free local models via Ollama.\n\n**Does Hermes Agent work with OpenClaw skills?**\nNot directly. Hermes has its own tool format. However, Hermes can import OpenClaw configurations and has MCP server support, which provides some interoperability.\n\n**Which has better model support?**\nOpenClaw supports 50+ providers through its gateway. Hermes supports OpenAI, Anthropic, Google, and Ollama. OpenClaw wins on breadth; Hermes is simpler to configure.\n\n**Which is more actively maintained?**\nBoth are actively maintained. OpenClaw ships releases almost daily (latest: v2026.3.28). Hermes updates less frequently but with more substantial changes."
+      content: "**Is Hermes Agent better than OpenClaw?**\nNot in general. They do similar work in different ways. Choose by the chat apps you need, the language you prefer and where your skills come from.\n\n**Which one is safer?**\nWe have not tested that. Both run commands on your computer by default, and both have a sandbox that you must choose or turn on.\n\n**Is Hermes Agent free?**\nYes. It uses the MIT licence. You pay for the AI model, unless you run a local one.\n\n**Does Hermes Agent work with OpenClaw skills?**\nIt can import skills that you made in OpenClaw. It no longer installs skills from ClawHub. A skill that calls OpenClaw-only commands can fail in Hermes.\n\n**Which one is updated more often?**\nBoth are active: the code of both changed on 25 December 2026, the day we checked. For OpenClaw see our [[list of versions|/versions/]].",
     },
   ],
-  skills: [
-    { name: "Agent Orchestrator", slug: "agent-orchestrator", description: "Coordinate multiple AI agents with role assignment and handoff protocols.", installCmd: "npx clawhub@latest install agent-orchestrator", whyPicked: "If you choose OpenClaw, this skill gives you multi-agent coordination that Hermes handles natively through its single-agent memory loop.", rating: 4.8 },
-    { name: "RAG Pipeline", slug: "rag-pipeline", description: "Build production Retrieval-Augmented Generation systems with document ingestion and hybrid search.", installCmd: "npx clawhub@latest install rag-pipeline", whyPicked: "OpenClaw's answer to Hermes's episodic memory — persistent knowledge retrieval that doesn't rely on self-improvement but offers more control.", rating: 4.9 },
-    { name: "LLM Router", slug: "llm-router", description: "Route prompts to the best model based on complexity, cost, and latency.", installCmd: "npx clawhub@latest install llm-router", whyPicked: "OpenClaw's 50+ provider support shines with LLM Router. Hermes supports fewer providers but configures them more simply.", rating: 4.9 },
-    { name: "GPT Prompt Chainer", slug: "gpt-prompt-chainer", description: "Chain multiple prompts together with context passing for complex multi-step workflows.", installCmd: "npx clawhub@latest install gpt-prompt-chainer", whyPicked: "Essential for building the kind of multi-step workflows that Hermes handles through its autonomous loop.", rating: 4.8 },
-  ],
+  guide: {
+    keyTakeaways: [
+      "Both are free, MIT-licensed and self-hosted, and both remember things between sessions.",
+      "Both can write their own skills. OpenClaw installs ready-made ones from ClawHub, Hermes Agent does not.",
+      "Both run commands on your computer until you choose or turn on a sandbox.",
+      "GitHub stars on 25 December 2026: Hermes Agent about 276,000, OpenClaw about 397,000.",
+      "We have not tested which one is safer or faster.",
+    ],
+    decisionTitle: "Which one should you pick?",
+    decisions: [
+      { label: "I want to change the program and I know Python", action: "Hermes Agent." },
+      { label: "I want skills from ClawHub", action: "OpenClaw." },
+      { label: "I need a less common chat app", action: "Compare both channel lists. They overlap, but they are not the same." },
+      { label: "I already use OpenClaw and want to try Hermes", action: "Run the import with `--dry-run` first and keep OpenClaw until you are sure." },
+      { label: "Strangers can write to the agent", action: "With either one, run it in a sandbox and allow only approved people." },
+    ],
+    checklist: [
+      "You approved who may message the agent.",
+      "Commands run in a sandbox, not directly on your computer.",
+      "The agent holds no key that it does not need.",
+      "You read each skill before you installed it.",
+      "You made a copy of your settings before an import.",
+    ],
+    sources: [
+      { label: "GitHub: NousResearch/hermes-agent", url: "https://github.com/NousResearch/hermes-agent" },
+      { label: "Hermes Agent: Security policy", url: "https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md" },
+      { label: "Hermes docs: Security", url: "https://hermesagent.com/docs/user-guide/security" },
+      { label: "Hermes docs: Memory", url: "https://hermesagent.com/docs/user-guide/features/memory" },
+      { label: "Hermes docs: Skills", url: "https://hermesagent.com/docs/user-guide/features/skills" },
+      { label: "Hermes docs: Messaging", url: "https://hermesagent.com/docs/user-guide/messaging" },
+      { label: "GitHub: openclaw/openclaw", url: "https://github.com/openclaw/openclaw" },
+      { label: "OpenClaw docs: Channels", url: "https://docs.openclaw.ai/channels" },
+      { label: "OpenClaw docs: Memory overview", url: "https://docs.openclaw.ai/concepts/memory" },
+      { label: "OpenClaw docs: Sandboxing", url: "https://docs.openclaw.ai/gateway/sandboxing" },
+    ],
+  },
+  skills: [],
 });
 
 // ═══════════════════════════════════════════════════════════════

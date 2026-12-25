@@ -159,7 +159,7 @@ export const decemberArticleRewritesPart3: Record<string, ArticleRewrite> = {
       },
       {
         heading: "Workflow 1: a weekly Search Console brief",
-        content: "This is the highest-value SEO job to automate, because the data is real and the agent only has to compare and summarize. Install the read-only Search Console skill, authorize it once (it opens your browser and listens only on `127.0.0.1`), then schedule the brief. The prompt asks for numbers, so you can check every line against Search Console:",
+        content: "This is a good first SEO job to automate, because the data is real and the agent only has to compare and summarize. Install the read-only Search Console skill, authorize it once (it opens your browser and listens only on `127.0.0.1`), then schedule the brief. The prompt asks for numbers, so you can check every line against Search Console:",
         code: "openclaw skills verify @jdrhyne/gsc --card\nopenclaw skills install @jdrhyne/gsc\n\nopenclaw automations create \"0 8 * * 1\" \\\n  \"Use the gsc skill for sc-domain:example.com. Compare the last 28 days with the previous 28. List: the 10 queries with the largest click change; pages at average position 8-20 with 100+ impressions; any page whose CTR halved. Give the numbers for every item. No recommendation without data.\" \\\n  --name \"Weekly SEO brief\"",
       },
       {
@@ -168,11 +168,11 @@ export const decemberArticleRewritesPart3: Record<string, ArticleRewrite> = {
       },
       {
         heading: "Workflow 3: keyword research that is not made up",
-        content: "A language model asked for \"search volume\" without a data source will produce plausible numbers. Give it data instead:\n\n- **Search Console queries** you already get impressions for: the cheapest and most reliable seed list.\n\n- **A keyword API** connected through a skill or an MCP server.\n\n- **Autocomplete and SERP checks** for intent, not for volume.\n\nAsk the agent to label every number with its source, and to group keywords by the page that should rank, so you do not create two pages that compete for the same query.",
+        content: "A language model asked for \"search volume\" without a data source will produce plausible numbers. Give it data instead:\n\n- **Search Console queries** you already get impressions for: a free seed list from real searches.\n\n- **A keyword API** connected through a skill or an MCP server.\n\n- **Autocomplete and SERP checks** for intent, not for volume.\n\nAsk the agent to label every number with its source, and to group keywords by the page that should rank, so you do not create two pages that compete for the same query.",
       },
       {
         heading: "Workflow 4: refresh briefs for pages that almost rank",
-        content: "Pages at average positions 8 to 20 with real impressions are the cheapest traffic wins. Give the agent the page and its top queries, and ask for a brief: which questions the page does not answer, which query terms are missing from headings, and which internal links could point to it.\n\nThis article came from that process. Search Console showed queries such as \"openclaw seo\", \"openclaw seo tool\" and \"openclaw seo agent\" reaching this page at average positions 40 to 45 with no clicks, so we rebuilt it around what those searchers need.",
+        content: "Pages at average positions 8 to 20 with real impressions are a good place to start, because people already see them. Give the agent the page and its top queries, and ask for a brief: which questions the page does not answer, which query terms are missing from headings, and which internal links could point to it.\n\nThis article came from that process. Search Console showed queries such as \"openclaw seo\", \"openclaw seo tool\" and \"openclaw seo agent\" reaching this page at average positions 40 to 45 with no clicks, so we rebuilt it around what those searchers need.",
       },
       {
         heading: "Guardrails for an SEO agent",

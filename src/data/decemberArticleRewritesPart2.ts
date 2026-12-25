@@ -459,7 +459,7 @@ export const decemberArticleRewritesPart2: Record<string, ArticleRewrite> = {
       },
       {
         "heading": "4. coding-agent (bundled with OpenClaw)",
-        "content": "The bundled `coding-agent` skill is off by default. Enable it with `skills.entries.coding-agent.enabled: true` and pair it with an installed, signed-in coding CLI. It is the strongest pick on this list for developers because it delegates real implementation while your OpenClaw agent stays the reviewer. Setup and six workflows: [[coding-agent guide|/articles/best-coding-agent-skills-openclaw/]]. Pair it with OpenClaw's official [[test-audit skill|/articles/how-to-audit-skill-md/]] so delegated work does not bloat your test suite."
+        "content": "The bundled `coding-agent` skill is off by default. Enable it with `skills.entries.coding-agent.enabled: true` and pair it with an installed, signed-in coding CLI. It is our pick for developers because it delegates real implementation while your OpenClaw agent stays the reviewer. Setup and six workflows: [[coding-agent guide|/articles/best-coding-agent-skills-openclaw/]]. Pair it with OpenClaw's official [[test-audit skill|/articles/how-to-audit-skill-md/]] so delegated work does not bloat your test suite."
       },
       {
         "heading": "5–8. Data, knowledge, notes and routing",
@@ -579,7 +579,7 @@ export const decemberArticleRewritesPart2: Record<string, ArticleRewrite> = {
     "guide": {
       "keyTakeaways": [
         "Choose by recurring job, not downloads: each pick here comes with a prerequisite and a five-minute test.",
-        "The bundled `coding-agent` skill is the highest-value pick for developers; it is off until you enable it.",
+        "The bundled `coding-agent` skill is our pick for developers; it is off until you enable it.",
         "awesome-openclaw-skills lists 5,400+ skills but says they are \"curated, not audited\"; vet the one you pick.",
         "Install by `@owner/slug` with a pinned version; the same slug can belong to different publishers."
       ],

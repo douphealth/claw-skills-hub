@@ -33,11 +33,8 @@ import paperclipVsOpenclawHero from "@/assets/articles/paperclip-vs-openclaw-her
 // Infographics
 import aiPipelineArchitecture from "@/assets/infographics/ai-pipeline-architecture.webp";
 import securityAuditChecklist from "@/assets/infographics/security-audit-checklist.webp";
-import costOptimization from "@/assets/infographics/cost-optimization.webp";
 import researchWorkflow from "@/assets/infographics/research-workflow.webp";
 import skillTrustLevels from "@/assets/infographics/skill-trust-levels.webp";
-import hermesVsOpenclawComparison from "@/assets/infographics/hermes-vs-openclaw-comparison.webp";
-import paperclipVsOpenclawComparison from "@/assets/infographics/paperclip-vs-openclaw-comparison.webp";
 
 export const articleHeroImages: Record<string, string> = {
   // Original articles
@@ -123,12 +120,6 @@ export const articleInfographics: Record<string, ArticleInfographic[]> = {
       caption: "AI Pipeline Architecture: How routing, context management, and orchestration layers work together in a production OpenClaw deployment.",
       afterSection: 1,
     },
-    {
-      src: costOptimization,
-      alt: "AI cost optimization comparison — 60-70% cost reduction with OpenClaw skill stack",
-      caption: "Cost Optimization: Teams using the LLM Router + Prompt Optimizer + Token Counter stack report 60-70% reduction in AI spend.",
-      afterSection: 2,
-    },
   ],
   "best-search-research-skills-openclaw": [
     {
@@ -180,22 +171,6 @@ export const articleInfographics: Record<string, ArticleInfographic[]> = {
       alt: "Multi-agent orchestration architecture diagram",
       caption: "Multi-Agent Architecture: How the orchestration layer coordinates specialized agents through routing and context management.",
       afterSection: 0,
-    },
-  ],
-  "hermes-agent-vs-openclaw": [
-    {
-      src: hermesVsOpenclawComparison,
-      alt: "Hermes Agent vs OpenClaw feature comparison infographic — memory, tools, ecosystem, and licensing",
-      caption: "Feature Comparison: Hermes Agent's self-improving memory vs OpenClaw's 5,700+ skill ecosystem — two fundamentally different approaches to AI agent architecture.",
-      afterSection: 2,
-    },
-  ],
-  "paperclip-vs-openclaw": [
-    {
-      src: paperclipVsOpenclawComparison,
-      alt: "Paperclip vs OpenClaw comparison infographic — orchestration layer vs execution layer",
-      caption: "Architecture Comparison: Paperclip manages agent teams with org charts and budgets, while OpenClaw powers the individual agents that Paperclip orchestrates.",
-      afterSection: 2,
     },
   ],
 };

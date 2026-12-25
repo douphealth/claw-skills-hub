@@ -49,7 +49,7 @@ export const decemberArticleRewritesPart6: Record<string, ArticleRewrite> = {
       },
       {
         heading: "CRM: HubSpot, Zoho or plain files?",
-        content: "**HubSpot users:** `@codeninja23/native-hubspot` asks you to create a HubSpot private app and grant read **and write** scopes for contacts, companies, deals and tickets. That token can change your CRM, so grant only the scopes you need; for a reporting-only agent, drop the `.write` scopes. If you would rather not hold a token locally, `@hith3sh/hubspot-ops` (7,583 downloads) and `@byungkyu/zoho-crm` (15,609 downloads, for Zoho) route calls through hosted OAuth services, ClawLink and Maton. That moves the credential to a third party you also have to trust.\n\n**No CRM yet:** `@ivangdavila/crm` is pure method. It tells the agent how to define stages, log calls, flag deals that have gone quiet and honor deletion or do-not-contact requests, in plain files or the tool you already use. It is the safest first install because it needs no keys.\n\nA useful weekly job is a pipeline review. OpenClaw's scheduler runs it and posts the result to your chat:",
+        content: "**HubSpot users:** `@codeninja23/native-hubspot` asks you to create a HubSpot private app and grant read **and write** scopes for contacts, companies, deals and tickets. That token can change your CRM, so grant only the scopes you need; for a reporting-only agent, drop the `.write` scopes. If you would rather not hold a token locally, `@hith3sh/hubspot-ops` (7,583 downloads) and `@byungkyu/zoho-crm` (15,609 downloads, for Zoho) route calls through hosted OAuth services, ClawLink and Maton. That moves the credential to a third party you also have to trust.\n\n**No CRM yet:** `@ivangdavila/crm` is pure method. It tells the agent how to define stages, log calls, flag deals that have gone quiet and honor deletion or do-not-contact requests, in plain files or the tool you already use. It is a good first install, because it needs no keys.\n\nA useful weekly job is a pipeline review. OpenClaw's scheduler runs it and posts the result to your chat:",
         code: "openclaw automations create \"0 8 * * 1\" \\\n  \"Use the CRM skill: list deals with no activity in 14 days, overdue follow-ups and duplicate contacts. Propose actions; change nothing.\" \\\n  --name \"Monday pipeline review\"",
       },
       {
@@ -176,7 +176,7 @@ export const decemberArticleRewritesPart6: Record<string, ArticleRewrite> = {
       },
       {
         heading: "Scraping without getting blocked or blamed",
-        content: "Follow the order `@zhangqixin9527/web-scraping` teaches: `web_fetch` for static HTML, the browser for dynamic pages, a framework only when both fail. Test one page, then scale.\n\n`@d4vinci/scrapling-official` (updated 13 December 2026) is the most complete option: one Python library for single requests up to full crawls, with selectors that relocate elements when a page changes. `@waisimon/playwright-scraper-skill` ships ready Node scripts, including a stealth mode for Cloudflare-protected pages.\n\nBoth advertise getting past anti-bot systems. That is a legal and ethical line, not a technical one: read the site's terms and robots rules, rate-limit, and do not scrape behind logins you do not own. Scraped pages are also untrusted input that can carry [[prompt injection|/glossary/what-is-prompt-injection/]], so do not let a scraping agent hold write access to email or payments. For research-style browsing, see our [[search and research skills guide|/articles/best-search-research-skills-openclaw/]].",
+        content: "Follow the order `@zhangqixin9527/web-scraping` teaches: `web_fetch` for static HTML, the browser for dynamic pages, a framework only when both fail. Test one page, then scale.\n\n`@d4vinci/scrapling-official` (updated 13 December 2026) is one Python library for single requests up to full crawls, with selectors that relocate elements when a page changes. `@waisimon/playwright-scraper-skill` ships ready Node scripts, including a stealth mode for Cloudflare-protected pages.\n\nBoth advertise getting past anti-bot systems. That is a legal and ethical line, not a technical one: read the site's terms and robots rules, rate-limit, and do not scrape behind logins you do not own. Scraped pages are also untrusted input that can carry [[prompt injection|/glossary/what-is-prompt-injection/]], so do not let a scraping agent hold write access to email or payments. For research-style browsing, see our [[search and research skills guide|/articles/best-search-research-skills-openclaw/]].",
       },
       {
         heading: "How to pick",
@@ -210,7 +210,7 @@ export const decemberArticleRewritesPart6: Record<string, ArticleRewrite> = {
         "OpenClaw ships a built-in, isolated browser tool; try it before installing anything.",
         "`web_fetch` reads static pages without JavaScript; the browser handles dynamic ones.",
         "For Playwright, `@spiceman161/playwright-mcp` runs a server and `@ivangdavila/playwright` teaches test code.",
-        "`@d4vinci/scrapling-official` is the most complete scraping framework on ClawHub.",
+        "`@d4vinci/scrapling-official` covers single requests up to full crawls in one Python library.",
         "Treat scraped pages as untrusted input and keep sign-ins in your own hands.",
       ],
       decisionTitle: "Pick your setup",
@@ -563,7 +563,7 @@ export const decemberArticleRewritesPart6: Record<string, ArticleRewrite> = {
       keyTakeaways: [
         "Pick the skill for your app: `@steipete/obsidian`, `@steipete/notion`, `@steipete/apple-notes`, `@steipete/bear-notes`, `@ham-5on/logseq-bridge`.",
         "OpenClaw already remembers things in `MEMORY.md`, `USER.md` and `memory/` files.",
-        "File-based skills (Obsidian, Logseq) are the easiest to audit and undo.",
+        "File-based skills (Obsidian, Logseq) keep notes as plain files, so changes are easy to check and undo.",
         "Notion's integration sharing is a built-in permission boundary: share little.",
         "Back up notes before giving an agent write access.",
       ],

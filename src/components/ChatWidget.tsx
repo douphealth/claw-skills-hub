@@ -191,7 +191,7 @@ const ChatWidget = () => {
                   <div className="bg-secondary/50 rounded-xl p-3 text-sm text-foreground">
                     <p className="font-medium mb-1">Hey there! 🐾</p>
                     <p className="text-muted-foreground text-[13px]">
-                      I'm Claw, your AI guide to 5,700+ OpenClaw skills. Ask me anything or pick a quick action:
+                      I'm Claw, your AI guide to OpenClaw skills. Ask me anything or pick a quick action:
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">

@@ -435,7 +435,7 @@ export const glossaryEntries: GlossaryEntry[] = [
       { question: "Is OpenClaw sandboxed by default?", answer: "No. Sandboxing is opt-in. Set agents.defaults.sandbox.mode to non-main or all to run tools in a container; with off, tools run on the Gateway host." },
       { question: "Can an agent escape the OpenClaw sandbox?", answer: "Only through paths you open: elevated exec, writable bind mounts, a mounted Docker socket or credentials you pass in. Keep elevated off, mount read-only and run openclaw security audit --deep." },
       { question: "Why does my skill say apiKey not configured inside the sandbox?", answer: "skills.entries env and apiKey values only reach host runs. Pass the variable to the container with agents.defaults.sandbox.docker.env, a mounted secret file or a custom image." },
-      { question: "Which sandbox backends does OpenClaw support?", answer: "The documentation covers Docker, Podman, SSH and OpenShell backends, each with its own setup page. Docker is the most common choice for a single host." },
+      { question: "Which sandbox backends does OpenClaw support?", answer: "The documentation covers Docker, Podman, SSH and OpenShell backends, each with its own setup page. Docker is the default." },
     ],
   },
 

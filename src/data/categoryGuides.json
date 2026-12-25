@@ -50,7 +50,7 @@
       "OpenClaw ships a built-in, isolated browser tool; try it before installing anything.",
       "`web_fetch` reads static pages without JavaScript; the browser handles dynamic ones.",
       "For Playwright, `@spiceman161/playwright-mcp` runs a server and `@ivangdavila/playwright` teaches test code.",
-      "`@d4vinci/scrapling-official` is the most complete scraping framework on ClawHub.",
+      "`@d4vinci/scrapling-official` covers single requests up to full crawls in one Python library.",
       "Treat scraped pages as untrusted input and keep sign-ins in your own hands."
     ]
   },
@@ -93,7 +93,7 @@
     "takeaways": [
       "Pick the skill for your app: `@steipete/obsidian`, `@steipete/notion`, `@steipete/apple-notes`, `@steipete/bear-notes`, `@ham-5on/logseq-bridge`.",
       "OpenClaw already remembers things in `MEMORY.md`, `USER.md` and `memory/` files.",
-      "File-based skills (Obsidian, Logseq) are the easiest to audit and undo.",
+      "File-based skills (Obsidian, Logseq) keep notes as plain files, so changes are easy to check and undo.",
       "Notion's integration sharing is a built-in permission boundary: share little.",
       "Back up notes before giving an agent write access."
     ]
