@@ -45,6 +45,9 @@ const ChatWidget = () => {
   );
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  const [atTop, setAtTop] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -52,8 +55,19 @@ const ChatWidget = () => {
   }, [messages, showEmailCapture]);
 
   useEffect(() => {
-    if (open && inputRef.current) inputRef.current.focus();
+    if (open) inputRef.current?.focus();
+    else if (wasOpen.current) openButtonRef.current?.focus();
+    wasOpen.current = open;
   }, [open]);
+
+  // On a small screen the round button would lie on the page's own first button, so there it waits for
+  // the first scroll (.assistant-button in index.css).
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 200);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const openCapture = useCallback((reason: CaptureReason) => {
     if (emailCaptured || showEmailCapture) return;
@@ -148,8 +162,10 @@ const ChatWidget = () => {
           animate={{ scale: 1, opacity: 1 }}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
+          ref={openButtonRef}
+          data-at-top={atTop}
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 flex items-center justify-center group"
+          className="assistant-button fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 flex items-center justify-center group"
           aria-label="Open assistant"
         >
           <Sparkles className="w-6 h-6 group-hover:rotate-12 transition-transform" />
@@ -163,7 +179,10 @@ const ChatWidget = () => {
           initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="fixed bottom-5 right-5 z-50 w-[370px] max-w-[calc(100vw-2.5rem)] h-[560px] max-h-[calc(100vh-5rem)] flex flex-col rounded-2xl border border-border bg-card shadow-2xl shadow-black/40 overflow-hidden"
+          role="dialog"
+          aria-label="Claw Assistant"
+          onKeyDown={(e) => { if (e.key === "Escape") handleClose(); }}
+          className="fixed bottom-5 right-5 z-50 w-[370px] max-w-[calc(100vw-2.5rem)] h-[560px] max-h-[calc(100dvh-5rem)] flex flex-col rounded-2xl border border-border bg-card shadow-2xl shadow-black/40 overflow-hidden"
         >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-gradient-to-r from-primary/10 to-transparent">
@@ -177,6 +196,8 @@ const ChatWidget = () => {
                 </div>
               </div>
               <button
+                type="button"
+                aria-label="Close assistant"
                 onClick={handleClose}
                 className="w-7 h-7 rounded-full hover:bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
               >
@@ -243,12 +264,14 @@ const ChatWidget = () => {
                   type="text"
                   value={input}
                   onChange={e => setInput(e.target.value)}
+                  aria-label="Your question"
                   placeholder="Ask me anything..."
                   disabled={loading}
                   className="flex-1 bg-secondary/50 border border-border rounded-xl px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
                 />
                 <button
                   type="submit"
+                  aria-label="Send"
                   disabled={!input.trim() || loading}
                   className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center hover:bg-primary/90 transition-colors disabled:opacity-30"
                 >
