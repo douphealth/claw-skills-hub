@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkoutAvailable, decryptKit, findSessionByEmail, isSessionId, judgeSession, maskEmail, verifySession } from "./proBundle";
+import { checkoutAvailable, decryptKit, findSessionByEmail, isSessionId, judgeSession, maskEmail, MAX_WRONG_TRIES, restoreByEmail, verifySession } from "./proBundle";
 
 const PRICE = "price_test_123";
 const env = { STRIPE_SECRET_KEY: "rk_test_x", PRO_BUNDLE_PRICE_ID: PRICE };
@@ -69,6 +69,34 @@ describe("findSessionByEmail", () => {
   it("still refuses a refunded purchase even with the right receipt", async () => {
     const refunded = paid({ payment_intent: { latest_charge: { refunded: true, amount: 799, amount_refunded: 799, receipt_number: "1878-4410", payment_method_details: {} } } });
     expect(await findSessionByEmail(env, "buyer@example.com", "1878-4410", fakeFetch(200, { data: [refunded] }))).toMatchObject({ ok: false, status: 404 });
+  });
+});
+
+describe("restoreByEmail", () => {
+  const list = fakeFetch(200, { data: [paid()] });
+  const memory = () => {
+    const kept = new Map<string, string>();
+    return { kept, match: async (k: unknown) => (kept.has(String(k)) ? new Response(kept.get(String(k))) : undefined), put: async (k: unknown, r: Response) => { kept.set(String(k), await r.text()); } } as unknown as Cache & { kept: Map<string, string> };
+  };
+  it("stops guessing the card digits after ten wrong tries, for that email only", async () => {
+    const store = memory();
+    for (let i = 0; i < MAX_WRONG_TRIES; i++) expect(await restoreByEmail(env, "buyer@example.com", String(1000 + i), store, list)).toMatchObject({ ok: false, status: 404 });
+    expect(await restoreByEmail(env, "Buyer@example.com ", "4242", store, list)).toMatchObject({ ok: false, status: 429 });
+    expect(await restoreByEmail(env, "other@example.com", "4242", store, list)).toMatchObject({ ok: true });
+    expect([...store.kept.keys()].join()).not.toContain("buyer");
+  });
+  it("does not count typing mistakes in the form, successes or an outage", async () => {
+    const store = memory();
+    for (let i = 0; i < 12; i++) {
+      await restoreByEmail(env, "buyer@example.com", "x", store, list);
+      await restoreByEmail(env, "buyer@example.com", "1111", store, fakeFetch(500, {}));
+      expect(await restoreByEmail(env, "buyer@example.com", "4242", store, list)).toMatchObject({ ok: true });
+    }
+  });
+  it("a broken or missing cache never blocks a buyer", async () => {
+    const broken = { match: async () => { throw new Error("down"); }, put: async () => { throw new Error("down"); } } as unknown as Cache;
+    expect(await restoreByEmail(env, "buyer@example.com", "4242", broken, list)).toMatchObject({ ok: true });
+    expect(await restoreByEmail(env, "buyer@example.com", "4242", undefined, list)).toMatchObject({ ok: true });
   });
 });
 
