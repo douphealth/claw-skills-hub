@@ -135,6 +135,39 @@ export async function findSessionByEmail(env: ProBundleEnv, email: string, last4
   return { ok: false, status: 404, reason: "No paid order matches that email and card digits or receipt number. Check both, or reply to your Stripe receipt." };
 }
 
+/** Wrong restore tries allowed for one email address before it has to wait an hour. */
+export const MAX_WRONG_TRIES = 10;
+type TryStore = Pick<Cache, "match" | "put">;
+const triesKey = async (email: string) => {
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email.trim().toLowerCase()));
+  return `https://restore-tries.internal/${Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("")}`;
+};
+
+/** Counts wrong tries per email, so that the four card digits cannot simply be counted through.
+ *  Best effort (the edge cache is kept per location); a failing cache never blocks a buyer. */
+export async function wrongTries(store: TryStore | undefined, email: string, add = false): Promise<number> {
+  if (!store) return 0;
+  try {
+    const key = await triesKey(email);
+    const hit = await store.match(key);
+    const count = (hit ? Number(await hit.text()) || 0 : 0) + (add ? 1 : 0);
+    if (add) await store.put(key, new Response(String(count), { headers: { "Cache-Control": "max-age=3600" } }));
+    return count;
+  } catch {
+    return 0;
+  }
+}
+
+/** POST /api/pro-bundle/restore: findSessionByEmail behind the limit above. */
+export async function restoreByEmail(env: ProBundleEnv, email: string, last4: string, store?: TryStore, fetchImpl: Fetch = fetch): Promise<Verdict> {
+  if ((await wrongTries(store, email)) >= MAX_WRONG_TRIES) {
+    return { ok: false, status: 429, reason: "Too many tries for this email. Wait an hour and try again, or reply to your Stripe receipt and we will send the kit." };
+  }
+  const v = await findSessionByEmail(env, email, last4, fetchImpl);
+  if (v.ok === false && v.status === 404) await wrongTries(store, email, true);
+  return v;
+}
+
 function b64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
   const bin = atob(b64.trim());
   const out = new Uint8Array(new ArrayBuffer(bin.length));

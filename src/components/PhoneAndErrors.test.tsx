@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
@@ -25,6 +26,9 @@ afterEach(() => {
 });
 
 describe("assistant button", () => {
+  it("is not offered on the pages while no server answers it", () => {
+    expect(readFileSync("src/App.tsx", "utf8")).not.toMatch(/<ChatWidget|import\("@\/components\/ChatWidget"\)/);
+  });
   const button = () => host.querySelector<HTMLButtonElement>("[aria-label='Open assistant']")!;
   it("knows whether the page is still at the top, where it would cover the first button of a phone page", () => {
     act(() => root.render(<MemoryRouter><ChatWidget /></MemoryRouter>));

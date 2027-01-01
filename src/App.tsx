@@ -12,8 +12,8 @@ import {
 
 
 // Lazy load all other routes for code splitting
-// The assistant button is not needed for first paint.
-const ChatWidget = lazy(() => import("@/components/ChatWidget"));
+// The chat assistant (src/components/ChatWidget.tsx) is not mounted: the Supabase project that answered it no longer
+// exists, so every question ended in "Connection error". Mount it again only together with a server that answers.
 // Only the newsletter form shows toasts; the toaster loads after first paint.
 const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
 // Animation features load after first paint; content renders without waiting for them.
@@ -83,11 +83,6 @@ export const AppContent = ({ motionFeatures }: { motionFeatures?: FeatureBundle 
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
-        <AfterMount>
-          <Suspense fallback={null}>
-            <ChatWidget />
-          </Suspense>
-        </AfterMount>
       </ErrorBoundary>
     </LazyMotion>
   );
