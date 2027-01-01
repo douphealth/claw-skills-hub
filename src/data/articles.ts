@@ -1130,8 +1130,8 @@ export const articles: Article[] = [
   // ═══════════════════════════════════════════════════════════════
   {
     slug: "openclaw-vs-moltworker",
-    title: "OpenClaw vs Moltworker: Local Agent vs Cloudflare Serverless Agent",
-    metaTitle: "OpenClaw vs Moltworker (2026) — Local vs Serverless AI Agent",
+    title: "OpenClaw vs Moltworker: Your Own Machine or Cloudflare?",
+    metaTitle: "OpenClaw vs Moltworker (2026): Own Machine or Cloudflare",
     metaDescription: "Moltworker runs OpenClaw itself in a Cloudflare container. What it needs, what it costs per month, where the data lives and when your own machine is better.",
     tag: "Comparison",
     readTime: "5 min read",
@@ -1293,8 +1293,8 @@ export const articles: Article[] = [
   // ═══════════════════════════════════════════════════════════════
   {
     slug: "openclaw-vs-memu",
-    title: "OpenClaw vs memU: Which AI Agent Has Better Long-Term Memory?",
-    metaTitle: "OpenClaw vs memU (2026) — AI Agent Memory Comparison",
+    title: "OpenClaw vs memU: Built-In Memory or an Add-On?",
+    metaTitle: "OpenClaw vs memU (2026): Built-In Memory or an Add-On",
     metaDescription: "OpenClaw already keeps a memory in Markdown files. memU is an add-on that shares one memory between OpenClaw, Claude Code, Codex and others. When you need it.",
     tag: "Comparison",
     readTime: "5 min read",

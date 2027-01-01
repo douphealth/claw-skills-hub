@@ -19,7 +19,7 @@ collect(glossaryEntries, "glossary");
 collect(tutorials, "tutorials");
 collect(categoryGuides, "categoryGuides");
 collect(articleInfographics, "pictures");
-for (const file of ["src/components/ChatWidget.tsx", "supabase/functions/chat-assistant/index.ts", "scripts/generate-llms-full.mjs", "index.html"]) {
+for (const file of ["src/components/ChatWidget.tsx", "supabase/functions/chat-assistant/index.ts", "supabase/functions/send-sequence/index.ts", "scripts/generate-llms-full.mjs", "index.html"]) {
   collect(readFileSync(file, "utf8"), file);
 }
 const matches = (rx: RegExp) => texts.filter((t) => rx.test(t.text)).map((t) => `${t.where}: ${t.text.match(rx)?.[0]}`);
@@ -57,6 +57,14 @@ describe("claims on the site", () => {
     const page = articles.find((x) => x.slug === "best-openclaw-alternatives");
     const faq = page?.sections.find((s) => s.heading.startsWith("FAQ"))?.content ?? "";
     expect(faq).toContain("We have not tested them against each other, so we do not name one.");
+  });
+
+  it("says in the headline what Moltworker and memU really are", () => {
+    // Moltworker runs OpenClaw itself and memU is an add-on, so neither page is a contest between two agents.
+    for (const slug of ["openclaw-vs-moltworker", "openclaw-vs-memu"]) {
+      const a = articles.find((x) => x.slug === slug);
+      expect(`${a?.title} ${a?.metaTitle}`, slug).not.toMatch(/which ai agent|better|serverless agent|local agent/i);
+    }
   });
 
   it("keeps the Nanobot headline until its owner decides", () => {
