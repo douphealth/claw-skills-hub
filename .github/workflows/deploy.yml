@@ -46,6 +46,8 @@ jobs:
           VITE_BUILD_TIME: ${{ steps.meta.outputs.build_time }}
           VITE_BUILD_COMMIT: ${{ steps.meta.outputs.full_sha }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The Skill Safety Kit is on sale: /pro-bundle/ says InStock in its structured data.
+          PRO_BUNDLE_LIVE: '1'
         run: npm run build
       
       - name: Run regression tests

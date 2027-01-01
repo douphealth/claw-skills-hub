@@ -1,7 +1,7 @@
 const SITE = "https://openclaw-skillshub.com";
 const SENDER = { name: "OpenClaw Skills Hub", email: "hello@openclaw-skillshub.com" };
 const LIST_ID = 9;
-const VERSION = "2026-07-26.1";
+const VERSION = "2027-01-01.1";
 
 const sequence = [
   {
@@ -9,14 +9,14 @@ const sequence = [
     delayDays: 0,
     subject: "Welcome to OpenClaw Skills Hub — start here",
     heading: "Welcome to OpenClaw Skills Hub",
-    intro: "Your subscription is confirmed. Here is the fastest way to start finding useful, security-reviewed OpenClaw skills.",
+    intro: "Your subscription is confirmed. Here is how to start with the skills directory.",
     bullets: [
       "Browse skills by category and use case.",
-      "Check the Trust Score and security notes before installing.",
+      "Check the publisher and ClawHub's scan results before installing.",
       "Copy the install command only after reviewing the skill page."
     ],
     cta: "Browse the skills directory",
-    url: `${SITE}/skills`
+    url: `${SITE}/skills/`
   },
   {
     step: 1,
@@ -30,7 +30,7 @@ const sequence = [
       "Treat unknown scripts and broad credentials as high risk until reviewed."
     ],
     cta: "Read the security guide",
-    url: `${SITE}/articles/openclaw-skill-security-checklist`
+    url: `${SITE}/articles/openclaw-skills-security/`
   },
   {
     step: 2,
@@ -44,7 +44,7 @@ const sequence = [
       "Test failure handling and review outputs before automating it."
     ],
     cta: "Explore practical tutorials",
-    url: `${SITE}/tutorials`
+    url: `${SITE}/tutorials/`
   },
   {
     step: 3,
